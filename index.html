@@ -110,6 +110,10 @@ mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
 .wd.on i::after{content:"✓";color:var(--lime-ink);font-weight:800}
 .wd.today{color:var(--ink)}.wd.today i{border-color:var(--vio);border-width:3px}
 .wd.off i{border-style:dashed}
+.tile .hottag{width:fit-content;font:800 12px/1 "Baloo 2",sans-serif;background:var(--gold);color:#1b1640;border:1.5px solid #1b1640;border-radius:6px;padding:4px 6px}
+.hot{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;font-weight:700;cursor:pointer;color:var(--muted)}
+.hot input{width:20px;height:20px;margin:0;accent-color:var(--hot);flex:none}
+.hot.on{color:var(--ink)}
 .tile .nowtag{position:absolute;bottom:10px;right:10px;font:800 12px/1 "Baloo 2",sans-serif;background:var(--hot);color:#fff;border:1.5px solid #1b1640;border-radius:6px;padding:4px 6px}
 .stat{display:grid;place-items:center;min-width:76px;padding:8px 10px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid #1b1640;font-family:"Baloo 2",sans-serif;line-height:1}
 .stat b{font-size:28px}
@@ -460,6 +464,7 @@ footer ul{margin:0;padding-left:1.1em}
       <summary><h2 id="h-papers">Old papers (from February)</h2></summary>
       <div class="inner cols">
         <div class="box"><h3>1. Your college's papers</h3><p>Ask the class teacher or seniors for the last 2–3 years' 11th final and unit test papers. These repeat the most.</p></div>
+        <div class="box"><h3>Find the big chapters</h3><p>Your college sets the 11th paper, so there is no official marks-per-chapter list. Go through 2 old papers and see which chapters get the most marks. Tick “important” on those levels; they get a red tag on the map. Do them first.</p></div>
         <div class="box"><h3>2. Question bank book</h3><p>An 11th question bank (Target, Navneet and others) from a local bookshop. About ₹200–400.</p></div>
         <div class="box"><h3>3. Free PDFs</h3><p><a href="https://www.selfstudys.com/books/maharashtra/state-books/class-11th/latest/58511">SelfStudys Class 11 papers</a> and <a href="https://www.shaalaa.com/search-question-papers/maharashtra-board-11th-standard-hsc-science-computer-science_157">Shaalaa 11th papers</a>.</p></div>
       </div>
@@ -677,7 +682,7 @@ const SUBJECTS = [
   ]},
 { id:"maths", name:"Maths", theory:80, practical:20,
   note:"Maths is learned by solving. After each video, solve 5 textbook examples, then the 5 questions.",
-  skip:"Not in this plan: Trigonometry I and II, Circle, Conic Sections, Permutations and Combinations, Induction and Binomial Theorem, Functions, Continuity, Differentiation. Try Trigonometry I first if every level here has 3 stars.",
+  skip:"Not in this plan: Trigonometry II, Circle, Conic Sections, Permutations and Combinations, Induction and Binomial Theorem, Functions, Continuity, Differentiation.",
   ch:[
   { tier:"core", t:"Angle and its Measurement",
     v:[["Watch","11th Maths | Angle & Its Measurement in 20 Mins – Pradeep Giri Sir",YT("tTp8JrZQ_KQ")],["Backup","Angle and it's Measurement One-Shot – Pawan Wagh Academy",YT("zwgUdMuiv9g")]],
@@ -743,7 +748,11 @@ const SUBJECTS = [
        "Parallel lines: equal slopes. Perpendicular: m₁ × m₂ = −1.",
        "Slope-point form: <mark>y − y₁ = m(x − x₁)</mark>. Slope-intercept: y = mx + c.",
        "Two-point form; general form ax + by + c = 0, slope = −a/b."],
-    w:[["Slope of the line through (1, 2) and (3, 8).","m = (8 − 2)/(3 − 1) = 6/2 = 3"],["Equation of the line with slope 2 through (1, 3).","y − 3 = 2(x − 1)\ny = 2x − 2 + 3 = 2x + 1"],["Are lines with slopes 2 and −1/2 perpendicular?","2 × (−1/2) = −1, so yes, they are perpendicular."],["Slope of 3x + 4y − 7 = 0.","Slope = −a/b = −3/4"],["Equation of the line through (0, 0) and (2, 4).","m = (4 − 0)/(2 − 0) = 2\ny − 0 = 2(x − 0) → y = 2x"]]}
+    w:[["Slope of the line through (1, 2) and (3, 8).","m = (8 − 2)/(3 − 1) = 6/2 = 3"],["Equation of the line with slope 2 through (1, 3).","y − 3 = 2(x − 1)\ny = 2x − 2 + 3 = 2x + 1"],["Are lines with slopes 2 and −1/2 perpendicular?","2 × (−1/2) = −1, so yes, they are perpendicular."],["Slope of 3x + 4y − 7 = 0.","Slope = −a/b = −3/4"],["Equation of the line through (0, 0) and (2, 4).","m = (4 − 0)/(2 − 0) = 2\ny − 0 = 2(x − 0) → y = 2x"]]},
+  { tier:"buffer", t:"Trigonometry I",
+    v:[["Watch","Trigonometry 1 Class 11 Maharashtra Board New Syllabus Part 1 – Pawan Wagh Academy",YT("03mYffmyceY")],["Practice","Exercise 2.1, Trigonometry 1, class 11 maths part 1, Maharashtra board – Clear Your Concepts",YT("DfWrhNkyZNo")]],
+    l:["In a right triangle: <mark>sin θ = opposite ÷ hypotenuse</mark>, <mark>cos θ = adjacent ÷ hypotenuse</mark>, <mark>tan θ = opposite ÷ adjacent</mark>. cosec, sec and cot are their flips (1/sin, 1/cos, 1/tan).", "Values for 0°, 30°, 45°, 60°, 90°: sin = 0, 1/2, 1/√2, √3/2, 1. cos is the same list backwards. tan = sin ÷ cos.", "<mark>sin²θ + cos²θ = 1</mark>. Also 1 + tan²θ = sec²θ and 1 + cot²θ = cosec²θ.", "Signs by quadrant: <mark>All Students Take Coffee</mark> – I: all positive, II: sin, III: tan, IV: cos.", "Given one ratio and the quadrant: use sin²θ + cos²θ = 1 to find the other, then give it the sign of that quadrant.", "sin θ and cos θ always stay between −1 and 1."],
+    w:[["Write sin, cos and tan for 0°, 30°, 45°, 60° and 90°.", "sin: 0, 1/2, 1/√2, √3/2, 1\ncos: 1, √3/2, 1/√2, 1/2, 0\ntan: 0, 1/√3, 1, √3, not defined"], ["Find sin 30° + cos 60° + tan 45°.", "1/2 + 1/2 + 1 = 2"], ["Prove sin²θ + cos²θ = 1 using a right triangle.", "Pythagoras: opposite² + adjacent² = hypotenuse²\nDivide every term by hypotenuse²:\n(opp/hyp)² + (adj/hyp)² = 1\nsin²θ + cos²θ = 1"], ["State the sign of sin, cos and tan in each quadrant.", "Quadrant I: sin +, cos +, tan +\nQuadrant II: sin +, cos −, tan −\nQuadrant III: sin −, cos −, tan +\nQuadrant IV: sin −, cos +, tan −"], ["If sin θ = 3/5 and θ is in quadrant II, find cos θ and tan θ.", "cos²θ = 1 − sin²θ = 1 − 9/25 = 16/25, so cos θ = ±4/5\nIn quadrant II cos is negative: cos θ = −4/5\ntan θ = sin ÷ cos = (3/5) ÷ (−4/5) = −3/4"]]}
   ]},
 { id:"it", name:"IT",
   note:"4 chapters: Basics of IT, DBMS, Web Designing (HTML), Cyber Law. The practical is mostly HTML, so do that first.",
@@ -814,6 +823,7 @@ const PRE = {
 "maths:5":[["Factorising","x² − 4 = (x − 2)(x + 2). x² + 3x + 2 = (x + 1)(x + 2)."],["Substitution","Put the value of x into the expression and calculate."],["Cancelling","(x − 2)(x + 2) ÷ (x − 2) = x + 2."]],
 "maths:6":[["Simplifying fractions","4/52: divide top and bottom by 4 → 1/13."],["What's in the set","Coin: H or T. Die: 1 to 6. Cards: 52 = 4 suits × 13."],["Listing outcomes","Two coins: HH, HT, TH, TT — 4 outcomes."]],
 "maths:7":[["AP from 10th","The same AP chapter you did in 10th; revise its two formulas."],["Powers","3⁵ = 3 × 3 × 3 × 3 × 3 = 243."],["Square roots","√64 = 8, √16 = 4."]],
+"maths:9":[["Right triangle", "The longest side, opposite the 90° angle, is the hypotenuse. 'Opposite' and 'adjacent' depend on which angle θ you look from."], ["Pythagoras (10th)", "hypotenuse² = side² + side². 3, 4, 5: 9 + 16 = 25."], ["Quadrants", "The x and y axes split the page into 4 parts, numbered I to IV anticlockwise from the top-right."]],
 "maths:8":[["Plotting points","(x, y): go x steps right, then y steps up."],["Slope idea","Slope = rise ÷ run: how much it goes up for each step right."],["Rearranging","3x + 4y = 7 → 4y = 7 − 3x → y = (7 − 3x)/4."]],
 "it:0":[["Tags","Most tags come in pairs: <b> opens, </b> closes."],["Saving","Type in Notepad, save as page.html, open it in a browser."]],
 "it:1":[["Computer parts","CPU processes, keyboard and mouse are input, monitor and printer are output."],["Data in tables","A database is like a register: rows for each person, columns for name, roll no, marks."]],
@@ -855,12 +865,13 @@ venn:["Venn diagrams in Hindi – Smart Learning Path","kdFcAtCc6Us"],
 angle:["रेखा एवं कोण (lines and angles), Class 7 – NSS IIT Bombay","CFaWmmLl8kE"],
 tense:["English tenses explained in Hindi – Aleena Rais Live","ZqemzNVa0vk"],
 html:["Basic HTML structure for beginners [Hindi] – halfAccessible Learning","XdiMc-52CyA"],
-comp:["Input, output devices and CPU in Hindi – Mohit Birman","BTnuIOaBnOk"]
+comp:["Input, output devices and CPU in Hindi – Mohit Birman","BTnuIOaBnOk"],
+trig:["Intro to the trigonometric ratios (Hindi) – Khan Academy India","qxRCv0Ino7Y"]
 };
 const PREV = {
 "phy:0":["pow","pct"],"phy:1":["heat","state"],"phy:2":["light","frac"],"phy:3":["atom"],"phy:4":["wave"],"phy:5":["sq","mass"],"phy:6":["wave"],"phy:7":["elec","frac"],"phy:8":["mag"],
 "chem:0":["ecm","mol"],"chem:1":["atom"],"chem:2":["ptable"],"chem:3":["atom"],"chem:4":["acid"],"chem:5":["carbon"],"chem:6":["state"],"chem:7":["pure"],"chem:8":["ptable","bal"],
-"maths:0":["angle","frac"],"maths:1":["venn","coord"],"maths:2":["int","lin"],"maths:3":["ident"],"maths:4":["mean","sq"],"maths:5":["fact"],"maths:6":["prob"],"maths:7":["ap"],"maths:8":["coord"],
+"maths:0":["angle","frac"],"maths:1":["venn","coord"],"maths:2":["int","lin"],"maths:3":["ident"],"maths:4":["mean","sq"],"maths:5":["fact"],"maths:6":["prob"],"maths:7":["ap"],"maths:8":["coord"],"maths:9":["trig","coord"],
 "it:0":["html"],"it:1":["comp"],"eng:0":["tense"],"eng:1":["tense"],"eng:2":[],"eng:3":[]
 };
 // Quick quiz: 4 questions per chapter. [question, right answer, wrong, wrong]
@@ -892,6 +903,7 @@ const QUIZ = {
 "maths:6":[["Probability of a head on one coin?","1/2","1","1/4"],["Probability a die shows 6?","1/6","1/2","6"],["P(A) = 0.3. P(not A) = ?","0.7","0.3","1.3"],["Cards in a pack?","52","54","48"]],
 "maths:7":[["5th term of 2, 5, 8, …?","14","13","17"],["Common ratio of 3, 6, 12, …?","2","3","6"],["1 + 2 + … + 10 = ?","55","50","100"],["Geometric mean of 2 and 8?","4","5","16"]],
 "maths:8":[["Slope of the line through (0, 0) and (2, 6)?","3","2","6"],["Slope of y = 2x + 5?","2","5","7"],["Slopes of perpendicular lines multiply to?","−1","0","1"],["Parallel lines have?","Equal slopes","Slopes multiplying to −1","Zero slope"]],
+"maths:9":[["sin 30° = ?", "1/2", "√3/2", "1"], ["sin²θ + cos²θ = ?", "1", "0", "2"], ["In quadrant III, which is positive?", "tan", "sin", "cos"], ["tan 45° = ?", "1", "0", "√3"]],
 "it:0":[["Tag for the biggest heading?","<h1>","<h6>","<head>"],["Tag for a line break?","<br>","<lb>","<p>"],["Tag for a link?","<a>","<link>","<img>"],["Tag for a table row?","<tr>","<td>","<th>"]],
 "it:1":[["1 KB = ?","1024 bytes","1000 bits","8 bytes"],["A network across a city is a?","MAN","LAN","WAN"],["SQL command to read data?","SELECT","INSERT","DELETE"],["India's law on cyber crime?","IT Act 2000","Motor Vehicles Act","RTI Act"]],
 "eng:0":[["In a formal letter, the date comes?", "Below the sender's address", "At the very end", "After the subject"], ["A formal letter to an officer ends with?", "Yours faithfully", "Your loving friend", "Bye"], ["The subject line of an email should be?", "Short and clear", "A full paragraph", "Left empty"], ["A report is written in which tense?", "Past", "Future", "Present continuous"]],
@@ -974,6 +986,7 @@ const qKey = (sid,i) => "fyjc11:quiz:"+sid+":"+i;
 const best = (sid,i) => Number(store.get(qKey(sid,i))||0);
 const starsOf = (sid,i) => ((S(sid).ch[i].v.length?isOn(sid,i,"v"):isOn(sid,i,"r"))?1:0)+(isOn(sid,i,"w")?1:0)+(best(sid,i)>=3?1:0);
 const starHTML = n => `<span class="stars" aria-label="${n} of 3 stars">${"★".repeat(n)}<span class="off">${"★".repeat(3-n)}</span></span>`;
+const hotOn = (sid,i) => store.get("fyjc11:hot:"+sid+":"+i)==="1";
 const journalOn = sid => store.get("fyjc11:"+sid+":journal")==="1";
 function totalXP(){
   let x=0;
@@ -1180,10 +1193,11 @@ function chapCard(s,c,i){
   const last=s.ch.length-1;
   return `<article class="card chap" id="ch-${s.id}-${i}">
     <div class="chap-head"><div><span class="kicker">${s.name} · Level ${i+1} of ${s.ch.length} · ${TIER[c.tier]}</span><h4>${esc(c.t)}</h4></div>${starHTML(starsOf(s.id,i))}</div>
+    <label class="hot${hotOn(s.id,i)?" on":""}"><input type="checkbox" data-hot="${s.id}:${i}"${hotOn(s.id,i)?" checked":""}>Teacher or old paper says this chapter is important</label>
     ${pre}
     ${vids}
     <section class="sec">${H("Learn")}<ul class="learn">${c.l.map(x=>`<li>${x}</li>`).join("")}</ul>${tick("r",r,"I read these points",5)}</section>
-    <section class="sec">${H("Write in your notebook")}<p class="small muted">Write each answer first, then tap “Check” to compare.</p><ol class="write">${c.w.map(q=>`<li>${esc(q[0])}${q[1]?`<details><summary>Check</summary><span class="ans">${esc(q[1])}</span></details>`:""}</li>`).join("")}</ol>${tick("w",wr,"I wrote all 5",25)}</section>
+    <section class="sec">${H("Write in your notebook")}<p class="small muted">Write each answer first, then tap “Check” to compare. If your textbook or teacher words it differently, use their version.</p><ol class="write">${c.w.map(q=>`<li>${esc(q[0])}${q[1]?`<details><summary>Check</summary><span class="ans">${esc(q[1])}</span></details>`:""}</li>`).join("")}</ol>${tick("w",wr,"I wrote all 5",25)}</section>
     <section class="sec">${H("Fight the boss")}<div class="row"><button class="btn lime" type="button" data-quiz="${s.id}:${i}">${SWORD}Fight this boss${b?` · best ${b}/4`:""}</button></div></section>
     <nav class="chap-nav" aria-label="Move between levels">${i>0?`<button class="btn ghost sm" type="button" data-go="${s.id}" data-i="${i-1}">← Level ${i}</button>`:"<span></span>"}<a class="btn ghost sm" href="#map-sec">All levels</a>${i<last?`<button class="btn ghost sm" type="button" data-go="${s.id}" data-i="${i+1}">Level ${i+2} →</button>`:"<span></span>"}</nav>
   </article>`;
@@ -1193,7 +1207,7 @@ function renderMap(){
   const nowI=wk&&["phy","chem","maths"].includes(active)&&typeof wk[3]==="number"&&wk[3]>=0?wk[3]:-1;
   const jr=s.practical?`<label class="journal"><input type="checkbox" data-journal="${s.id}"${journalOn(s.id)?" checked":""}>Side quest: ${s.name} journal complete and signed <span class="chip xp">+50</span></label>`:"";
   document.getElementById("subj-note").innerHTML=`<p class="small">${s.note}</p>${jr}`;
-  document.getElementById("map").innerHTML=s.ch.map((c,i)=>{const st=starsOf(s.id,i);return `<button type="button" class="tile${st===3?" star3":""}" data-tile="${i}" aria-pressed="${i===oi}"><span class="n">LEVEL ${i+1}</span><span class="chip ${c.tier}">${TIER[c.tier]}</span><span class="tt">${esc(c.t)}</span>${starHTML(st)}${i===nowI?`<span class="nowtag">This week</span>`:""}</button>`}).join("");
+  document.getElementById("map").innerHTML=s.ch.map((c,i)=>{const st=starsOf(s.id,i);return `<button type="button" class="tile${st===3?" star3":""}" data-tile="${i}" aria-pressed="${i===oi}"><span class="n">LEVEL ${i+1}</span><span class="chip ${c.tier}">${TIER[c.tier]}</span><span class="tt">${esc(c.t)}</span>${hotOn(s.id,i)?`<span class="hottag">Important</span>`:""}${starHTML(st)}${i===nowI?`<span class="nowtag">This week</span>`:""}</button>`}).join("");
   document.getElementById("chap-open").innerHTML=chapCard(s,s.ch[oi],oi);
   document.getElementById("skip").textContent=s.skip||"";
   renderTabs();
@@ -1217,6 +1231,11 @@ document.addEventListener("change",e=>{
   const all=c.dataset.s&&["v","r","w"].every(k=>(k==="v"&&!S(c.dataset.s).ch[c.dataset.i].v.length)||isOn(c.dataset.s,c.dataset.i,k));
   renderMap(); renderToday(); renderHUD();
   if(gain>0&&all&&c.dataset.k) {toast("Level done! Now fight the boss");}
+});
+document.addEventListener("change",e=>{
+  const h=e.target.closest("input[data-hot]"); if(!h)return;
+  const [sid,i]=h.dataset.hot.split(":"); store.set("fyjc11:hot:"+sid+":"+i,h.checked?"1":"0");
+  toast(h.checked?"Marked important. Do this one first.":"Unmarked"); renderMap();
 });
 document.addEventListener("click",e=>{
   const q=e.target.closest("button[data-quiz]"); if(q){openQuiz(q.dataset.quiz);return}
