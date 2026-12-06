@@ -1178,6 +1178,17 @@ document.getElementById("bk-restore").addEventListener("click",()=>{
   catch(e){bkMsg.textContent="That code didn't work. Copy the whole code and try again."}
 });
 
+// ---------- YouTube links: open the YouTube app on Android ----------
+const isAndroid=/Android/i.test(navigator.userAgent);
+document.addEventListener("click",e=>{
+  if(!isAndroid||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey)return;
+  const a=e.target.closest('a[href^="https://www.youtube.com/"]'); if(!a)return;
+  const u=new URL(a.href);
+  if(!/^\/(watch|playlist)$/.test(u.pathname))return;
+  e.preventDefault();
+  location.href="intent://www.youtube.com"+u.pathname+u.search+"#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url="+encodeURIComponent(u.href)+";end";
+},true);
+
 renderToday(); renderMap(); renderPick(); renderQuiz(qpick.value); renderCleared(); renderHUD(); renderBackup();
 }
 </script>
