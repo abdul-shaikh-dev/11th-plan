@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>11th Pass Plan</title>
+<meta name="theme-color" content="#6a35ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
@@ -215,6 +219,12 @@ section{display:grid;gap:16px}
 .tick{display:flex;gap:10px;align-items:center;min-height:48px;padding:6px 12px;border:2px solid var(--soft-line);border-radius:12px;font-weight:700;cursor:pointer;width:fit-content;max-width:100%}
 .tick input{width:22px;height:22px;margin:0;accent-color:var(--win);flex:none}
 .tick.on{background:var(--win-soft);border-color:var(--win)}
+.mission-foot{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:10px}
+.mission-foot .weekline{margin:0}
+.pracs{display:grid;gap:8px}
+.pracs .tick{width:auto}
+.warn.inst{background:var(--vio-soft)}
+#prac-tabs{margin:4px 0 12px}
 .chap-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;border-top:2px solid var(--soft-line);padding-top:14px}
 .sw{width:20px;height:20px;flex:none}
 .chap-nav .btn{white-space:nowrap;padding:6px 12px;font-size:15px}
@@ -311,6 +321,10 @@ footer ul{margin:0;padding-left:1.1em}
     <button class="snd" type="button" id="snd" aria-pressed="true" aria-label="Sound effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </header>
 
+  <div class="warn inst" id="install" hidden>
+    <p class="small"><b>Put this on your home screen.</b> It opens like an app and the notes work without internet.</p>
+    <button class="btn lime sm" type="button" id="install-go">Install</button><button class="btn ghost sm" type="button" id="install-no">Not now</button>
+  </div>
   <div class="warn" id="save-warn" hidden>
     <p class="small"><b>Chrome isn't saving progress here.</b> Copy your backup code after each session and keep it in WhatsApp.</p>
     <button class="btn lime sm" type="button" id="warn-copy">Copy backup code</button><span class="small" id="warn-msg" role="status"></span>
@@ -321,7 +335,7 @@ footer ul{margin:0;padding-left:1.1em}
       <div class="panel-h"><span class="kicker" id="today-day"></span><span class="chip xp" id="mission-xp"></span></div>
       <h2 id="h-today" class="sr">Today's mission</h2>
       <div id="today-body"></div>
-      <p class="weekline" id="weekline"></p>
+      <div class="mission-foot"><p class="weekline" id="weekline"></p><button class="btn ghost sm" type="button" data-share>Send progress</button></div>
     </section>
     <section class="card boss" id="boss" aria-labelledby="h-quiz">
       <div class="panel-h"><span class="kicker">Boss fight</span><span class="chip xp">Win: +30 XP</span></div>
@@ -362,7 +376,7 @@ footer ul{margin:0;padding-left:1.1em}
 </div></div>
 
 <nav class="links" aria-label="Sections"><div class="scroll">
-  <a href="#map-sec">Level map</a><a href="#badges-sec">Badges</a><a href="#timetable">Season schedule</a><a href="#rules">Rules</a><a href="#stuck">Stuck?</a><a href="#papers">Old papers</a><a href="#college">College</a><a href="#save-sec">Save</a>
+  <a href="#map-sec">Level map</a><a href="#badges-sec">Badges</a><a href="#timetable">Season schedule</a><a href="#practicals">Practicals</a><a href="#score">Writing for marks</a><a href="#rules">Rules</a><a href="#stuck">Stuck?</a><a href="#papers">Old papers</a><a href="#college">College</a><a href="#save-sec">Save</a>
 </div></nav>
 
 <main class="band"><div class="wrap">
@@ -394,6 +408,28 @@ footer ul{margin:0;padding-left:1.1em}
           <tbody></tbody>
         </table></div>
         <p class="small muted">Once the college gives the exact exam date, shift the last two rows so they end on it.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="practicals" class="card" aria-labelledby="h-prac">
+    <details class="more">
+      <summary><h2 id="h-prac">Practicals: the easiest marks</h2></summary>
+      <div class="inner">
+        <p>Practicals are 30 marks in Physics and Chemistry and 20 in Maths. A complete, signed journal plus a few viva answers is often enough to pass that part. Tick each experiment once it's written in your journal: <span class="chip xp">+5 XP each</span></p>
+        <div class="tabs" id="prac-tabs" role="tablist" aria-label="Practicals subject"></div>
+        <div id="prac-body"></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="score" class="card" aria-labelledby="h-score">
+    <details class="more">
+      <summary><h2 id="h-score">Writing for marks</h2></summary>
+      <div class="inner cols">
+        <div class="box"><h3>Numericals</h3><ul class="plain"><li>Write <b>Given:</b> with every value and its unit.</li><li>Write the <b>formula</b> first, then put the numbers in.</li><li>End with the <b>answer and its unit</b>, underlined.</li><li>Each step usually earns marks, even if the final number goes wrong. Never leave a numerical blank.</li></ul></div>
+        <div class="box"><h3>Theory</h3><ul class="plain"><li>Definitions and laws: learn them word for word.</li><li><b>Underline</b> the key words.</li><li>“Distinguish” or “compare”: draw a 2-column table with 3 points.</li><li>Draw a neat, labelled diagram whenever it helps, even if it isn't asked for.</li></ul></div>
+        <div class="box"><h3>In the exam hall</h3><ul class="plain"><li>Read the whole paper first (10 minutes).</li><li>Do the questions you know first; come back to the hard ones.</li><li>Attempt every question: a blank answer is a sure zero.</li><li>Number each answer exactly as in the paper and start it on a new line.</li><li>Keep the last 10 minutes to check units, labels and numbering.</li></ul></div>
       </div>
     </details>
   </section>
@@ -459,6 +495,7 @@ footer ul{margin:0;padding-left:1.1em}
     </details>
   </section>
 
+
   <section id="papers" class="card" aria-labelledby="h-papers">
     <details class="more">
       <summary><h2 id="h-papers">Old papers (from February)</h2></summary>
@@ -499,6 +536,11 @@ footer ul{margin:0;padding-left:1.1em}
           <label class="small muted" for="bk-in">Paste a backup code to restore</label>
           <textarea id="bk-in" class="bk" rows="3"></textarea>
           <div class="row"><button class="btn ghost" type="button" id="bk-restore">Restore</button></div>
+        </div>
+        <div class="box">
+          <h3>Send your progress</h3>
+          <p class="small">Sends a short summary (level, streak, chapters, bosses, practicals) on WhatsApp. It can't be used to restore progress; use the backup code for that.</p>
+          <div class="row"><button class="btn lime" type="button" data-share>Send progress on WhatsApp</button></div>
         </div>
       </div>
     </details>
@@ -874,43 +916,46 @@ const PREV = {
 "maths:0":["angle","frac"],"maths:1":["venn","coord"],"maths:2":["int","lin"],"maths:3":["ident"],"maths:4":["mean","sq"],"maths:5":["fact"],"maths:6":["prob"],"maths:7":["ap"],"maths:8":["coord"],"maths:9":["trig","coord"],
 "it:0":["html"],"it:1":["comp"],"eng:0":["tense"],"eng:1":["tense"],"eng:2":[],"eng:3":[]
 };
-// Quick quiz: 4 questions per chapter. [question, right answer, wrong, wrong]
+// Boss questions: 8 per chapter, 4 picked at random each fight. [question, right answer, wrong, wrong]
 const QUIZ = {
-"phy:0":[["SI unit of mass?","kilogram","gram","pound"],["How many SI base units are there?","7","5","9"],["Dimensions of velocity?","[L T⁻¹]","[M L T⁻²]","[L T]"],["How many significant figures in 0.0025?","2","4","5"]],
-"phy:1":[["0 °C in kelvin?","273.15 K","0 K","100 K"],["Heat needed to warm something up?","Q = m c ΔT","Q = m L","Q = m g h"],["Heat crosses empty space (vacuum) by?","Radiation","Conduction","Convection"],["Volume expansion γ equals?","3α","2α","α"]],
-"phy:2":[["Lens formula?","1/v − 1/u = 1/f","v + u = f","1/v + 1/u = f"],["Power of a lens with f = 0.5 m?","+2 D","+0.5 D","+5 D"],["Total internal reflection needs light going from?","Denser to rarer medium","Rarer to denser medium","Air to glass"],["A prism splitting white light into colours is called?","Dispersion","Reflection","Magnification"]],
-"phy:3":[["Pure silicon is?","An intrinsic semiconductor","An extrinsic semiconductor","A metal"],["n-type is made by adding?","Pentavalent atoms (P)","Trivalent atoms (B)","Copper"],["Majority carriers in p-type?","Holes","Electrons","Protons"],["A rectifier changes?","AC to DC","DC to AC","Light to sound"]],
-"phy:4":[["Speed of EM waves in vacuum?","3 × 10⁸ m/s","340 m/s","3 × 10⁵ m/s"],["Which has the highest frequency?","Gamma rays","Radio waves","Infrared"],["A TV remote uses?","Infrared","X-rays","Ultraviolet"],["c = ?","f λ","f / λ","λ / f"]],
-"phy:5":[["Value of g on Earth?","9.8 m/s²","6.67 m/s²","11.2 m/s²"],["Escape velocity from Earth?","11.2 km/s","9.8 km/s","3 km/s"],["Distance doubles. Gravitational force becomes?","¼","½","2 times"],["Kepler's first law: planets move in?","Ellipses","Squares","Straight lines"]],
-"phy:6":[["Sound in air is which kind of wave?","Longitudinal","Transverse","Electromagnetic"],["f = 50 Hz. Period T?","0.02 s","50 s","0.5 s"],["Speed of sound in air is about?","340 m/s","3 × 10⁸ m/s","34 m/s"],["An ambulance coming towards you sounds?","Higher pitched","Lower pitched","Exactly the same"]],
-"phy:7":[["Ohm's law?","V = I R","V = I / R","V = R / I"],["2 Ω and 3 Ω in series?","5 Ω","1.2 Ω","6 Ω"],["V = 12 V, I = 2 A. R = ?","6 Ω","24 Ω","10 Ω"],["A 1 kW heater for 1 hour uses?","1 kWh","1000 kWh","1 W"]],
-"phy:8":[["Two north poles brought together?","Repel","Attract","Nothing happens"],["Outside a magnet, field lines go from?","N to S","S to N","Nowhere"],["Which is strongly attracted by a magnet?","Iron","Copper","Wood"],["Why does a compass point north?","Earth acts like a big magnet","Wind","Gravity"]],
-"chem:0":[["1 mole contains?","6.022 × 10²³ particles","1000 particles","6.022 × 10¹⁰ particles"],["Molar mass of H₂O?","18 g/mol","16 g/mol","10 g/mol"],["Moles in 36 g of water?","2","18","36"],["Empirical formula of glucose C₆H₁₂O₆?","CH₂O","C₆H₁₂O₆","CHO"]],
-"chem:1":[["Who discovered the neutron?","Chadwick","Thomson","Bohr"],["Atomic number Z is the number of?","Protons","Neutrons","Protons + neutrons"],["¹²C and ¹⁴C are?","Isotopes","Isobars","Different elements"],["Most electrons one orbital can hold?","2","8","18"]],
-"chem:2":[["The modern periodic table is arranged by?","Atomic number","Atomic mass","Name"],["Groups and periods?","18 groups, 7 periods","7 groups, 18 periods","8 groups, 8 periods"],["Most electronegative element?","Fluorine","Sodium","Helium"],["Atomic radius across a period?","Decreases","Increases","Stays the same"]],
-"chem:3":[["Most penetrating radiation?","Gamma","Alpha","Beta"],["An alpha particle is?","A helium nucleus","An electron","Light"],["The Sun's energy comes from?","Fusion","Fission","Burning coal"],["Half-life 10 days. 100 g after 20 days?","25 g","50 g","0 g"]],
-"chem:4":[["Paracetamol is an?","Analgesic","Antibiotic","Antacid"],["Penicillin is an?","Antibiotic","Antacid","Analgesic"],["Mg(OH)₂ is used as an?","Antacid","Antiseptic","Soap"],["Which works well in hard water?","Detergent","Soap","Neither"]],
-"chem:5":[["How many bonds does carbon make?","4","2","6"],["The –OH group means?","Alcohol","Acid","Ketone"],["'Prop' means how many carbons?","3","2","4"],["Name of CH₃CH₂OH?","Ethanol","Methanol","Propanol"]],
-"chem:6":[["Boyle's law (temperature fixed)?","P V = constant","V / T = constant","P / T = constant"],["Ideal gas equation?","P V = n R T","P = n R T","P V = R T / n"],["2 atm, 3 L. Volume at 1 atm?","6 L","1.5 L","3 L"],["27 °C in kelvin?","300 K","27 K","246 K"]],
-"chem:7":[["Charcoal removing colour from a liquid is?","Adsorption","Absorption","Evaporation"],["Milk is an?","Emulsion (a colloid)","True solution","Suspension"],["A sunbeam seen in a dusty room shows the?","Tyndall effect","Brownian motion","Osmosis"],["Size of colloid particles?","1–1000 nm","More than 1 mm","Less than 0.1 nm"]],
-"chem:8":[["Outer electrons of group 1?","ns¹","ns²","np¹"],["Sodium + water gives?","NaOH + H₂","NaCl + O₂","Only Na₂O"],["Which is in group 2?","Magnesium","Sodium","Chlorine"],["Reactivity going down group 1?","Increases","Decreases","Stays the same"]],
-"maths:0":[["180° in radians?","π","2π","π/2"],["90° in radians?","π/2","π","π/4"],["Arc length formula?","s = r θ","s = r / θ","s = 2π θ"],["The minute hand turns how much per minute?","6°","0.5°","30°"]],
-"maths:1":[["How many subsets does a 3-element set have?","8","6","3"],["{1,2,3} ∩ {2,3,4} = ?","{2,3}","{1,2,3,4}","{1,4}"],["n(A) = 10, n(B) = 8, n(A ∩ B) = 3. n(A ∪ B) = ?","15","18","21"],["{1,2} × {a} = ?","{(1,a), (2,a)}","{1, 2, a}","{(a,1)}"]],
-"maths:2":[["|2 3; 1 4| = ?","5","11","8"],["|a b; c d| = ?","ad − bc","ab − cd","ac − bd"],["Cramer's rule: x = ?","Dₓ / D","D / Dₓ","Dₓ × D"],["Transpose of a matrix swaps?","Rows and columns","Signs","Diagonals"]],
-"maths:3":[["i² = ?","−1","1","i"],["i⁴ = ?","1","−1","−i"],["|3 + 4i| = ?","5","7","1"],["Conjugate of 2 − 5i?","2 + 5i","−2 − 5i","−2 + 5i"]],
-"maths:4":[["Range of 4, 9, 2, 7?","7","9","5"],["Standard deviation = ?","√variance","variance²","mean ÷ n"],["Mean of 2, 4, 6?","4","6","12"],["A lower coefficient of variation means?","More consistent","Less consistent","Bigger mean"]],
-"maths:5":[["lim (x + 3) as x → 2?","5","2","3"],["lim (x² − 9)/(x − 3) as x → 3?","6","0","9"],["lim (sin x)/x as x → 0?","1","0","∞"],["lim (x³ − 8)/(x − 2) as x → 2?","12","8","4"]],
-"maths:6":[["Probability of a head on one coin?","1/2","1","1/4"],["Probability a die shows 6?","1/6","1/2","6"],["P(A) = 0.3. P(not A) = ?","0.7","0.3","1.3"],["Cards in a pack?","52","54","48"]],
-"maths:7":[["5th term of 2, 5, 8, …?","14","13","17"],["Common ratio of 3, 6, 12, …?","2","3","6"],["1 + 2 + … + 10 = ?","55","50","100"],["Geometric mean of 2 and 8?","4","5","16"]],
-"maths:8":[["Slope of the line through (0, 0) and (2, 6)?","3","2","6"],["Slope of y = 2x + 5?","2","5","7"],["Slopes of perpendicular lines multiply to?","−1","0","1"],["Parallel lines have?","Equal slopes","Slopes multiplying to −1","Zero slope"]],
-"maths:9":[["sin 30° = ?", "1/2", "√3/2", "1"], ["sin²θ + cos²θ = ?", "1", "0", "2"], ["In quadrant III, which is positive?", "tan", "sin", "cos"], ["tan 45° = ?", "1", "0", "√3"]],
-"it:0":[["Tag for the biggest heading?","<h1>","<h6>","<head>"],["Tag for a line break?","<br>","<lb>","<p>"],["Tag for a link?","<a>","<link>","<img>"],["Tag for a table row?","<tr>","<td>","<th>"]],
-"it:1":[["1 KB = ?","1024 bytes","1000 bits","8 bytes"],["A network across a city is a?","MAN","LAN","WAN"],["SQL command to read data?","SELECT","INSERT","DELETE"],["India's law on cyber crime?","IT Act 2000","Motor Vehicles Act","RTI Act"]],
-"eng:0":[["In a formal letter, the date comes?", "Below the sender's address", "At the very end", "After the subject"], ["A formal letter to an officer ends with?", "Yours faithfully", "Your loving friend", "Bye"], ["The subject line of an email should be?", "Short and clear", "A full paragraph", "Left empty"], ["A report is written in which tense?", "Past", "Future", "Present continuous"]],
-"eng:1":[["She ___ to school every day.", "goes", "went", "going"], ["Passive of “Ravi wrote a letter”?", "A letter was written by Ravi.", "A letter is wrote by Ravi.", "Ravi was written a letter."], ["He said, “I am tired.” In indirect speech?", "He said that he was tired.", "He said that I am tired.", "He says he tired."], ["___ honest man", "An", "A", "The"]],
-"eng:2":[["“As brave as a lion” is a?", "Simile", "Metaphor", "Personification"], ["“The wind whispered” is?", "Personification", "Simile", "Alliteration"], ["“Time is money” is a?", "Metaphor", "Simile", "Hyperbole"], ["Rhyme scheme of lines ending cat, mat, sun, fun?", "aabb", "abab", "abcd"]],
-"eng:3":[["Best first step with an unseen passage?", "Read the questions first", "Start writing at once", "Skip to the last line"], ["A word you don't know: what do you do?", "Guess from the sentence around it", "Leave the answer blank", "Write any word"], ["For true or false, you should?", "Find the line that proves it", "Guess", "Always write true"], ["A personal response answer needs?", "Your opinion and one reason", "Only one word", "The passage copied out"]]
+"phy:0":[["SI unit of mass?", "kilogram", "gram", "pound"], ["How many SI base units are there?", "7", "5", "9"], ["Dimensions of velocity?", "[L T⁻¹]", "[M L T⁻²]", "[L T]"], ["How many significant figures in 0.0025?", "2", "4", "5"], ["Unit of force?", "newton", "joule", "watt"], ["Dimensions of energy?", "[M L² T⁻²]", "[M L T⁻¹]", "[M L² T⁻¹]"], ["Percentage error = ?", "(mean absolute error ÷ mean) × 100", "mean × 100", "error − mean"], ["SI unit of temperature?", "kelvin", "degree Celsius", "degree Fahrenheit"]],
+"phy:1":[["0 °C in kelvin?", "273.15 K", "0 K", "100 K"], ["Heat needed to warm something up?", "Q = m c ΔT", "Q = m L", "Q = m g h"], ["Heat crosses empty space (vacuum) by?", "Radiation", "Conduction", "Convection"], ["Volume expansion γ equals?", "3α", "2α", "α"], ["212 °F in °C?", "100 °C", "212 °C", "0 °C"], ["Heat to melt ice (no temperature change)?", "Q = m L", "Q = m c ΔT", "Q = m g h"], ["Heat moves through water mainly by?", "Convection", "Radiation", "Conduction"], ["Area expansion β equals?", "2α", "3α", "α/2"]],
+"phy:2":[["Lens formula?", "1/v − 1/u = 1/f", "v + u = f", "1/v + 1/u = f"], ["Power of a lens with f = 0.5 m?", "+2 D", "+0.5 D", "+5 D"], ["Total internal reflection needs light going from?", "Denser to rarer medium", "Rarer to denser medium", "Air to glass"], ["A prism splitting white light into colours is called?", "Dispersion", "Reflection", "Magnification"], ["A convex lens makes parallel rays?", "Converge", "Diverge", "Stop"], ["Refractive index n = ?", "c / v", "v / c", "c × v"], ["Optical fibres work by?", "Total internal reflection", "Dispersion", "Magnification"], ["Unit of power of a lens?", "Dioptre", "Watt", "Metre"]],
+"phy:3":[["Pure silicon is?", "An intrinsic semiconductor", "An extrinsic semiconductor", "A metal"], ["n-type is made by adding?", "Pentavalent atoms (P)", "Trivalent atoms (B)", "Copper"], ["Majority carriers in p-type?", "Holes", "Electrons", "Protons"], ["A rectifier changes?", "AC to DC", "DC to AC", "Light to sound"], ["p-type is made by adding?", "Trivalent atoms (B)", "Pentavalent atoms (P)", "Iron"], ["In forward bias, the p side goes to?", "+ terminal", "− terminal", "Nothing"], ["Region at a p-n junction with no free carriers?", "Depletion region", "Valence band", "Nucleus"], ["Pure Ge and Si are?", "Intrinsic semiconductors", "Extrinsic semiconductors", "Insulators"]],
+"phy:4":[["Speed of EM waves in vacuum?", "3 × 10⁸ m/s", "340 m/s", "3 × 10⁵ m/s"], ["Which has the highest frequency?", "Gamma rays", "Radio waves", "Infrared"], ["A TV remote uses?", "Infrared", "X-rays", "Ultraviolet"], ["c = ?", "f λ", "f / λ", "λ / f"], ["Do EM waves need a medium?", "No", "Yes, air", "Yes, water"], ["Used to treat cancer?", "Gamma rays", "Radio waves", "Infrared"], ["Wave reflected back by the ionosphere?", "Sky wave", "Space wave", "Ground wave"], ["TV and mobile signals mainly use?", "Space waves", "Sky waves", "Sound waves"]],
+"phy:5":[["Value of g on Earth?", "9.8 m/s²", "6.67 m/s²", "11.2 m/s²"], ["Escape velocity from Earth?", "11.2 km/s", "9.8 km/s", "3 km/s"], ["Distance doubles. Gravitational force becomes?", "¼", "½", "2 times"], ["Kepler's first law: planets move in?", "Ellipses", "Squares", "Straight lines"], ["Value of G?", "6.67 × 10⁻¹¹ N m²/kg²", "9.8 N m²/kg²", "3 × 10⁸ N m²/kg²"], ["Kepler's third law?", "T² ∝ r³", "T ∝ r", "T³ ∝ r²"], ["g = ?", "GM / R²", "GM / R", "G / R²"], ["On a high mountain, g?", "Decreases", "Increases", "Stays the same"]],
+"phy:6":[["Sound in air is which kind of wave?", "Longitudinal", "Transverse", "Electromagnetic"], ["f = 50 Hz. Period T?", "0.02 s", "50 s", "0.5 s"], ["Speed of sound in air is about?", "340 m/s", "3 × 10⁸ m/s", "34 m/s"], ["An ambulance coming towards you sounds?", "Higher pitched", "Lower pitched", "Exactly the same"], ["v = ?", "f λ", "f / λ", "λ / f"], ["Humans hear from?", "20 Hz to 20 kHz", "2 Hz to 2 kHz", "200 Hz to 200 kHz"], ["Sound travels fastest in?", "Solids", "Gases", "Vacuum"], ["Minimum distance to a wall for an echo?", "About 17 m", "1 m", "100 m"]],
+"phy:7":[["Ohm's law?", "V = I R", "V = I / R", "V = R / I"], ["2 Ω and 3 Ω in series?", "5 Ω", "1.2 Ω", "6 Ω"], ["V = 12 V, I = 2 A. R = ?", "6 Ω", "24 Ω", "10 Ω"], ["A 1 kW heater for 1 hour uses?", "1 kWh", "1000 kWh", "1 W"], ["2 Ω and 3 Ω in parallel?", "1.2 Ω", "5 Ω", "6 Ω"], ["Unit of resistance?", "ohm", "ampere", "volt"], ["Electric power P = ?", "V I", "V / I", "I / V"], ["A superconductor's resistance is?", "Zero", "Very high", "Infinite"]],
+"phy:8":[["Two north poles brought together?", "Repel", "Attract", "Nothing happens"], ["Outside a magnet, field lines go from?", "N to S", "S to N", "Nowhere"], ["Which is strongly attracted by a magnet?", "Iron", "Copper", "Wood"], ["Why does a compass point north?", "Earth acts like a big magnet", "Wind", "Gravity"], ["Iron, nickel and cobalt are?", "Ferromagnetic", "Diamagnetic", "Non-magnetic"], ["Magnetic field lines?", "Never cross", "Always cross", "Are straight only"], ["Angle of Earth's field with the horizontal?", "Angle of dip", "Declination", "Latitude"], ["Copper near a strong magnet is?", "Weakly repelled", "Strongly attracted", "Turned into a magnet"]],
+"chem:0":[["1 mole contains?", "6.022 × 10²³ particles", "1000 particles", "6.022 × 10¹⁰ particles"], ["Molar mass of H₂O?", "18 g/mol", "16 g/mol", "10 g/mol"], ["Moles in 36 g of water?", "2", "18", "36"], ["Empirical formula of glucose C₆H₁₂O₆?", "CH₂O", "C₆H₁₂O₆", "CHO"], ["Avogadro number?", "6.022 × 10²³", "3 × 10⁸", "9.8"], ["Molar mass of CO₂?", "44 g/mol", "28 g/mol", "32 g/mol"], ["In water, H : O by mass is always?", "1 : 8", "2 : 1", "1 : 16"], ["In a chemical reaction, total mass?", "Stays the same", "Increases", "Decreases"]],
+"chem:1":[["Who discovered the neutron?", "Chadwick", "Thomson", "Bohr"], ["Atomic number Z is the number of?", "Protons", "Neutrons", "Protons + neutrons"], ["¹²C and ¹⁴C are?", "Isotopes", "Isobars", "Different elements"], ["Most electrons one orbital can hold?", "2", "8", "18"], ["Who discovered the electron?", "Thomson", "Chadwick", "Rutherford"], ["Isobars have the same?", "Mass number", "Atomic number", "Number of neutrons"], ["Configuration of Na (11)?", "1s² 2s² 2p⁶ 3s¹", "1s² 2s² 2p⁷", "1s² 2s² 2p⁶ 3p¹"], ["Rutherford: most of an atom is?", "Empty space", "Solid", "Electrons"]],
+"chem:2":[["The modern periodic table is arranged by?", "Atomic number", "Atomic mass", "Name"], ["Groups and periods?", "18 groups, 7 periods", "7 groups, 18 periods", "8 groups, 8 periods"], ["Most electronegative element?", "Fluorine", "Sodium", "Helium"], ["Atomic radius across a period?", "Decreases", "Increases", "Stays the same"], ["Metals are mostly on which side?", "Left", "Right", "Bottom row only"], ["Atomic radius down a group?", "Increases", "Decreases", "Stays the same"], ["Noble gases are in group?", "18", "1", "2"], ["Ionisation enthalpy across a period?", "Increases", "Decreases", "Stays the same"]],
+"chem:3":[["Most penetrating radiation?", "Gamma", "Alpha", "Beta"], ["An alpha particle is?", "A helium nucleus", "An electron", "Light"], ["The Sun's energy comes from?", "Fusion", "Fission", "Burning coal"], ["Half-life 10 days. 100 g after 20 days?", "25 g", "50 g", "0 g"], ["A beta particle is?", "An electron", "A helium nucleus", "A proton"], ["Half-life formula?", "t½ = 0.693 / λ", "t½ = λ / 0.693", "t½ = 2λ"], ["Nuclear reactors use?", "Fission", "Fusion", "Burning coal"], ["Carbon dating uses?", "C-14", "C-12", "Co-60"]],
+"chem:4":[["Paracetamol is an?", "Analgesic", "Antibiotic", "Antacid"], ["Penicillin is an?", "Antibiotic", "Antacid", "Analgesic"], ["Mg(OH)₂ is used as an?", "Antacid", "Antiseptic", "Soap"], ["Which works well in hard water?", "Detergent", "Soap", "Neither"], ["Aspirin is an?", "Analgesic", "Antibiotic", "Antacid"], ["Dettol on a cut is an?", "Antiseptic", "Disinfectant", "Antacid"], ["Soap doesn't lather well in?", "Hard water", "Soft water", "Rain water"], ["Antibiotics work against?", "Bacteria", "Acidity", "Pain only"]],
+"chem:5":[["How many bonds does carbon make?", "4", "2", "6"], ["The –OH group means?", "Alcohol", "Acid", "Ketone"], ["'Prop' means how many carbons?", "3", "2", "4"], ["Name of CH₃CH₂OH?", "Ethanol", "Methanol", "Propanol"], ["The –COOH group is?", "Carboxylic acid", "Alcohol", "Aldehyde"], ["'But' means how many carbons?", "4", "3", "5"], ["Members of a homologous series differ by?", "–CH₂–", "–OH", "–CH₃OH"], ["Heterolytic fission gives?", "Ions", "Free radicals", "Only atoms"]],
+"chem:6":[["Boyle's law (temperature fixed)?", "P V = constant", "V / T = constant", "P / T = constant"], ["Ideal gas equation?", "P V = n R T", "P = n R T", "P V = R T / n"], ["2 atm, 3 L. Volume at 1 atm?", "6 L", "1.5 L", "3 L"], ["27 °C in kelvin?", "300 K", "27 K", "246 K"], ["Charles' law (pressure fixed)?", "V / T = constant", "P V = constant", "P T = constant"], ["Value of R?", "8.314 J/mol·K", "6.022 J/mol·K", "9.8 J/mol·K"], ["Liquid drops are round because of?", "Surface tension", "Viscosity", "Vapour pressure"], ["Honey flows slowly because of high?", "Viscosity", "Surface tension", "Vapour pressure"]],
+"chem:7":[["Charcoal removing colour from a liquid is?", "Adsorption", "Absorption", "Evaporation"], ["Milk is an?", "Emulsion (a colloid)", "True solution", "Suspension"], ["A sunbeam seen in a dusty room shows the?", "Tyndall effect", "Brownian motion", "Osmosis"], ["Size of colloid particles?", "1–1000 nm", "More than 1 mm", "Less than 0.1 nm"], ["Fog is a colloid of?", "Liquid in gas", "Gas in liquid", "Solid in solid"], ["Zig-zag movement of colloid particles?", "Brownian motion", "Tyndall effect", "Osmosis"], ["Chemical adsorption involves?", "Chemical bonds", "Only weak forces", "No forces"], ["Silica gel keeps things dry by?", "Adsorbing moisture", "Heating them", "Absorbing light"]],
+"chem:8":[["Outer electrons of group 1?", "ns¹", "ns²", "np¹"], ["Sodium + water gives?", "NaOH + H₂", "NaCl + O₂", "Only Na₂O"], ["Which is in group 2?", "Magnesium", "Sodium", "Chlorine"], ["Reactivity going down group 1?", "Increases", "Decreases", "Stays the same"], ["Alkali metals are stored in?", "Kerosene", "Water", "Open air"], ["Outer electrons of group 2?", "ns²", "ns¹", "np²"], ["CaCO₃ is used to make?", "Cement", "Soap", "Salt"], ["Which is in group 1?", "Potassium", "Calcium", "Magnesium"]],
+"maths:0":[["180° in radians?", "π", "2π", "π/2"], ["90° in radians?", "π/2", "π", "π/4"], ["Arc length formula?", "s = r θ", "s = r / θ", "s = 2π θ"], ["The minute hand turns how much per minute?", "6°", "0.5°", "30°"], ["π radians = ?", "180°", "90°", "360°"], ["Sector area = ?", "½ r²θ", "r θ", "π r²θ"], ["The hour hand turns how much per minute?", "0.5°", "6°", "1°"], ["60° in radians?", "π/3", "π/6", "π/2"]],
+"maths:1":[["How many subsets does a 3-element set have?", "8", "6", "3"], ["{1,2,3} ∩ {2,3,4} = ?", "{2,3}", "{1,2,3,4}", "{1,4}"], ["n(A) = 10, n(B) = 8, n(A ∩ B) = 3. n(A ∪ B) = ?", "15", "18", "21"], ["{1,2} × {a} = ?", "{(1,a), (2,a)}", "{1, 2, a}", "{(a,1)}"], ["A ∪ B means elements in?", "A or B", "Both A and B", "Neither"], ["Subsets of a 2-element set?", "4", "2", "3"], ["{1,2,3} − {2} = ?", "{1,3}", "{2}", "{1,2,3}"], ["Reflexive + symmetric + transitive = ?", "Equivalence relation", "Function", "Empty set"]],
+"maths:2":[["|2 3; 1 4| = ?", "5", "11", "8"], ["|a b; c d| = ?", "ad − bc", "ab − cd", "ac − bd"], ["Cramer's rule: x = ?", "Dₓ / D", "D / Dₓ", "Dₓ × D"], ["Transpose of a matrix swaps?", "Rows and columns", "Signs", "Diagonals"], ["|1 2; 3 4| = ?", "−2", "10", "2"], ["Three points with triangle determinant 0 are?", "Collinear", "A right triangle", "The same point"], ["To multiply matrices, use?", "Rows × columns", "Columns × columns", "Element by element"], ["Signs for a 3×3 first-row expansion?", "+ − +", "+ + +", "− + −"]],
+"maths:3":[["i² = ?", "−1", "1", "i"], ["i⁴ = ?", "1", "−1", "−i"], ["|3 + 4i| = ?", "5", "7", "1"], ["Conjugate of 2 − 5i?", "2 + 5i", "−2 − 5i", "−2 + 5i"], ["i³ = ?", "−i", "i", "1"], ["|z| for z = a + ib?", "√(a² + b²)", "a + b", "a² + b²"], ["1 + ω + ω² = ?", "0", "1", "3"], ["(2 + 3i) + (1 − i) = ?", "3 + 2i", "3 + 4i", "1 + 2i"]],
+"maths:4":[["Range of 4, 9, 2, 7?", "7", "9", "5"], ["Standard deviation = ?", "√variance", "variance²", "mean ÷ n"], ["Mean of 2, 4, 6?", "4", "6", "12"], ["A lower coefficient of variation means?", "More consistent", "Less consistent", "Bigger mean"], ["Variance = ?", "Σ(x − mean)² / n", "Σx / n", "L − S"], ["Coefficient of variation = ?", "(SD ÷ mean) × 100", "mean ÷ SD", "SD × mean"], ["SD of 5, 5, 5, 5?", "0", "5", "1"], ["Coefficient of range = ?", "(L − S)/(L + S)", "L − S", "L + S"]],
+"maths:5":[["lim (x + 3) as x → 2?", "5", "2", "3"], ["lim (x² − 9)/(x − 3) as x → 3?", "6", "0", "9"], ["lim (sin x)/x as x → 0?", "1", "0", "∞"], ["lim (x³ − 8)/(x − 2) as x → 2?", "12", "8", "4"], ["Putting in the value gives 0/0. You should?", "Factorise or rationalise", "Write 0", "Write 1"], ["lim (eˣ − 1)/x as x → 0?", "1", "0", "e"], ["lim (x² − 1)/(x − 1) as x → 1?", "2", "0", "1"], ["lim (sin 2x)/x as x → 0?", "2", "1", "0"]],
+"maths:6":[["Probability of a head on one coin?", "1/2", "1", "1/4"], ["Probability a die shows 6?", "1/6", "1/2", "6"], ["P(A) = 0.3. P(not A) = ?", "0.7", "0.3", "1.3"], ["Cards in a pack?", "52", "54", "48"], ["P(a sure event) = ?", "1", "0", "0.5"], ["Two coins: total outcomes?", "4", "2", "3"], ["P(A ∪ B) = ?", "P(A) + P(B) − P(A ∩ B)", "P(A) × P(B)", "P(A) − P(B)"], ["Probability of a red card from 52?", "1/2", "1/4", "1/13"]],
+"maths:7":[["5th term of 2, 5, 8, …?", "14", "13", "17"], ["Common ratio of 3, 6, 12, …?", "2", "3", "6"], ["1 + 2 + … + 10 = ?", "55", "50", "100"], ["Geometric mean of 2 and 8?", "4", "5", "16"], ["nth term of an AP?", "a + (n − 1)d", "a rⁿ⁻¹", "n(n + 1)/2"], ["Common difference of 5, 9, 13, …?", "4", "5", "9"], ["4th term of 3, 6, 12, …?", "24", "18", "21"], ["Arithmetic mean of 6 and 10?", "8", "16", "60"]],
+"maths:8":[["Slope of the line through (0, 0) and (2, 6)?", "3", "2", "6"], ["Slope of y = 2x + 5?", "2", "5", "7"], ["Slopes of perpendicular lines multiply to?", "−1", "0", "1"], ["Parallel lines have?", "Equal slopes", "Slopes multiplying to −1", "Zero slope"], ["Slope-intercept form?", "y = mx + c", "x = my + c", "y = m/x"], ["Slope of a horizontal line?", "0", "1", "Not defined"], ["Slope of 2x + y − 3 = 0?", "−2", "2", "3"], ["Slope = tan θ, where θ is the angle with?", "The x-axis", "The y-axis", "The origin"]],
+"maths:9":[["sin 30° = ?", "1/2", "√3/2", "1"], ["sin²θ + cos²θ = ?", "1", "0", "2"], ["In quadrant III, which is positive?", "tan", "sin", "cos"], ["tan 45° = ?", "1", "0", "√3"], ["cos 60° = ?", "1/2", "√3/2", "0"], ["tan θ = ?", "sin θ ÷ cos θ", "cos θ ÷ sin θ", "sin θ × cos θ"], ["In quadrant II, which is positive?", "sin", "cos", "tan"], ["1 + tan²θ = ?", "sec²θ", "cosec²θ", "cot²θ"]],
+"it:0":[["Tag for the biggest heading?", "<h1>", "<h6>", "<head>"], ["Tag for a line break?", "<br>", "<lb>", "<p>"], ["Tag for a link?", "<a>", "<link>", "<img>"], ["Tag for a table row?", "<tr>", "<td>", "<th>"], ["Tag for an image?", "<img>", "<pic>", "<a>"], ["Tag for a list item?", "<li>", "<ul>", "<list>"], ["Tag for a table data cell?", "<td>", "<tr>", "<table>"], ["Input type to pick only one of many?", "radio", "checkbox", "text"]],
+"it:1":[["1 KB = ?", "1024 bytes", "1000 bits", "8 bytes"], ["A network across a city is a?", "MAN", "LAN", "WAN"], ["SQL command to read data?", "SELECT", "INSERT", "DELETE"], ["India's law on cyber crime?", "IT Act 2000", "Motor Vehicles Act", "RTI Act"], ["SQL command to add a new row?", "INSERT", "SELECT", "CREATE"], ["A network inside one building is a?", "LAN", "WAN", "MAN"], ["Fake messages that steal passwords?", "Phishing", "Formatting", "Browsing"], ["Column that uniquely identifies each row?", "Primary key", "Any column", "Row number"]],
+"eng:0":[["In a formal letter, the date comes?", "Below the sender's address", "At the very end", "After the subject"], ["A formal letter to an officer ends with?", "Yours faithfully", "Your loving friend", "Bye"], ["The subject line of an email should be?", "Short and clear", "A full paragraph", "Left empty"], ["A report is written in which tense?", "Past", "Future", "Present continuous"], ["An email to a friend is?", "Informal", "Formal", "A report"], ["A formal email ends with?", "Yours sincerely", "Love", "See ya"], ["A report's heading should?", "Say what happened in a few words", "Be a full paragraph", "Be left out"], ["Formal letters use?", "Full forms like “do not”", "Short forms like “don't”", "Emojis"]],
+"eng:1":[["She ___ to school every day.", "goes", "went", "going"], ["Passive of “Ravi wrote a letter”?", "A letter was written by Ravi.", "A letter is wrote by Ravi.", "Ravi was written a letter."], ["He said, “I am tired.” In indirect speech?", "He said that he was tired.", "He said that I am tired.", "He says he tired."], ["___ honest man", "An", "A", "The"], ["Passive of “She is cooking food”?", "Food is being cooked by her.", "Food was cooked by her.", "Food is cooked by her."], ["He said, “I like tea.” Indirect?", "He said that he liked tea.", "He said that I like tea.", "He says he like tea."], ["___ university", "A", "An", "The"], ["Negative of “She reads books”?", "She does not read books.", "She not reads books.", "She do not read books."]],
+"eng:2":[["“As brave as a lion” is a?", "Simile", "Metaphor", "Personification"], ["“The wind whispered” is?", "Personification", "Simile", "Alliteration"], ["“Time is money” is a?", "Metaphor", "Simile", "Hyperbole"], ["Rhyme scheme of lines ending cat, mat, sun, fun?", "aabb", "abab", "abcd"], ["“Peter Piper picked a peck” is?", "Alliteration", "Simile", "Metaphor"], ["“I've told you a million times” is?", "Hyperbole", "Personification", "Simile"], ["A poem with no rhyme is in?", "Free verse", "Rhyme scheme aabb", "Alliteration"], ["The theme of a poem is?", "What it is really about", "Its title", "The poet's name"]],
+"eng:3":[["Best first step with an unseen passage?", "Read the questions first", "Start writing at once", "Skip to the last line"], ["A word you don't know: what do you do?", "Guess from the sentence around it", "Leave the answer blank", "Write any word"], ["For true or false, you should?", "Find the line that proves it", "Guess", "Always write true"], ["A personal response answer needs?", "Your opinion and one reason", "Only one word", "The passage copied out"], ["In answers, change “I” in the passage to?", "The writer", "Me", "You"], ["The main idea is?", "What the whole passage is about", "The first word", "The longest line"], ["Answers to factual questions are usually?", "In the passage", "Made up", "Only in the title"], ["A good title for a passage is?", "Short and about the main idea", "A copied paragraph", "The writer's name"]]
 };
+// Practicals. Experiments are the usual ones; tick the ones your college's journal has.
+const PRAC = {"phy": {"name": "Physics", "note": "Practicals are 30 marks: usually one experiment in the exam, plus your journal and viva.", "exps": ["Vernier callipers: volume of a cylinder", "Micrometer screw gauge: diameter of a wire", "Simple pendulum: find g from a graph of L against T²", "Convex lens: focal length by the u–v method", "Ohm's law: resistance from a V–I graph", "Resonance tube: speed of sound in air", "Newton's law of cooling: cooling curve of hot water", "p-n junction diode: forward and reverse bias graphs"], "viva": [["Least count of a vernier calliper?", "Usually 0.01 cm (0.1 mm): the smallest length it can measure."], ["Least count of a micrometer screw gauge?", "Usually 0.001 cm (0.01 mm)."], ["What is zero error?", "When the jaws are closed but the zeros don't line up. Correct every reading for it."], ["Formula for g using a pendulum?", "g = 4π²L / T²"], ["Why take several readings?", "To reduce random errors; we use the average."], ["What does a straight V–I graph show?", "Ohm's law holds; the slope gives the resistance R."], ["Formula for focal length from u and v?", "1/f = 1/v − 1/u (with signs)"], ["Why does a diode conduct only one way?", "Forward bias makes the depletion layer thin; reverse bias makes it wide."]]}, "chem": {"name": "Chemistry", "note": "Practicals are 30 marks: usually one experiment in the exam, plus your journal and viva.", "exps": ["Crystallisation: purify impure copper sulphate or alum", "Melting point of an organic compound", "Boiling point of a liquid", "Prepare a standard solution of oxalic acid", "Titration: strength of NaOH using standard oxalic acid", "Paper chromatography: separate the colours in ink", "Lassaigne's test: detect N, S and halogens in an organic compound", "Salt analysis: find one acidic and one basic radical"], "viva": [["What is a standard solution?", "A solution whose concentration is known exactly."], ["Indicator for oxalic acid vs NaOH?", "Phenolphthalein: colourless in acid, turns pink at the end point."], ["What is the end point?", "The point where the reaction is just complete and the indicator changes colour."], ["Why do crystallisation?", "To get a pure solid; the impurities stay in the solution."], ["What is the Rf value?", "Distance moved by the substance ÷ distance moved by the solvent."], ["Why rinse the burette with the solution it will hold?", "So leftover water doesn't dilute the solution."], ["Lassaigne's extract is made by fusing the compound with?", "Sodium metal."], ["What does a pure substance's melting point look like?", "Sharp and fixed. Impurities lower it and spread it out."]]}, "maths": {"name": "Maths", "note": "Practicals are 20 marks: problems from each chapter solved in the practical journal, a short practical exam and viva. Ask your teacher which chapters your journal has.", "exps": ["Angle and its Measurement", "Trigonometry", "Determinants and Matrices", "Straight Line", "Measures of Dispersion", "Probability", "Complex Numbers", "Sequences and Series", "Sets and Relations", "Limits"], "viva": [["Arc length formula?", "s = rθ (θ in radians)."], ["Slope through two points?", "m = (y₂ − y₁)/(x₂ − x₁)"], ["Value of i²?", "−1"], ["Formula for variance?", "Σ(x − mean)² / n"], ["nth term of an AP?", "tₙ = a + (n − 1)d"], ["P(not A)?", "1 − P(A)"], ["Triangle area from vertices?", "½ × |determinant|; 0 means the points are collinear."], ["sin²θ + cos²θ?", "1"]]}, "it": {"name": "IT", "note": "The IT practical is HTML on a computer, plus the journal and viva. Practise typing each page yourself, not copying.", "exps": ["Page with headings, paragraphs, bold and italic", "Ordered and unordered lists", "Table with border, headings and rows", "Form with text box, radio buttons, checkbox and submit", "Page with an image and a link", "Save as .html and open it in a browser"], "viva": [["Full form of HTML?", "HyperText Markup Language."], ["<ol> vs <ul>?", "<ol> is a numbered list; <ul> is a bullet list."], ["Attribute for a link's address?", "href"], ["Attribute for an image's file?", "src"], ["Tag for a table heading cell?", "<th>"], ["File extension of a web page?", ".html (or .htm)"], ["What is a tag?", "A keyword in angle brackets, like <p>, that tells the browser how to show content."], ["Input type to pick several options?", "checkbox"]]}};
+const JOURNAL = ["Aim", "Apparatus", "Diagram (pencil, labelled)", "Formula or theory", "Procedure (short steps)", "Observation table", "Calculation", "Result (with unit)", "Precautions (2–3)"];
 const TIERS = {core:["Must do","gets you past 35"],buffer:["Buffer","pushes you toward 50"],extra:["Extra","the cushion, if you have time"]};
 
 // Weeks run Monday to Sunday. ch = chapter index for Physics, Chemistry, Maths that week.
@@ -987,6 +1032,7 @@ const best = (sid,i) => Number(store.get(qKey(sid,i))||0);
 const starsOf = (sid,i) => ((S(sid).ch[i].v.length?isOn(sid,i,"v"):isOn(sid,i,"r"))?1:0)+(isOn(sid,i,"w")?1:0)+(best(sid,i)>=3?1:0);
 const starHTML = n => `<span class="stars" aria-label="${n} of 3 stars">${"★".repeat(n)}<span class="off">${"★".repeat(3-n)}</span></span>`;
 const hotOn = (sid,i) => store.get("fyjc11:hot:"+sid+":"+i)==="1";
+const pracOn = (sid,i) => store.get("fyjc11:prac:"+sid+":"+i)==="1";
 const journalOn = sid => store.get("fyjc11:"+sid+":journal")==="1";
 function totalXP(){
   let x=0;
@@ -994,6 +1040,8 @@ function totalXP(){
     s.ch.forEach((c,i)=>{x+=(isOn(s.id,i,"v")?10:0)+(isOn(s.id,i,"r")?5:0)+(isOn(s.id,i,"w")?25:0);const b=best(s.id,i);x+=b===4?50:b===3?30:0});
     if(journalOn(s.id))x+=50;
   });
+  Object.entries(PRAC).forEach(([sid,P])=>P.exps.forEach((e,i)=>{if(pracOn(sid,i))x+=5}));
+  x+=Math.min(Number(store.get("fyjc11:raids")||0),40)*20;
   return x;
 }
 const totalStars = () => SUBJECTS.reduce((a,s)=>a+s.ch.reduce((b,c,i)=>b+starsOf(s.id,i),0),0);
@@ -1025,7 +1073,9 @@ const BADGES = [
   ["📐","Maths core","All must-do Maths written",()=>coreDone("maths")],
   ["💻","Coder","Beat the HTML boss",()=>best("it",0)>=3],
   ["⭐","Star collector","Collect 30 stars",()=>totalStars()>=30],
-  ["🏆","Safe at 50","Must-do + buffer written in all three",safeDone]
+  ["🏆","Safe at 50","Must-do + buffer written in all three",safeDone],
+  ["⚡","Raider","Win 3 revision raids",()=>Number(store.get("fyjc11:raids")||0)>=3],
+  ["🔬","Lab ready","Write 10 practicals in your journals",()=>Object.entries(PRAC).reduce((a,[sid,P])=>a+P.exps.filter((e,i)=>pracOn(sid,i)).length,0)>=10]
 ];
 
 // ---------- feedback: sound + buzz ----------
@@ -1124,9 +1174,11 @@ function quizStart(){
   for(const s of SUBJECTS) for(let i=0;i<s.ch.length;i++) if(best(s.id,i)<3) return s.id+":"+i;
   return "phy:0";
 }
+const beaten=()=>SUBJECTS.flatMap(s=>s.ch.map((c,i)=>s.id+":"+i)).filter(k=>{const [a,b]=k.split(":");return best(a,+b)>=3});
+const raids=()=>Number(store.get("fyjc11:raids")||0);
 function renderPick(){
-  const cur=qCur||quizStart();
-  qpick.innerHTML=SUBJECTS.map(s=>`<optgroup label="${s.name}">${s.ch.map((c,i)=>{const b=best(s.id,i);const k=s.id+":"+i;return `<option value="${k}"${k===cur?" selected":""}>${b>=3?"✓ ":""}${esc(c.t)}${b?` (best ${b}/4)`:""}</option>`}).join("")}</optgroup>`).join("");
+  const cur=qCur||quizStart(), nb=beaten().length;
+  qpick.innerHTML=`<optgroup label="Revision"><option value="raid"${cur==="raid"?" selected":""}${nb<2?" disabled":""}>Revision raid: mixed questions${nb<2?" (beat 2 bosses first)":` · ${raids()} won`}</option></optgroup>`+SUBJECTS.map(s=>`<optgroup label="${s.name}">${s.ch.map((c,i)=>{const b=best(s.id,i);const k=s.id+":"+i;return `<option value="${k}"${k===cur?" selected":""}>${b>=3?"✓ ":""}${esc(c.t)}${b?` (best ${b}/4)`:""}</option>`}).join("")}</optgroup>`).join("");
 }
 function renderCleared(){
   document.getElementById("cleared").textContent="Bosses beaten: "+SUBJECTS.map(s=>s.name+" "+s.ch.filter((c,i)=>best(s.id,i)>=3).length+"/"+s.ch.length).join(" · ");
@@ -1134,13 +1186,14 @@ function renderCleared(){
 qpick.addEventListener("change",()=>renderQuiz(qpick.value));
 let QS=null;
 function renderQuiz(k){
-  qCur=k; const [sid,i]=k.split(":");
-  QS={k,sid,i:+i,n:0,score:0,qs:(QUIZ[k]||[]).map(q=>({q:q[0],right:q[1],opts:shuffle(q.slice(1))}))};
-  document.getElementById("h-quiz").textContent=S(sid).ch[+i].t;
-  document.getElementById("boss-subj").textContent=S(sid).name+" boss · level "+(+i+1);
+  qCur=k; const raid=k==="raid"; const [sid,i]=raid?["raid",0]:k.split(":");
+  const pool=raid?beaten().flatMap(b=>QUIZ[b]||[]):(QUIZ[k]||[]);
+  QS={k,sid,i:+i,raid,n:0,score:0,qs:shuffle(pool).slice(0,4).map(q=>({q:q[0],right:q[1],opts:shuffle(q.slice(1))}))};
+  document.getElementById("h-quiz").textContent=raid?"Revision raid":S(sid).ch[+i].t;
+  document.getElementById("boss-subj").textContent=raid?"Mixed questions from bosses you've beaten":S(sid).name+" boss · level "+(+i+1);
   const mon=document.getElementById("monster");
-  mon.style.setProperty("--m",{phy:"#7b5cff",chem:"#34c26a",maths:"#ff9f1c",it:"#2fa8ff",eng:"#ff5fa2"}[sid]);
-  document.getElementById("m-glyph").textContent={phy:"Ω",chem:"H₂O",maths:"π",it:"</>",eng:"Aa"}[sid];
+  mon.style.setProperty("--m",{phy:"#7b5cff",chem:"#34c26a",maths:"#ff9f1c",it:"#2fa8ff",eng:"#ff5fa2",raid:"#ffbf1f"}[sid]);
+  document.getElementById("m-glyph").textContent={phy:"Ω",chem:"H₂O",maths:"π",it:"</>",eng:"Aa",raid:"★"}[sid];
   mon.setAttribute("class","monster idle");
   document.querySelectorAll("#hp i").forEach(h=>h.classList.remove("hit"));
   renderQ();
@@ -1160,12 +1213,13 @@ qform.addEventListener("change",e=>{
   setTimeout(()=>{QS.n++; QS.lock=false; if(QS.n<QS.qs.length) renderQ(); else finishQuiz()}, RM?400:(ok?850:1500));
 });
 function finishQuiz(){
-  const {k,sid,i,score}=QS; const before=totalXP();
-  if(score>best(sid,i)) store.set(qKey(sid,i),String(score));
+  const {k,sid,i,score,raid}=QS; const before=totalXP();
+  if(raid){ if(score>=3) store.set("fyjc11:raids",String(raids()+1)); }
+  else if(score>best(sid,i)) store.set(qKey(sid,i),String(score));
   markActive();
   const gain=totalXP()-before;
-  const msg=score===4?"Flawless! Boss destroyed, 4/4.":score===3?"Boss defeated, 3/4.":`Boss survived (${score}/4). Read the highlighted points and try again.`;
-  qform.innerHTML=`<div class="qres${score>=3?" pass":""}" role="status">${msg}${gain>0?` +${gain} XP`:""}</div><div class="row"><button class="btn ghost" type="button" data-retry>Rematch</button><button class="btn ghost" type="button" data-go="${sid}" data-i="${i}">Open the level</button></div>`;
+  const msg=raid?(score>=3?`Raid won, ${score}/4!`:`Raid lost (${score}/4). Each one mixes new questions; go again.`):score===4?"Flawless! Boss destroyed, 4/4.":score===3?"Boss defeated, 3/4.":`Boss survived (${score}/4). Read the highlighted points and try again.`;
+  qform.innerHTML=`<div class="qres${score>=3?" pass":""}" role="status">${msg}${gain>0?` +${gain} XP`:""}</div><div class="row"><button class="btn ghost" type="button" data-retry>${raid?"New raid":"Rematch"}</button>${raid?"":`<button class="btn ghost" type="button" data-go="${sid}" data-i="${i}">Open the level</button>`}</div>`;
   document.getElementById("monster").setAttribute("class",score>=3?"monster dead":"monster laugh");
   if(score>=3){confetti();sfx("win");buzz([40,40,40,40,120])}
   if(gain>0) toast("+"+gain+" XP");
@@ -1174,6 +1228,55 @@ function finishQuiz(){
 qform.addEventListener("submit",e=>e.preventDefault());
 qform.addEventListener("click",e=>{if(e.target.closest("[data-retry]")) renderQuiz(QS.k)});
 function openQuiz(k){qpick.value=k;renderQuiz(k);bossEl.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}
+
+
+// ---------- Practicals ----------
+let pracTab=store.get("fyjc11:prac-tab")||"phy"; if(!PRAC[pracTab]) pracTab="phy";
+function renderPrac(){
+  document.getElementById("prac-tabs").innerHTML=Object.entries(PRAC).map(([sid,P])=>{const n=P.exps.filter((e,i)=>pracOn(sid,i)).length;return `<button role="tab" type="button" data-prac="${sid}" aria-selected="${sid===pracTab}">${P.name}<span class="cnt">${n}/${P.exps.length}</span></button>`}).join("");
+  const P=PRAC[pracTab];
+  document.getElementById("prac-body").innerHTML=`<p class="small muted">${esc(P.note)}</p>
+  <div class="cols">
+    <div class="box"><h3>Experiments in your journal</h3><p class="small muted">These are the usual ones. Your college's list may differ: tick the ones you've written.</p>
+      <div class="pracs">${P.exps.map((e,i)=>`<label class="tick${pracOn(pracTab,i)?" on":""}"><input type="checkbox" data-prac-i="${i}"${pracOn(pracTab,i)?" checked":""}>${esc(e)}</label>`).join("")}</div></div>
+    <div class="box"><h3>Viva questions</h3><p class="small muted">Say the answer out loud first, then tap “Check”.</p>
+      <ol class="write">${P.viva.map(q=>`<li>${esc(q[0])}<details><summary>Check</summary><span class="ans">${esc(q[1])}</span></details></li>`).join("")}</ol></div>
+    ${pracTab==="maths"||pracTab==="it"?"":`<div class="box"><h3>How to write each experiment</h3><ol class="plain">${JOURNAL.map(j=>`<li>${esc(j)}</li>`).join("")}</ol><p class="small muted">Get every page signed by the teacher. An unsigned journal can cost marks.</p></div>`}
+  </div>`;
+}
+document.getElementById("prac-tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-prac]");if(b){pracTab=b.dataset.prac;store.set("fyjc11:prac-tab",pracTab);renderPrac()}});
+document.getElementById("prac-body").addEventListener("change",e=>{
+  const c=e.target.closest("input[data-prac-i]"); if(!c)return; e.stopPropagation();
+  const before=totalXP(); store.set("fyjc11:prac:"+pracTab+":"+c.dataset.pracI,c.checked?"1":"0");
+  const gain=totalXP()-before; if(gain>0){markActive();toast("+"+gain+" XP");sfx("xp");buzz(20)}
+  renderPrac(); renderHUD();
+});
+
+// ---------- Share progress ----------
+function progressText(){
+  const xp=totalXP(), lv=Math.floor(xp/LV)+1, nm=(store.get("fyjc11:name")||"").trim();
+  const ad=activeDays().sort(), last=ad[ad.length-1];
+  const lines=["11th Pass Plan: progress"+(nm?" ("+nm+")":""),"Level "+lv+" · "+xp+" XP · "+streak()+"-day streak"];
+  SUBJECTS.forEach(s=>{const w=s.ch.filter((c,i)=>isOn(s.id,i,"w")).length, b=s.ch.filter((c,i)=>best(s.id,i)>=3).length;lines.push(s.name+": "+w+"/"+s.ch.length+" chapters written, "+b+(b===1?" boss":" bosses")+" beaten")});
+  const pw=Object.entries(PRAC).reduce((a,[sid,P])=>a+P.exps.filter((e,i)=>pracOn(sid,i)).length,0), pt=Object.values(PRAC).reduce((a,P)=>a+P.exps.length,0);
+  lines.push("Practicals written: "+pw+"/"+pt, "Revision raids won: "+raids(), "Last studied: "+(last?(last===ymd(today)?"today":fmt(last)):"not yet"));
+  return lines.join("\n");
+}
+async function shareProgress(){
+  const text=progressText();
+  if(navigator.share){try{await navigator.share({text});return}catch(e){if(e&&e.name==="AbortError")return}}
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+}
+document.addEventListener("click",e=>{if(e.target.closest("[data-share]"))shareProgress()});
+
+// ---------- Install as an app (GitHub Pages only) ----------
+let installEv=null;
+const inst=document.getElementById("install");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e;if(store.get("fyjc11:install-dismissed")!=="1")inst.hidden=false});
+window.addEventListener("appinstalled",()=>{inst.hidden=true;toast("Installed! Open it from your home screen.")});
+document.getElementById("install-go").addEventListener("click",async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;inst.hidden=true});
+document.getElementById("install-no").addEventListener("click",()=>{inst.hidden=true;store.set("fyjc11:install-dismissed","1")});
+if("serviceWorker" in navigator&&location.protocol==="https:"&&/github\.io$/.test(location.hostname)){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 
 // ---------- Level map ----------
 let active=store.get("fyjc11:tab")||"phy"; if(!S(active))active="phy";
@@ -1268,7 +1371,7 @@ function mergeIn(other,otherAt){
   other=clean(other); const mine=snapshot(); const myAt=Number(mine["fyjc11:saved-at"]||0);
   const otherNewer=otherAt>myAt; const out=otherNewer?{...mine,...other}:{...other,...mine};
   new Set([...Object.keys(mine),...Object.keys(other)]).forEach(k=>{
-    if(k.startsWith("fyjc11:quiz:")||k==="fyjc11:best-streak") out[k]=String(Math.max(Number(mine[k])||0,Number(other[k])||0));
+    if(k.startsWith("fyjc11:quiz:")||k==="fyjc11:best-streak"||k==="fyjc11:raids") out[k]=String(Math.max(Number(mine[k])||0,Number(other[k])||0));
     if(k==="fyjc11:days"){const p=x=>{try{const a=JSON.parse(x||"[]");return Array.isArray(a)?a.filter(d=>typeof d==="string"):[]}catch(e){return []}};out[k]=JSON.stringify([...new Set([...p(mine[k]),...p(other[k])])].sort().slice(-150))}
   });
   Object.entries(out).forEach(([k,v])=>rawSet(k,v));
@@ -1339,7 +1442,7 @@ document.addEventListener("click",e=>{
   location.href="intent://www.youtube.com"+u.pathname+u.search+"#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url="+encodeURIComponent(u.href)+";end";
 },true);
 
-renderToday(); renderMap(); renderPick(); renderQuiz(qpick.value); renderCleared(); renderHUD(); renderBackup();
+renderToday(); renderMap(); renderPick(); renderQuiz(qpick.value); renderCleared(); renderPrac(); renderHUD(); renderBackup();
 }
 </script>
 </body>
