@@ -199,7 +199,22 @@ section{display:grid;gap:16px}
 .vid.main a{font-size:18px}
 .play{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--hot);color:#fff;font-size:12px;margin-right:6px;vertical-align:1px}
 .pre{border:2px dashed var(--vio);border-radius:14px;padding:12px 16px;display:grid;gap:8px;background:var(--vio-soft)}
-.pre h5{margin:0;font:800 18px/1.1 "Baloo 2",sans-serif}
+.pre h5{margin:0}
+.pre summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;cursor:pointer;list-style:none}
+.pre summary::-webkit-details-marker{display:none}
+.pre summary::after{content:"Hide";margin-left:auto;font-size:13px;font-weight:700;color:var(--vio)}
+.pre:not([open]) summary::after{content:"Show"}
+.pre[open] summary{margin-bottom:8px}
+.sec{display:grid;gap:10px;border-top:2px dashed var(--soft-line);padding-top:14px}
+.stp{display:flex;align-items:center;gap:10px;margin:0;font:800 20px/1.1 "Baloo 2",sans-serif}
+.sn{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:16px}
+.tick{display:flex;gap:10px;align-items:center;min-height:48px;padding:6px 12px;border:2px solid var(--soft-line);border-radius:12px;font-weight:700;cursor:pointer;width:fit-content;max-width:100%}
+.tick input{width:22px;height:22px;margin:0;accent-color:var(--win);flex:none}
+.tick.on{background:var(--win-soft);border-color:var(--win)}
+.chap-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;border-top:2px solid var(--soft-line);padding-top:14px}
+.sw{width:20px;height:20px;flex:none}
+.chap-nav .btn{white-space:nowrap;padding:6px 12px;font-size:15px}
+.chap-nav button:last-child{justify-self:end}.chap-nav button:first-child{justify-self:start}
 .pre dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:15px}
 .pre dt{font-weight:700}.pre dd{margin:0}
 .pre .vid .k{width:8.5em;white-space:nowrap}
@@ -209,7 +224,7 @@ section{display:grid;gap:16px}
 .write{margin:0;padding-left:1.4em;display:grid;gap:9px}
 .write details{display:inline}
 .write summary{display:inline;cursor:pointer;color:var(--vio);font-size:14px;font-weight:700;margin-left:6px}
-.write .ans{display:block;font-size:15px;background:var(--hl);padding:2px 8px;border-radius:6px;margin-top:4px;width:fit-content}
+.write .ans{white-space:pre-line;display:block;font-size:15px;background:var(--hl);padding:2px 8px;border-radius:6px;margin-top:4px;width:fit-content}
 code{font-size:15px;background:var(--vio-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .skip{font-size:15px;color:var(--muted)}
 
@@ -505,7 +520,7 @@ const PL = id => "https://www.youtube.com/playlist?list=" + id;
 const SUBJECTS = [
 { id:"phy", name:"Physics", theory:70, practical:30,
   note:'All chapters, one playlist: <a href="'+PL("PLsXTrqeHkD8huUJmc7gDK6t01qH_Cx3Yn")+'">Class 11 Physics – EasyLearning Maharashtra</a>',
-  skip:"Leave out: Mathematical Methods, Motion in a Plane, Laws of Motion, Mechanical Properties of Solids, Electrostatics (long numericals).",
+  skip:"Not in this plan: Mathematical Methods, Motion in a Plane, Laws of Motion, Mechanical Properties of Solids, Electrostatics (long numericals).",
   ch:[
   { tier:"core", t:"Units and Measurements",
     v:[["Watch","Units and Measurements | One Shot | Maharashtra Board – PW Maharashtra",YT("VGaxM9SjXwg")]],
@@ -514,7 +529,7 @@ const SUBJECTS = [
        "Dimensional analysis checks a formula, converts units and finds relations.",
        "<mark>Percentage error = (mean absolute error ÷ mean value) × 100</mark>.",
        "Significant figures: non-zero digits count; zeros between digits count; leading zeros (0.002) don't."],
-    w:[["List the 7 SI base quantities and their units."],["Find the dimensions of force and energy."],["Check dimensionally whether v = u + at is correct."],["State 3 rules of significant figures with examples."],["Define percentage error and write its formula."]]},
+    w:[["List the 7 SI base quantities and their units.","Length – metre (m)\nMass – kilogram (kg)\nTime – second (s)\nElectric current – ampere (A)\nTemperature – kelvin (K)\nAmount of substance – mole (mol)\nLuminous intensity – candela (cd)"],["Find the dimensions of force and energy.","Force = mass × acceleration = [M] × [L T⁻²] = [M L T⁻²]\nEnergy = force × distance = [M L T⁻²] × [L] = [M L² T⁻²]"],["Check dimensionally whether v = u + at is correct.","v → [L T⁻¹]\nu → [L T⁻¹]\nat → [L T⁻²] × [T] = [L T⁻¹]\nEvery term has the same dimensions, so the equation is dimensionally correct."],["State 3 rules of significant figures with examples.","1. All non-zero digits count: 245 has 3.\n2. Zeros between non-zero digits count: 2005 has 4.\n3. Zeros before the first non-zero digit don't count: 0.0025 has 2.\n(Bonus: zeros at the end after a decimal point count: 2.50 has 3.)"],["Define percentage error and write its formula.","Percentage error = (mean absolute error ÷ mean value) × 100%.\nExample: mean 50 cm, mean absolute error 0.5 cm → (0.5 ÷ 50) × 100 = 1%."]]},
   { tier:"core", t:"Thermal Properties of Matter",
     v:[["Watch","Ch 7 Thermal Properties of Matter Part 1 | Maharashtra Board – Amar Jadhav Academy",YT("p7Gfy6jSYCw")],["Playlist","Ch 7 Thermal properties of matter – Physics Made easy",PL("PLiFyyQ76FRqzBEGhxDgZ8wp0DLG4g5zs0")]],
     l:["<mark>F = (9/5)C + 32</mark>; <mark>K = C + 273.15</mark>.",
@@ -522,7 +537,7 @@ const SUBJECTS = [
        "<mark>Q = m c ΔT</mark> (heating); <mark>Q = m L</mark> (melting or boiling).",
        "Heat moves by conduction (solids), convection (liquids, gases), radiation (no medium).",
        "Newton's law of cooling: rate of cooling ∝ temperature difference with surroundings."],
-    w:[["Convert 100 °C to °F and K.","212 °F and 373.15 K"],["Define coefficient of linear expansion."],["Heat needed to raise 2 kg of water by 10 °C? (c = 4200 J/kg·K)","84 000 J"],["Explain conduction, convection and radiation with one example each."],["State Newton's law of cooling."]]},
+    w:[["Convert 100 °C to °F and K.","°F = (9/5) × 100 + 32 = 180 + 32 = 212 °F\nK = 100 + 273.15 = 373.15 K"],["Define coefficient of linear expansion.","The increase in length per unit original length for a 1 °C (1 K) rise in temperature.\nα = ΔL ÷ (L₀ × ΔT). Unit: /°C or /K."],["Heat needed to raise 2 kg of water by 10 °C? (c = 4200 J/kg·K)","Q = m c ΔT = 2 × 4200 × 10 = 84 000 J"],["Explain conduction, convection and radiation with one example each.","Conduction: heat passes from particle to particle in a solid. A steel spoon in hot tea gets hot.\nConvection: hot liquid or gas rises and carries heat with it. Water boiling in a pot; sea breeze.\nRadiation: heat travels as waves, no medium needed. The Sun's heat reaching Earth."],["State Newton's law of cooling.","The rate of loss of heat of a body is directly proportional to the difference between its temperature and the temperature of its surroundings (for small differences).\ndT/dt ∝ (T − T₀)"]]},
   { tier:"core", t:"Optics",
     v:[["Watch","11th Physics | 9. Optics | One Shot – Pradeep Giri Sir",YT("t8Q7ppjjx6c")]],
     l:["Laws of reflection and refraction; refractive index n = c / v.",
@@ -530,7 +545,7 @@ const SUBJECTS = [
        "<mark>1/v − 1/u = 1/f</mark>; magnification m = v/u; <mark>power P = 1/f</mark> (f in metres, unit dioptre).",
        "Convex lens converges light; concave lens diverges it.",
        "A prism splits white light into colours (dispersion)."],
-    w:[["State the two conditions for total internal reflection."],["Object 30 cm from a convex lens of f = 20 cm. Find the image distance.","v = 60 cm"],["Find the power of a lens with f = 50 cm.","+2 D"],["Draw the ray diagram for a convex lens with the object beyond 2F."],["What is dispersion of light?"]]},
+    w:[["State the two conditions for total internal reflection.","1. Light must travel from a denser medium to a rarer medium (glass → air).\n2. The angle of incidence must be greater than the critical angle."],["Object 30 cm from a convex lens of f = 20 cm. Find the image distance.","u = −30 cm, f = +20 cm\n1/v = 1/f + 1/u = 1/20 − 1/30 = (3 − 2)/60 = 1/60\nv = +60 cm (real image on the other side of the lens)"],["Find the power of a lens with f = 50 cm.","f = 50 cm = 0.5 m\nP = 1/f = 1/0.5 = +2 D"],["Draw the ray diagram for a convex lens with the object beyond 2F.","Ray 1: from the top of the object parallel to the axis, bends through F on the other side.\nRay 2: from the top of the object straight through the centre O, no bending.\nWhere they meet is the image: between F and 2F, real, inverted, smaller."],["What is dispersion of light?","The splitting of white light into its seven colours (VIBGYOR) when it passes through a prism. Each colour bends by a different amount: violet the most, red the least."]]},
   { tier:"core", t:"Semiconductors",
     v:[["Watch","Class 11 Physics Ch 14 Semiconductors | Maharashtra Board – Great Notes",YT("BvqSioPC1-8")],["Backup","Semiconductors Class 11 in 1 Shot – Physics Edupoint",YT("G-ecHncK2lM")]],
     l:["Conductors, insulators and semiconductors differ by energy band gap.",
@@ -539,7 +554,7 @@ const SUBJECTS = [
        "A depletion region forms at the p-n junction.",
        "Forward bias (p to +): current flows. Reverse bias: almost none.",
        "Diode uses: rectifier (AC → DC), LED, solar cell."],
-    w:[["Distinguish n-type and p-type semiconductors (3 points)."],["What is doping and why is it done?"],["What is the depletion region?"],["Draw a p-n junction in forward and reverse bias."],["Draw and explain a half-wave rectifier."]]},
+    w:[["Distinguish n-type and p-type semiconductors (3 points).","n-type: doped with pentavalent atoms (P, As) | majority carriers are electrons | impurity is called a donor.\np-type: doped with trivalent atoms (B, Al, Ga) | majority carriers are holes | impurity is called an acceptor."],["What is doping and why is it done?","Doping: adding a very small amount of a suitable impurity to a pure semiconductor.\nWhy: to increase its conductivity and to make n-type or p-type material."],["What is the depletion region?","A thin region on both sides of the p-n junction that has no free electrons or holes. Electrons and holes cross the junction and cancel, leaving only fixed ions. These ions create a barrier potential."],["Draw a p-n junction in forward and reverse bias.","Forward bias: p connected to + of the battery, n to −. Depletion layer becomes thin; current flows.\nReverse bias: p to −, n to +. Depletion layer becomes wide; almost no current flows."],["Draw and explain a half-wave rectifier.","Circuit: AC supply (transformer) → one diode → load resistor.\nPositive half cycle: diode is forward biased, current flows through the load.\nNegative half cycle: diode is reverse biased, no current.\nOutput: only the positive halves, a pulsating DC."]]},
   { tier:"core", t:"Electromagnetic Waves and Communication System",
     v:[["Watch","EM Waves & Communication System | XI Science MH | Part 1 – TNC Education",YT("0_rbtX8bGjw")],["Backup","Class 11 Physics Ch 13 | Maharashtra Board – Eduzone Learning Solution",YT("JDHEoJEZXPo")]],
     l:["EM waves are transverse, need no medium, travel at <mark>c = 3 × 10⁸ m/s</mark>; <mark>c = f λ</mark>.",
@@ -548,7 +563,7 @@ const SUBJECTS = [
        "Communication system: transmitter → channel → receiver.",
        "Modulation (AM, FM) allows long distance and small antennas.",
        "Propagation: ground wave, sky wave, space wave."],
-    w:[["List the EM spectrum in order with one use of each."],["State 3 properties of EM waves."],["Draw the block diagram of a communication system."],["Why is modulation needed?"],["Name and explain the 3 modes of propagation."]]},
+    w:[["List the EM spectrum in order with one use of each.","Radio waves – radio and TV broadcasting\nMicrowaves – radar, microwave oven\nInfrared – TV remote, heaters\nVisible light – seeing\nUltraviolet – sterilising water\nX-rays – bone imaging\nGamma rays – cancer treatment\n(Frequency increases down the list.)"],["State 3 properties of EM waves.","1. They are transverse waves.\n2. They need no medium; they travel through vacuum.\n3. In vacuum they all travel at c = 3 × 10⁸ m/s."],["Draw the block diagram of a communication system.","Information source → Transmitter → Channel → Receiver → User (destination)\nNoise gets added in the channel."],["Why is modulation needed?","1. Antenna size: a low-frequency signal would need a huge antenna (about λ/4 long). A high-frequency carrier keeps the antenna small.\n2. More power is radiated at high frequency, so the signal goes further.\n3. Signals from different stations don't mix."],["Name and explain the 3 modes of propagation.","Ground wave: travels along the Earth's surface; low frequencies (up to about 2 MHz); AM radio.\nSky wave: reflected back to Earth by the ionosphere; 2–30 MHz; long-distance radio.\nSpace wave: travels in a straight line (line of sight); above 30 MHz; TV, mobile, satellite."]]},
   { tier:"core", t:"Gravitation",
     v:[["Watch","Gravitation Class 11 One Shot | Detailed Revision – Akshay Sir, PW Class 11 Science (NCERT)",YT("GJ7QNcLBWOQ")]],
     l:["Kepler: orbits are ellipses; equal areas in equal times; <mark>T² ∝ r³</mark>.",
@@ -556,15 +571,15 @@ const SUBJECTS = [
        "<mark>g = GM / R²</mark> ≈ 9.8 m/s²; g falls with height and depth.",
        "Escape velocity <mark>v = √(2GM/R)</mark> ≈ 11.2 km/s for Earth.",
        "Astronauts feel weightless because they and the satellite fall freely together."],
-    w:[["State Kepler's three laws."],["State Newton's law of gravitation and the value of G."],["Derive g = GM/R²."],["Define escape velocity; give its value for Earth.","≈ 11.2 km/s"],["Why do astronauts feel weightless?"]]},
+    w:[["State Kepler's three laws.","1. Law of orbits: each planet moves in an elliptical orbit with the Sun at one focus.\n2. Law of areas: the line joining the planet and the Sun sweeps equal areas in equal times.\n3. Law of periods: T² ∝ r³ (square of the time period ∝ cube of the average distance)."],["State Newton's law of gravitation and the value of G.","Every body attracts every other body with a force directly proportional to the product of their masses and inversely proportional to the square of the distance between them.\nF = G m₁m₂ / r²,  G = 6.67 × 10⁻¹¹ N m²/kg²"],["Derive g = GM/R².","Take a body of mass m on Earth's surface (Earth's mass M, radius R).\nIts weight: F = mg\nGravitational force on it: F = GMm / R²\nThese are the same force: mg = GMm / R²\nCancel m: g = GM / R²"],["Define escape velocity; give its value for Earth.","The minimum speed with which a body must be thrown up so that it escapes Earth's gravity and never returns.\nvₑ = √(2GM/R) ≈ 11.2 km/s"],["Why do astronauts feel weightless?","The astronaut and the satellite both fall freely towards Earth with the same acceleration, so the floor doesn't push back on the astronaut (no normal reaction). Gravity is still acting; they just don't feel their weight."]]},
   { tier:"buffer", t:"Sound",
     v:[["Watch","11th Physics | Chapter 8 | Sound | Lecture 1 | Maharashtra Board – JR Tutorials",YT("qgwp-Hmml6E")],["Playlist","Class 11 ch.8 Sound | Maharashtra board – Physics Made easy",PL("PLiFyyQ76FRqyiNODeU1VgcmL-g2rWzoyy")]],
     l:["Transverse waves (vibration ⟂ direction) vs longitudinal waves (vibration ∥ direction, e.g. sound).",
        "Terms: amplitude, wavelength λ, frequency f, period <mark>T = 1/f</mark>.",
        "<mark>v = f λ</mark>. Speed of sound in air ≈ 340 m/s; faster in liquids and solids.",
        "Echo: reflected sound heard separately; needs about 17 m to the wall.",
-       "Beats: <mark>beat frequency = f₁ − f₂</mark>. Human hearing 20 Hz – 20 kHz."],
-    w:[["Define amplitude, wavelength and frequency."],["Transverse vs longitudinal waves (3 points)."],["f = 500 Hz, λ = 0.68 m. Find the speed.","340 m/s"],["What is an echo? Minimum distance needed?","≈ 17 m"],["Forks of 256 Hz and 260 Hz: beats per second?","4"]]},
+       "<mark>Doppler effect</mark>: pitch sounds higher when the source comes towards you, lower when it moves away (a passing ambulance siren). Human hearing: 20 Hz – 20 kHz."],
+    w:[["Define amplitude, wavelength and frequency.","Amplitude: the maximum displacement of a particle from its mean position.\nWavelength (λ): distance between two neighbouring crests (or compressions).\nFrequency (f): number of waves passing a point in one second; unit hertz (Hz)."],["Transverse vs longitudinal waves (3 points).","Transverse: particles vibrate perpendicular to the wave's direction | crests and troughs | e.g. a wave on a string.\nLongitudinal: particles vibrate along the wave's direction | compressions and rarefactions | e.g. sound in air."],["f = 500 Hz, λ = 0.68 m. Find the speed.","v = f λ = 500 × 0.68 = 340 m/s"],["What is an echo? Minimum distance needed?","Echo: sound heard again after it reflects off a wall or cliff.\nThe ear holds a sound for 0.1 s, so the sound must travel 340 × 0.1 = 34 m there and back. The wall must be at least 34 ÷ 2 = 17 m away."],["What is the Doppler effect? Give one example.","The apparent change in the frequency (pitch) of sound when the source and the listener move towards or away from each other.\nExample: an ambulance siren sounds higher as it comes towards you and lower as it goes away."]]},
   { tier:"extra", t:"Electric Current Through Conductors",
     v:[["Watch","Electric Current Through Conductor in 1 Shot | Maharashtra Board – PW Maharashtra",YT("TsG6d2VWuKA")],["Backup","Electric current through conductor | Maharashtra board ch.11 – State Board Wale Bhaiya",YT("s4Hi4eOt4-s")]],
     l:["Current I = Q / t (ampere). <mark>Ohm's law: V = I R</mark>.",
@@ -572,7 +587,7 @@ const SUBJECTS = [
        "<mark>Series: R = R₁ + R₂</mark>. <mark>Parallel: 1/R = 1/R₁ + 1/R₂</mark>.",
        "Power P = V I = I² R. Energy in kWh on the electricity bill.",
        "Colour code of carbon resistors; superconductors have zero resistance at low temperature."],
-    w:[["State Ohm's law."],["Find R if V = 12 V and I = 2 A.","6 Ω"],["2 Ω and 3 Ω in series and in parallel: total?","5 Ω and 1.2 Ω"],["A 100 W bulb runs 10 hours. Energy in kWh?","1 kWh"],["What is a superconductor?"]]},
+    w:[["State Ohm's law.","At constant temperature, the current through a conductor is directly proportional to the potential difference across it.\nV = I R"],["Find R if V = 12 V and I = 2 A.","R = V / I = 12 / 2 = 6 Ω"],["2 Ω and 3 Ω in series and in parallel: total?","Series: R = 2 + 3 = 5 Ω\nParallel: 1/R = 1/2 + 1/3 = 3/6 + 2/6 = 5/6, so R = 6/5 = 1.2 Ω"],["A 100 W bulb runs 10 hours. Energy in kWh?","Energy = power × time = 100 W × 10 h = 1000 Wh = 1 kWh"],["What is a superconductor?","A material whose resistance becomes zero below a certain very low temperature (its critical temperature). Example: mercury below 4.2 K. Use: strong magnets in MRI machines."]]},
   { tier:"extra", t:"Magnetism",
     v:[["Watch","Magnetism | One Shot Revision | Physics Class 11 | Maha board – Physics HQ",YT("-bVRvBzP8NI")],["Backup","Magnetism | HSC 11 | Physics – Unacademy Maharashtra Board",YT("rz8jT_W4phk")]],
     l:["A bar magnet has north and south poles; like poles repel, unlike attract.",
@@ -580,11 +595,11 @@ const SUBJECTS = [
        "Earth behaves like a huge bar magnet; elements: declination, dip (inclination), horizontal component.",
        "Materials: <mark>diamagnetic</mark> (weakly repelled), <mark>paramagnetic</mark> (weakly attracted), <mark>ferromagnetic</mark> (strongly attracted: iron, nickel, cobalt).",
        "Magnetic dipole moment m = pole strength × length."],
-    w:[["State 3 properties of magnetic field lines."],["Define angle of dip and declination."],["Dia-, para- and ferromagnetic materials with one example each."],["Draw the field lines of a bar magnet."],["Why does a compass needle point north?"]]}
+    w:[["State 3 properties of magnetic field lines.","1. Outside the magnet they go from N to S; inside, from S to N (closed loops).\n2. Two field lines never cross.\n3. They are crowded where the field is strong (near the poles)."],["Define angle of dip and declination.","Angle of dip: the angle Earth's magnetic field makes with the horizontal.\nDeclination: the angle between the geographic meridian (true north) and the magnetic meridian at a place."],["Dia-, para- and ferromagnetic materials with one example each.","Diamagnetic: weakly repelled by a magnet – copper, bismuth, water.\nParamagnetic: weakly attracted – aluminium, platinum.\nFerromagnetic: strongly attracted – iron, nickel, cobalt."],["Draw the field lines of a bar magnet.","Draw a rectangle marked N and S. Draw curved lines that leave N, loop round and enter S, with arrows from N to S. Lines never cross and are closer together near the poles."],["Why does a compass needle point north?","The needle is a small magnet. Earth behaves like a huge bar magnet whose magnetic south pole is near the geographic north, so the needle's north pole is pulled towards geographic north."]]}
   ]},
 { id:"chem", name:"Chemistry", theory:70, practical:30,
   note:"Pawan Wagh Academy splits chapters into parts; continue with the next part on the same channel.",
-  skip:"Leave out: Chemical Equilibrium, Redox Reactions, Chemical Bonding (hard to learn quickly).",
+  skip:"Not in this plan: Introduction to Analytical Chemistry, Basic Analytical Techniques, Chemical Bonding, Redox Reactions, Elements of Groups 13–15, Chemical Equilibrium, Hydrocarbons. Bonding, Redox and Equilibrium are hard to learn quickly. Try the others only after every level here has 3 stars.",
   ch:[
   { tier:"core", t:"Some Basic Concepts of Chemistry",
     v:[["Watch","Some Basic Concepts of Chemistry | One Shot | Maharashtra Board – PW Maharashtra",YT("SrRkdq_cJFg")],["Backup","Some basic concepts of chemistry | Maharashtra Board – State Board Wale Bhaiya",YT("0g7k6lsLBV0")]],
@@ -593,7 +608,7 @@ const SUBJECTS = [
        "<mark>Moles = mass ÷ molar mass</mark>. H₂O = 18, CO₂ = 44, NaCl = 58.5 g/mol.",
        "% composition = (mass of element ÷ molar mass) × 100.",
        "Empirical formula = simplest ratio (CH₂O); molecular = actual (C₆H₁₂O₆)."],
-    w:[["State the law of conservation of mass and of definite proportions."],["Define mole and Avogadro number."],["How many moles are in 36 g of water?","2 mol"],["Find the percentage of oxygen in H₂O.","≈ 88.9%"],["Empirical vs molecular formula, with an example."]]},
+    w:[["State the law of conservation of mass and of definite proportions.","Conservation of mass: in a chemical reaction, total mass of reactants = total mass of products. Mass is neither created nor destroyed.\nDefinite proportions: a compound always has the same elements in the same fixed ratio by mass. Water always has H : O = 1 : 8."],["Define mole and Avogadro number.","Mole: the amount of substance that contains 6.022 × 10²³ particles (atoms, molecules or ions).\nAvogadro number Nₐ = 6.022 × 10²³"],["How many moles are in 36 g of water?","Molar mass of H₂O = 2 × 1 + 16 = 18 g/mol\nMoles = mass ÷ molar mass = 36 ÷ 18 = 2 mol"],["Find the percentage of oxygen in H₂O.","Molar mass of H₂O = 18\n% O = (16 ÷ 18) × 100 ≈ 88.9%"],["Empirical vs molecular formula, with an example.","Empirical formula: simplest whole-number ratio of atoms – CH₂O for glucose.\nMolecular formula: the actual number of atoms in one molecule – C₆H₁₂O₆.\nMolecular = n × empirical (here n = 6)."]]},
   { tier:"core", t:"Structure of Atom",
     v:[["Watch","Structure of Atom Class 11th Chemistry Part 1 – Pawan Wagh Academy",YT("6B0Mh_mE92g")]],
     l:["Electron (Thomson), proton (Goldstein), neutron (Chadwick).",
@@ -602,7 +617,7 @@ const SUBJECTS = [
        "<mark>Z = protons; A = protons + neutrons</mark>. Isotopes: same Z (¹²C, ¹⁴C). Isobars: same A.",
        "Aufbau (low energy first), Pauli (2 per orbital, opposite spins), Hund (fill singly first).",
        "Order: 1s 2s 2p 3s 3p 4s 3d …"],
-    w:[["Write 3 observations of Rutherford's experiment."],["State the postulates of Bohr's model."],["Define isotopes and isobars with one example each."],["Electronic configuration of Na (11), Cl (17), K (19).","Na 1s² 2s² 2p⁶ 3s¹ · Cl …3s² 3p⁵ · K …3p⁶ 4s¹"],["State Hund's rule and Pauli's exclusion principle."]]},
+    w:[["Write 3 observations of Rutherford's experiment.","1. Most α-particles went straight through → the atom is mostly empty space.\n2. A few were deflected by small angles → positive charge is concentrated in the centre.\n3. Very few (about 1 in 20 000) bounced back → the nucleus is very small and heavy."],["State the postulates of Bohr's model.","1. Electrons move round the nucleus in fixed circular orbits (shells).\n2. Each orbit has a fixed energy; an electron in it does not lose energy.\n3. Energy is absorbed when an electron jumps to a higher orbit and released when it drops to a lower one.\n4. Angular momentum of the electron = nh/2π."],["Define isotopes and isobars with one example each.","Isotopes: same atomic number, different mass number – ¹²C and ¹⁴C.\nIsobars: same mass number, different atomic number – ⁴⁰Ar and ⁴⁰Ca."],["Electronic configuration of Na (11), Cl (17), K (19).","Na (11): 1s² 2s² 2p⁶ 3s¹\nCl (17): 1s² 2s² 2p⁶ 3s² 3p⁵\nK (19): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹"],["State Hund's rule and Pauli's exclusion principle.","Hund's rule: orbitals of equal energy (like the three p orbitals) first get one electron each, with the same spin, before any pairing.\nPauli's exclusion principle: no two electrons in an atom can have all four quantum numbers the same, so one orbital holds at most 2 electrons with opposite spins."]]},
   { tier:"core", t:"Modern Periodic Table",
     v:[["Watch","Modern Periodic Table Class 11th Chemistry Part 1 – Pawan Wagh Academy",YT("VomxQZWHYVw")]],
     l:["<mark>Modern periodic law</mark>: properties are a periodic function of atomic number.",
@@ -610,7 +625,7 @@ const SUBJECTS = [
        "Atomic radius: <mark>decreases across</mark> a period, <mark>increases down</mark> a group.",
        "Ionisation enthalpy and electronegativity: increase across, decrease down. Fluorine is the most electronegative.",
        "Metallic character: decreases across, increases down."],
-    w:[["State the modern periodic law."],["Explain the trend of atomic radius."],["Define ionisation enthalpy and give its trend."],["Name the 4 blocks with one element each."],["Why are noble gases unreactive?"]]},
+    w:[["State the modern periodic law.","The physical and chemical properties of elements are a periodic function of their atomic numbers."],["Explain the trend of atomic radius.","Across a period (left → right): decreases. Nuclear charge increases and pulls the electrons closer, while the shell stays the same.\nDown a group: increases, because a new shell is added each time."],["Define ionisation enthalpy and give its trend.","Ionisation enthalpy: the energy needed to remove the outermost electron from an isolated gaseous atom.\nTrend: increases across a period, decreases down a group."],["Name the 4 blocks with one element each.","s-block: sodium (Na)\np-block: chlorine (Cl)\nd-block: iron (Fe)\nf-block: uranium (U)"],["Why are noble gases unreactive?","Their outermost shell is completely filled (ns² np⁶; helium 1s²). This stable arrangement means they don't need to gain, lose or share electrons."]]},
   { tier:"core", t:"Nuclear Chemistry and Radioactivity",
     v:[["Playlist","Nuclear Chemistry – Class 11 HSC – Akacademy Mumbai",PL("PL-PIfsArkTei6elVZIvnh3NJT8cD44BNp")],["Backup","Nuclear Chemistry and Radioactivity Part 2 – Pawan Wagh Academy",YT("RtrxFVgzINU")]],
     l:["Nucleus = protons + neutrons; stability depends on the n/p ratio.",
@@ -618,14 +633,14 @@ const SUBJECTS = [
        "Half-life: time for half the nuclei to decay; <mark>t½ = 0.693 / λ</mark>.",
        "Fission: heavy nucleus splits (reactors). Fusion: light nuclei join (the Sun).",
        "Uses: cancer treatment (Co-60), carbon dating (C-14), power."],
-    w:[["Compare α, β and γ rays."],["Define half-life and write its formula."],["Fission vs fusion."],["Write 3 uses of radioisotopes."],["What is radioactivity?"]]},
+    w:[["Compare α, β and γ rays.","α: helium nucleus | charge +2 | lowest penetration (stopped by paper) | highest ionising power.\nβ: fast electron | charge −1 | medium penetration (stopped by aluminium).\nγ: electromagnetic wave | no charge | highest penetration (needs thick lead) | lowest ionising power."],["Define half-life and write its formula.","Half-life: the time in which half the nuclei of a radioactive sample decay.\nt½ = 0.693 / λ (λ = decay constant)"],["Fission vs fusion.","Fission: a heavy nucleus (U-235) splits into two lighter nuclei and releases energy. Used in nuclear reactors.\nFusion: light nuclei (hydrogen) join to form a heavier nucleus (helium). Needs a very high temperature. Powers the Sun."],["Write 3 uses of radioisotopes.","1. Medicine: Co-60 for cancer treatment, I-131 for the thyroid.\n2. Carbon dating: C-14 finds the age of fossils and old wood.\n3. Agriculture and industry: P-32 to study how plants take up fertiliser; finding leaks in pipes."],["What is radioactivity?","The spontaneous emission of α, β or γ radiation by unstable nuclei. Discovered by Henri Becquerel in uranium."]]},
   { tier:"core", t:"Chemistry in Everyday Life",
     v:[["Watch","Chemistry in Everyday Life Class 11th Chemistry Part 1 – Pawan Wagh Academy",YT("E25Ux16P9cs")]],
     l:["Food: carbohydrates, proteins, fats, vitamins, minerals; balanced diet.",
        "<mark>Analgesics</mark> relieve pain (aspirin, paracetamol). <mark>Antibiotics</mark> kill bacteria (penicillin). <mark>Antacids</mark> reduce acidity (Mg(OH)₂).",
        "Antiseptics on skin (Dettol); disinfectants on floors and toilets.",
        "Soaps: sodium salts of fatty acids, weak in hard water. Detergents work in hard water too."],
-    w:[["What are analgesics? Give 2 examples."],["What are antibiotics? Give one example."],["What are antacids? Give one example."],["Antiseptics vs disinfectants."],["Soaps vs detergents."]]},
+    w:[["What are analgesics? Give 2 examples.","Drugs that relieve pain without making you unconscious. Examples: aspirin, paracetamol."],["What are antibiotics? Give one example.","Drugs made from (or by) microorganisms that kill bacteria or stop them growing. Example: penicillin."],["What are antacids? Give one example.","Substances that neutralise extra acid in the stomach. Example: magnesium hydroxide, Mg(OH)₂ (milk of magnesia)."],["Antiseptics vs disinfectants.","Antiseptic: kills germs on living tissue (skin, wounds) – Dettol, tincture of iodine.\nDisinfectant: kills germs on non-living things (floors, toilets); too strong for skin – phenol, bleaching powder."],["Soaps vs detergents.","Soaps: sodium or potassium salts of long-chain fatty acids, made from oils; form scum and don't lather in hard water.\nDetergents: synthetic; work well in hard water too."]]},
   { tier:"core", t:"Basic Principles of Organic Chemistry",
     v:[["Watch","11th Chemistry | 14. Basic Principles of OC | Lecture 2 | IUPAC – Pradeep Giri Sir",YT("WoTk5anaeik")]],
     l:["Carbon forms chains (catenation) and 4 bonds (tetravalency).",
@@ -634,7 +649,7 @@ const SUBJECTS = [
        "Prefixes: <mark>meth 1, eth 2, prop 3, but 4, pent 5, hex 6</mark>.",
        "IUPAC: longest chain → number from the end nearest the branch → branches in alphabetical order.",
        "Homolytic fission → free radicals; heterolytic → ions. Electrophile (H⁺), nucleophile (OH⁻)."],
-    w:[["Define functional group and homologous series."],["IUPAC names of CH₃OH, CH₃CH₂OH, CH₃COOH.","methanol, ethanol, ethanoic acid"],["Draw 2-methylpropane."],["Homolytic vs heterolytic fission."],["Define electrophile and nucleophile with examples."]]},
+    w:[["Define functional group and homologous series.","Functional group: an atom or group of atoms that decides a compound's chemical properties – –OH in alcohols.\nHomologous series: a family of compounds with the same functional group, each member differing from the next by –CH₂– – CH₃OH, C₂H₅OH, C₃H₇OH."],["IUPAC names of CH₃OH, CH₃CH₂OH, CH₃COOH.","CH₃OH: methanol (1 C + ‑ol)\nCH₃CH₂OH: ethanol (2 C + ‑ol)\nCH₃COOH: ethanoic acid (2 C + ‑oic acid)"],["Draw 2-methylpropane.","CH₃–CH(CH₃)–CH₃\nA 3-carbon chain (propane) with a CH₃ branch on carbon 2."],["Homolytic vs heterolytic fission.","Homolytic: the bond breaks evenly, each atom keeps one electron, giving free radicals (Cl₂ → 2Cl•). Needs light or heat.\nHeterolytic: the bond breaks unevenly, one atom takes both electrons, giving ions (a cation and an anion)."],["Define electrophile and nucleophile with examples.","Electrophile: 'electron-loving', positive or electron-short – H⁺, NO₂⁺.\nNucleophile: 'nucleus-loving', negative or has a lone pair – OH⁻, Cl⁻, NH₃."]]},
   { tier:"buffer", t:"States of Matter",
     v:[["Watch","States of Matter | One-Shot | Class 11 Chemistry – Unacademy Class 11 & 12 (NCERT)",YT("OtvozXBaOy0")]],
     l:["Solid, liquid, gas differ by intermolecular forces and particle movement.",
@@ -642,7 +657,7 @@ const SUBJECTS = [
        "<mark>Charles' law</mark>: V / T = constant at constant P (T in kelvin).",
        "<mark>Ideal gas equation: P V = n R T</mark>, R = 8.314 J/mol·K.",
        "Liquids: vapour pressure, surface tension (why drops are round), viscosity (resistance to flow)."],
-    w:[["State Boyle's law."],["State Charles' law."],["Write the ideal gas equation and the meaning of each term."],["A gas at 2 atm takes 3 L. Volume at 1 atm, same temperature?","6 L"],["Define surface tension and viscosity."]]},
+    w:[["State Boyle's law.","At constant temperature, the volume of a fixed mass of gas is inversely proportional to its pressure.\nPV = constant, or P₁V₁ = P₂V₂"],["State Charles' law.","At constant pressure, the volume of a fixed mass of gas is directly proportional to its absolute temperature (in kelvin).\nV/T = constant, or V₁/T₁ = V₂/T₂"],["Write the ideal gas equation and the meaning of each term.","PV = nRT\nP = pressure, V = volume, n = number of moles, R = gas constant (8.314 J/mol·K), T = temperature in kelvin."],["A gas at 2 atm takes 3 L. Volume at 1 atm, same temperature?","Boyle's law: P₁V₁ = P₂V₂\n2 × 3 = 1 × V₂ → V₂ = 6 L"],["Define surface tension and viscosity.","Surface tension: the force per unit length acting on a liquid's surface; it makes the surface act like a stretched skin, so drops are round.\nViscosity: a liquid's resistance to flow. Honey is more viscous than water."]]},
   { tier:"extra", t:"Adsorption and Colloids",
     v:[["Watch","Adsorption and Colloid Class 11 Chemistry One Shot | HSC – Vedantu Maharashtra",YT("XxuH6oBQZrM")],["Backup","Adsorption and Colloids Class 11th Chemistry Part 1 – Pawan Wagh Academy",YT("U2c7CuVnY4Y")]],
     l:["<mark>Adsorption</mark>: molecules stick on a surface (charcoal removing colour). Absorption: soaks through the whole body.",
@@ -650,7 +665,7 @@ const SUBJECTS = [
        "Colloid: particle size between a true solution and a suspension (1–1000 nm).",
        "Examples: milk (emulsion), fog (aerosol), butter, jelly (gel), smoke.",
        "<mark>Tyndall effect</mark>: colloids scatter light (sunbeam in a dusty room). Brownian motion: zig-zag movement."],
-    w:[["Adsorption vs absorption, with an example."],["Physical vs chemical adsorption (3 points)."],["What is a colloid? Give 3 examples from daily life."],["Explain the Tyndall effect."],["Write 3 uses of adsorption."]]},
+    w:[["Adsorption vs absorption, with an example.","Adsorption: the substance collects only on the surface – charcoal removing colour or gases.\nAbsorption: the substance spreads through the whole material – a sponge soaking up water."],["Physical vs chemical adsorption (3 points).","Physical: weak van der Waals forces | low heat released | reversible.\nChemical: real chemical bonds | high heat released | usually irreversible, forms a single layer."],["What is a colloid? Give 3 examples from daily life.","A mixture whose particles (1–1000 nm) stay spread through a medium; they don't settle and can't be seen by eye.\nExamples: milk, fog, butter (also jelly, smoke, ink)."],["Explain the Tyndall effect.","When a beam of light passes through a colloid, the particles scatter the light and the beam's path becomes visible. Examples: a sunbeam in a dusty room, car headlights in fog. True solutions don't show it."],["Write 3 uses of adsorption.","1. Gas masks: charcoal adsorbs poisonous gases.\n2. Animal charcoal removes colour from sugar solution.\n3. Silica gel keeps things dry by adsorbing moisture."]]},
   { tier:"extra", t:"Elements of Group 1 and 2",
     v:[["Watch","Elements of Group 1 and 2 | Class 11 | Chapter 8 | Part 1 – Unacademy MH Board Scholars",YT("zK9kQVWxfWY")],["Backup","Elements of Groups 1 and 2 Part 1 | Maharashtra New Syllabus – Billion Education",YT("BB9UyXkMTEg")]],
     l:["Group 1 = alkali metals (Li, Na, K, Rb, Cs); Group 2 = alkaline earth metals (Be, Mg, Ca, Sr, Ba).",
@@ -658,18 +673,18 @@ const SUBJECTS = [
        "Very reactive; react with water to give hydroxides and hydrogen gas.",
        "Down the group: atomic size increases, reactivity increases.",
        "Uses: NaCl (salt), NaOH (soap making), CaCO₃ (limestone, cement), Mg in alloys."],
-    w:[["Name the elements of group 1 and group 2."],["Write the general electronic configuration of each group."],["Write the reaction of sodium with water.","2Na + 2H₂O → 2NaOH + H₂"],["Why are alkali metals stored in kerosene?"],["Write 3 uses of group 1 or 2 compounds."]]}
+    w:[["Name the elements of group 1 and group 2.","Group 1: lithium (Li), sodium (Na), potassium (K), rubidium (Rb), caesium (Cs), francium (Fr).\nGroup 2: beryllium (Be), magnesium (Mg), calcium (Ca), strontium (Sr), barium (Ba), radium (Ra)."],["Write the general electronic configuration of each group.","Group 1: [noble gas] ns¹\nGroup 2: [noble gas] ns²"],["Write the reaction of sodium with water.","2Na + 2H₂O → 2NaOH + H₂"],["Why are alkali metals stored in kerosene?","They are very reactive. In air they react quickly with oxygen and moisture, and sodium can even catch fire. Kerosene keeps air and water away."],["Write 3 uses of group 1 or 2 compounds.","1. NaCl: common salt in food.\n2. NaOH: making soap and paper.\n3. CaCO₃: making cement and lime."]]}
   ]},
 { id:"maths", name:"Maths", theory:80, practical:20,
   note:"Maths is learned by solving. After each video, solve 5 textbook examples, then the 5 questions.",
-  skip:"Leave out: Trigonometry II, Functions, Continuity, Differentiation, Conic Sections, Induction & Binomial.",
+  skip:"Not in this plan: Trigonometry I and II, Circle, Conic Sections, Permutations and Combinations, Induction and Binomial Theorem, Functions, Continuity, Differentiation. Try Trigonometry I first if every level here has 3 stars.",
   ch:[
   { tier:"core", t:"Angle and its Measurement",
     v:[["Watch","11th Maths | Angle & Its Measurement in 20 Mins – Pradeep Giri Sir",YT("tTp8JrZQ_KQ")],["Backup","Angle and it's Measurement One-Shot – Pawan Wagh Academy",YT("zwgUdMuiv9g")]],
     l:["<mark>π radians = 180°</mark>. Degrees → radians: × π/180. Radians → degrees: × 180/π.",
        "<mark>Arc length s = rθ</mark>; <mark>sector area = ½ r²θ</mark> (θ in radians).",
        "Clock: minute hand 6° per minute; hour hand 0.5° per minute."],
-    w:[["Convert 120° and 225° to radians.","2π/3, 5π/4"],["Convert 5π/6 and 3π/4 to degrees.","150°, 135°"],["Arc length for r = 14 cm, θ = 60°.","≈ 14.67 cm"],["Sector area for r = 7 cm, θ = π/3.","≈ 25.67 cm²"],["Angle between clock hands at 3:30.","75°"]]},
+    w:[["Convert 120° and 225° to radians.","Multiply by π/180.\n120 × π/180 = 2π/3\n225 × π/180 = 5π/4"],["Convert 5π/6 and 3π/4 to degrees.","Multiply by 180/π.\n5π/6 × 180/π = 150°\n3π/4 × 180/π = 135°"],["Arc length for r = 14 cm, θ = 60°.","θ = 60° = π/3\ns = rθ = 14 × π/3 = 14 × 22/21 ≈ 14.67 cm"],["Sector area for r = 7 cm, θ = π/3.","A = ½ r²θ = ½ × 49 × π/3 = ½ × 49 × 22/21 ≈ 25.67 cm²"],["Angle between clock hands at 3:30.","Hour hand: 3 × 30° + 30 × 0.5° = 105°\nMinute hand: 30 × 6° = 180°\nAngle = 180° − 105° = 75°"]]},
   { tier:"core", t:"Sets and Relations",
     v:[["Watch","Sets & Relations | Practice set 5.1 | MH Board Maths 2 – Champion Zaid",YT("FcDRtYTN5nQ")],["Then","Exercise 5.2 Sets & Relations | Maharashtra Board – Sahaj Shikshan",YT("bl7PK0XBHyw")]],
     l:["Sets: empty, finite, infinite, subset. A set of n elements has <mark>2ⁿ subsets</mark>.",
@@ -677,7 +692,7 @@ const SUBJECTS = [
        "<mark>n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</mark>.",
        "A × B = all ordered pairs (a, b).",
        "Reflexive + symmetric + transitive = equivalence relation."],
-    w:[["A = {1,2,3,4}, B = {3,4,5}: find A ∪ B, A ∩ B, A − B.","{1,2,3,4,5}, {3,4}, {1,2}"],["Write the power set of {a, b}.","{∅, {a}, {b}, {a,b}}"],["25 like tea, 20 coffee, 10 both. How many like at least one?","35"],["A = {1,2}, B = {x,y}: find A × B.","{(1,x),(1,y),(2,x),(2,y)}"],["Define reflexive, symmetric and transitive relations."]]},
+    w:[["A = {1,2,3,4}, B = {3,4,5}: find A ∪ B, A ∩ B, A − B.","{1,2,3,4,5}, {3,4}, {1,2}"],["Write the power set of {a, b}.","{∅, {a}, {b}, {a,b}}"],["25 like tea, 20 coffee, 10 both. How many like at least one?","n(T ∪ C) = n(T) + n(C) − n(T ∩ C) = 25 + 20 − 10 = 35"],["A = {1,2}, B = {x,y}: find A × B.","{(1,x),(1,y),(2,x),(2,y)}"],["Define reflexive, symmetric and transitive relations.","Reflexive: every a is related to itself – (a, a) ∈ R.\nSymmetric: if (a, b) ∈ R then (b, a) ∈ R.\nTransitive: if (a, b) ∈ R and (b, c) ∈ R then (a, c) ∈ R."]]},
   { tier:"core", t:"Determinants and Matrices",
     v:[["Watch","Determinants and Matrices Basics Part 1 | MH Board – Nikhil Bhamare",YT("sHFJqVFaKy0")],["Full","Determinants & Matrices Full Chapter One Shot | HSC – Vedantu Maharashtra",YT("U0izyXJuugs")]],
     l:["<mark>|a b; c d| = ad − bc</mark>.",
@@ -685,28 +700,28 @@ const SUBJECTS = [
        "Cramer's rule: <mark>x = Dₓ/D, y = Dᵧ/D</mark>.",
        "Triangle area = ½ |determinant of vertices|; 0 means collinear.",
        "Matrices: add element by element; multiply rows × columns; transpose swaps rows and columns."],
-    w:[["Evaluate |2 3; 1 4|.","5"],["Evaluate a 3×3 determinant from the textbook."],["Solve x + y = 5, x − y = 1 by Cramer's rule.","x = 3, y = 2"],["Find A + B and AB for two 2×2 textbook matrices."],["Find the transpose of a 2×3 matrix."]]},
+    w:[["Evaluate |2 3; 1 4|.","2 × 4 − 3 × 1 = 8 − 3 = 5"],["Evaluate a 3×3 determinant from the textbook.","Method: a₁(b₂c₃ − b₃c₂) − b₁(a₂c₃ − a₃c₂) + c₁(a₂b₃ − a₃b₂)\nExample |1 2 3; 0 1 4; 5 6 0|:\n= 1(0 − 24) − 2(0 − 20) + 3(0 − 5)\n= −24 + 40 − 15 = 1"],["Solve x + y = 5, x − y = 1 by Cramer's rule.","D = |1 1; 1 −1| = −1 − 1 = −2\nDₓ = |5 1; 1 −1| = −5 − 1 = −6\nDᵧ = |1 5; 1 1| = 1 − 5 = −4\nx = Dₓ/D = 3, y = Dᵧ/D = 2"],["Find A + B and AB for two 2×2 textbook matrices.","Example: A = [1 2; 3 4], B = [0 1; 1 0]\nA + B = [1 3; 4 4]\nAB = [1·0 + 2·1, 1·1 + 2·0; 3·0 + 4·1, 3·1 + 4·0] = [2 1; 4 3]"],["Find the transpose of a 2×3 matrix.","Rows become columns.\n[1 2 3; 4 5 6] → transpose = [1 4; 2 5; 3 6] (now 3×2)"]]},
   { tier:"core", t:"Complex Numbers",
     v:[["Watch","11th Maths Complex Numbers | One Shot in 30 Mins – Pradeep Giri Sir",YT("6AlmiYYkTsM")],["Backup","Complex Numbers | Maths 2 One Shot | HSC – Vedantu Maharashtra",YT("slZQwjI5e58")]],
     l:["<mark>i² = −1, i³ = −i, i⁴ = 1</mark>. For iⁿ, use the remainder of n ÷ 4.",
        "z = a + ib; conjugate a − ib; <mark>|z| = √(a² + b²)</mark>.",
        "To divide, multiply top and bottom by the conjugate of the bottom.",
        "Cube roots of unity: <mark>1 + ω + ω² = 0</mark>, ω³ = 1."],
-    w:[["Simplify i³⁵.","−i"],["Multiply (2 + 3i)(1 − i).","5 + i"],["Conjugate and modulus of 3 + 4i.","3 − 4i, 5"],["Write (1 + i)/(1 − i) as a + ib.","i"],["Prove 1 + ω + ω² = 0."]]},
+    w:[["Simplify i³⁵.","35 ÷ 4 leaves remainder 3, so i³⁵ = i³ = −i"],["Multiply (2 + 3i)(1 − i).","= 2 − 2i + 3i − 3i²\n= 2 + i + 3 (because i² = −1)\n= 5 + i"],["Conjugate and modulus of 3 + 4i.","Conjugate: 3 − 4i\n|z| = √(3² + 4²) = √25 = 5"],["Write (1 + i)/(1 − i) as a + ib.","Multiply top and bottom by (1 + i):\n(1 + i)² / (1 − i²) = (1 + 2i − 1) / 2 = 2i/2 = i\nSo a = 0, b = 1."],["Prove 1 + ω + ω² = 0.","ω is a cube root of 1, so ω³ − 1 = 0.\n(ω − 1)(ω² + ω + 1) = 0\nω ≠ 1, so ω² + ω + 1 = 0."]]},
   { tier:"core", t:"Measures of Dispersion",
     v:[["Watch","11th Std Maths | 8. Measures of Dispersion | One Shot – Pradeep Giri Sir",YT("lkKJ9_lDFjM")]],
     l:["<mark>Range = L − S</mark>; coefficient of range = (L − S)/(L + S).",
        "<mark>Variance = Σ(x − mean)² / n</mark>; SD = √variance.",
        "<mark>CV = (SD / mean) × 100</mark>; lower CV = more consistent.",
        "Table columns: x, x − mean, (x − mean)²; add the last column."],
-    w:[["Range and coefficient of range of 12, 15, 9, 20, 18.","11, 0.379"],["Variance and SD of 2, 4, 6, 8, 10.","8, ≈ 2.83"],["Define coefficient of variation."],["Mean 50, SD 10 vs mean 40, SD 5: who is more consistent?","Second (CV 12.5% vs 20%)"],["Solve one SD sum from the textbook."]]},
+    w:[["Range and coefficient of range of 12, 15, 9, 20, 18.","L = 20, S = 9\nRange = 20 − 9 = 11\nCoefficient = (20 − 9)/(20 + 9) = 11/29 ≈ 0.379"],["Variance and SD of 2, 4, 6, 8, 10.","Mean = 30/5 = 6\n(x − 6)²: 16, 4, 0, 4, 16 → total 40\nVariance = 40/5 = 8\nSD = √8 ≈ 2.83"],["Define coefficient of variation.","CV = (SD ÷ mean) × 100. It compares consistency: the set with the smaller CV is more consistent."],["Mean 50, SD 10 vs mean 40, SD 5: who is more consistent?","CV₁ = 10/50 × 100 = 20%\nCV₂ = 5/40 × 100 = 12.5%\nThe second has the lower CV, so it is more consistent."],["Solve one SD sum from the textbook."]]},
   { tier:"core", t:"Limits",
     v:[["Watch","Limits Exercise 7.1 | Basic of Limits | Maharashtra Board – Pawan Wagh Academy",YT("lrvmVcaxu2o")],["Backup","Class 11th Limits Ex 7.1 | Maharashtra – Maths For All, Vasant Gavale",YT("xN_UiAyewQg")]],
     l:["Put the value in first. If you get 0/0, factorise or rationalise.",
        "<mark>lim (xⁿ − aⁿ)/(x − a) = n aⁿ⁻¹</mark> as x → a.",
        "<mark>lim (sin x)/x = 1</mark> as x → 0.",
        "lim (eˣ − 1)/x = 1; lim (aˣ − 1)/x = log a, as x → 0."],
-    w:[["lim (x² − 4)/(x − 2), x → 2.","4"],["lim (x⁵ − 32)/(x − 2), x → 2.","80"],["lim (sin 3x)/x, x → 0.","3"],["lim (x² + 3x + 2), x → 1.","6"],["Solve one rationalisation example from the textbook."]]},
+    w:[["lim (x² − 4)/(x − 2), x → 2.","Putting x = 2 gives 0/0, so factorise:\n(x − 2)(x + 2)/(x − 2) = x + 2\nNow put x = 2: 2 + 2 = 4"],["lim (x⁵ − 32)/(x − 2), x → 2.","32 = 2⁵, so use n aⁿ⁻¹ with n = 5, a = 2:\n5 × 2⁴ = 5 × 16 = 80"],["lim (sin 3x)/x, x → 0.","(sin 3x)/x = 3 × (sin 3x)/(3x)\n(sin 3x)/(3x) → 1, so the limit is 3 × 1 = 3"],["lim (x² + 3x + 2), x → 1.","No 0/0, so just put x = 1: 1 + 3 + 2 = 6"],["Solve one rationalisation example from the textbook.","Example: lim (√(x + 4) − 2)/x, x → 0\nMultiply top and bottom by (√(x + 4) + 2):\n= (x + 4 − 4) / [x(√(x + 4) + 2)] = 1/(√(x + 4) + 2)\nPut x = 0: 1/(2 + 2) = 1/4"]]},
   { tier:"buffer", t:"Probability",
     v:[["Watch","Probability Class 11 One Shot | All Concepts – PW Class 11 Science (NCERT)",YT("8SYrdTmPp9E")]],
     l:["Sample space = all outcomes; event = outcomes we want.",
@@ -714,21 +729,21 @@ const SUBJECTS = [
        "<mark>P(not A) = 1 − P(A)</mark>.",
        "<mark>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</mark>.",
        "Basics: coin 2 outcomes, die 6, two coins 4, pack of cards 52 (4 kings)."],
-    w:[["Probability of an even number on one die.","1/2"],["Two coins tossed: probability of at least one head.","3/4"],["Probability of drawing a king from 52 cards.","1/13"],["If P(A) = 0.3, find P(not A).","0.7"],["P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. Find P(A ∪ B).","0.7"]]},
+    w:[["Probability of an even number on one die.","Even numbers: 2, 4, 6 → 3 out of 6\nP = 3/6 = 1/2"],["Two coins tossed: probability of at least one head.","Outcomes: HH, HT, TH, TT (4)\nAt least one head: HH, HT, TH (3)\nP = 3/4"],["Probability of drawing a king from 52 cards.","4 kings out of 52 → 4/52 = 1/13"],["If P(A) = 0.3, find P(not A).","P(not A) = 1 − 0.3 = 0.7"],["P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. Find P(A ∪ B).","P(A ∪ B) = 0.5 + 0.4 − 0.2 = 0.7"]]},
   { tier:"extra", t:"Sequences and Series",
     v:[["Watch","Sequence And Series | Full Chapter in One Shot | Maharashtra Board – Vedantu Maharashtra",YT("4DUkM_f--fg")],["Playlist","Chp.2 Sequence & Series Class 11 Maths II – Dinesh Sir Live Study",PL("PLWXwwT2SQgRPxzd_ph1v3G5eH7IBxjxOh")]],
     l:["AP: each term adds d. <mark>tₙ = a + (n − 1)d</mark>; <mark>Sₙ = n/2 [2a + (n − 1)d]</mark>.",
        "GP: each term multiplies by r. <mark>tₙ = a rⁿ⁻¹</mark>; Sₙ = a(rⁿ − 1)/(r − 1).",
        "Arithmetic mean of a, b = (a + b)/2; geometric mean = √(ab).",
        "Sum of first n natural numbers = n(n + 1)/2."],
-    w:[["Find the 10th term of 3, 7, 11, …","39"],["Sum of the first 20 terms of 2, 4, 6, …","420"],["Find the 6th term of 2, 6, 18, …","486"],["AM and GM of 4 and 16.","10 and 8"],["Sum of 1 + 2 + … + 50.","1275"]]},
+    w:[["Find the 10th term of 3, 7, 11, …","a = 3, d = 4\nt₁₀ = 3 + (10 − 1) × 4 = 3 + 36 = 39"],["Sum of the first 20 terms of 2, 4, 6, …","a = 2, d = 2, n = 20\nS = 20/2 × [2 × 2 + 19 × 2] = 10 × 42 = 420"],["Find the 6th term of 2, 6, 18, …","a = 2, r = 3\nt₆ = 2 × 3⁵ = 2 × 243 = 486"],["AM and GM of 4 and 16.","AM = (4 + 16)/2 = 10\nGM = √(4 × 16) = √64 = 8"],["Sum of 1 + 2 + … + 50.","n(n + 1)/2 = 50 × 51 / 2 = 1275"]]},
   { tier:"extra", t:"Straight Line",
     v:[["Watch","Straight Lines Class 11 One Shot | All Concepts – PW Class 11 Science (NCERT)",YT("N71_TmYV9qo")],["Maharashtra","Straight Line | Equation of Line in Standard Form Part 4 | Maharashtra Board – P N Deshmukh Sir",YT("3DXo68cPKHU")]],
     l:["<mark>Slope m = (y₂ − y₁)/(x₂ − x₁)</mark> = tan θ.",
        "Parallel lines: equal slopes. Perpendicular: m₁ × m₂ = −1.",
        "Slope-point form: <mark>y − y₁ = m(x − x₁)</mark>. Slope-intercept: y = mx + c.",
        "Two-point form; general form ax + by + c = 0, slope = −a/b."],
-    w:[["Slope of the line through (1, 2) and (3, 8).","3"],["Equation of the line with slope 2 through (1, 3).","y = 2x + 1"],["Are lines with slopes 2 and −1/2 perpendicular?","Yes"],["Slope of 3x + 4y − 7 = 0.","−3/4"],["Equation of the line through (0, 0) and (2, 4).","y = 2x"]]}
+    w:[["Slope of the line through (1, 2) and (3, 8).","m = (8 − 2)/(3 − 1) = 6/2 = 3"],["Equation of the line with slope 2 through (1, 3).","y − 3 = 2(x − 1)\ny = 2x − 2 + 3 = 2x + 1"],["Are lines with slopes 2 and −1/2 perpendicular?","2 × (−1/2) = −1, so yes, they are perpendicular."],["Slope of 3x + 4y − 7 = 0.","Slope = −a/b = −3/4"],["Equation of the line through (0, 0) and (2, 4).","m = (4 − 0)/(2 − 0) = 2\ny − 0 = 2(x − 0) → y = 2x"]]}
   ]},
 { id:"it", name:"IT",
   note:"4 chapters: Basics of IT, DBMS, Web Designing (HTML), Cyber Law. The practical is mostly HTML, so do that first.",
@@ -741,26 +756,34 @@ const SUBJECTS = [
        "Links and images: <code>&lt;a href&gt;</code>, <code>&lt;img src&gt;</code>.",
        "Lists <code>&lt;ol&gt;</code> <code>&lt;ul&gt;</code> <code>&lt;li&gt;</code>; tables <code>&lt;table&gt;</code> <code>&lt;tr&gt;</code> <code>&lt;th&gt;</code> <code>&lt;td&gt;</code>.",
        "Forms: <code>&lt;form&gt;</code>, input types text, radio, checkbox, submit."],
-    w:[["Write the basic structure of an HTML page."],["HTML table of 3 students with name and marks."],["HTML ordered list of 5 fruits."],["HTML form with name, gender (radio) and submit."],["Practise SOP-1 to SOP-4 on a computer twice."]]},
+    w:[["Write the basic structure of an HTML page.","<html>\n<head>\n<title>My page</title>\n</head>\n<body>\nPage content goes here\n</body>\n</html>"],["HTML table of 3 students with name and marks.","<table border=\"1\">\n<tr><th>Name</th><th>Marks</th></tr>\n<tr><td>Amit</td><td>78</td></tr>\n<tr><td>Riya</td><td>85</td></tr>\n<tr><td>Sam</td><td>67</td></tr>\n</table>"],["HTML ordered list of 5 fruits.","<ol>\n<li>Apple</li>\n<li>Mango</li>\n<li>Banana</li>\n<li>Orange</li>\n<li>Grapes</li>\n</ol>"],["HTML form with name, gender (radio) and submit.","<form>\nName: <input type=\"text\" name=\"name\"><br>\nGender: <input type=\"radio\" name=\"g\" value=\"M\"> Male\n<input type=\"radio\" name=\"g\" value=\"F\"> Female<br>\n<input type=\"submit\" value=\"Submit\">\n</form>"],["Practise SOP-1 to SOP-4 on a computer twice."]]},
   { tier:"core", t:"Basics of IT, DBMS and Cyber Law",
     v:[["Watch","11th IT | Chapter 1 | Basics of Information Technology | Lecture 1 – Giri Tutorials",YT("VuhTwuyOl1Y")],["Backup","IT Class 11th | Chapter 1 | Basics of IT | Part 1 – Techno Gyaan",YT("PGFrHw2fM0o")]],
     l:["<b>Basics of IT:</b> input/output devices; memory units <mark>bit, byte, KB, MB, GB, TB</mark>; software types; LAN, MAN, WAN; cloud computing.",
        "<b>DBMS:</b> data vs information, database, DBMS, primary key; SQL <mark>CREATE, INSERT, SELECT, UPDATE, DELETE</mark>.",
        "<b>Cyber Law:</b> hacking, phishing, cyber stalking, identity theft; <mark>IT Act 2000</mark>; safe internet habits."],
-    w:[["List memory units in order."],["LAN vs WAN."],["5 SQL commands and their use."],["Name 3 cyber crimes."],["What is the IT Act 2000?"]]}
+    w:[["List memory units in order.","Bit → Nibble (4 bits) → Byte (8 bits) → KB (1024 bytes) → MB (1024 KB) → GB (1024 MB) → TB (1024 GB)"],["LAN vs WAN.","LAN: small area (a room, building or college) | fast | owned by one organisation.\nWAN: very large area (cities, countries) | slower | uses telephone lines or satellites | the Internet is the biggest WAN."],["5 SQL commands and their use.","CREATE – make a new table\nINSERT – add a row of data\nSELECT – show data\nUPDATE – change existing data\nDELETE – remove rows"],["Name 3 cyber crimes.","1. Hacking: getting into someone's computer without permission.\n2. Phishing: fake emails or messages that steal passwords or bank details.\n3. Cyber stalking: harassing or following someone online."],["What is the IT Act 2000?","India's main law on cyber crime and electronic commerce, passed in 2000 (amended in 2008). It makes electronic records and digital signatures legally valid and sets punishments for cyber crimes."]]}
   ]},
 { id:"eng", name:"English",
   note:'Writing skills follow fixed formats, so they are the fastest marks. Playlist: <a href="'+PL("PLmaP0urFCnDRdwHRaO_u2Z2PMwsBn59F2")+'">12th &amp; 11th English Writing skills – Smart Study Maharashtra board</a>',
   skip:"",
   ch:[
-  { tier:"core", t:"Writing skills, grammar and poetry",
+  { tier:"core", t:"Writing skills: email, letter, report",
     v:[["Watch","3.3 Email Writing | 11th Std English Writing Skill – Pradeep Giri Sir",YT("R0GumBkQTsc")],["Watch","Letter writing format | 11th and 12th English – Shamsundar Mane",YT("gS_APaw_hgk")]],
-    l:["<b>Email:</b> From, To, Subject, salutation, 3 short paragraphs, closing, name.",
-       "<b>Letter:</b> sender's address, date, receiver's address, subject, salutation, body, closing, name.",
-       "<b>Grammar:</b> tenses, active/passive voice, direct/indirect speech, do as directed.",
-       "<b>Poem appreciation:</b> title, poet, rhyme scheme, figures of speech, theme, language, message, opinion.",
-       "<b>Figures of speech:</b> simile (like/as), metaphor, personification, alliteration, repetition, hyperbole."],
-    w:[["Email to the principal asking for a library card."],["Formal letter complaining about irregular water supply."],["Change 5 sentences from active to passive."],["One example each of simile, metaphor and personification."],["Appreciation of one textbook poem using the format."]]}
+    l:["<b>Email:</b> From, To, Subject, salutation (Respected Sir/Madam), body, closing (Yours sincerely), name.", "<b>Email body:</b> 3 short paragraphs – why you are writing, the details, what you want + thank you.", "<b>Formal letter:</b> sender's address, date, receiver's designation and address, subject, salutation, body, closing (Yours faithfully), name.", "<mark>Subject line</mark>: 4–8 words that say the whole point, like “Request for a library card”.", "<b>Report:</b> heading, “by a staff reporter”, place and date, then what happened, who came, what was done and how it ended. Write it in the past tense.", "Get the format right every time: it's the easiest part to score."],
+    w:[["Email to the principal asking for a library card.", "From: [your email]\nTo: [principal's email]\nSubject: Request for a library card\n\nRespected Sir/Madam,\nI am a student of Class 11 Science. I have not yet received my library card.\nI need reference books for Physics and Chemistry to prepare for my exams. Kindly issue me a library card at the earliest.\nThank you.\n\nYours obediently,\n[Your name]\nClass 11 Science"], ["Formal letter complaining about irregular water supply.", "[Your address]\n[Date]\n\nTo,\nThe Ward Officer,\n[Ward office address]\n\nSubject: Irregular water supply in our area\n\nRespected Sir/Madam,\nI am a resident of [area]. For the past two weeks our building has been getting water for only about 30 minutes a day, at no fixed time. Families cannot store enough water for cooking and washing.\nKindly look into the matter and restore a regular supply.\n\nYours faithfully,\n[Your name]"], ["Write subject lines for: asking for leave, a complaint, a request for a certificate.", "Application for leave on 12th January\nComplaint about a broken streetlight\nRequest for a bonafide certificate"], ["List the parts of a formal letter in order.", "Sender's address → date → receiver's designation and address → subject → salutation → body → closing (Yours faithfully) → name"], ["Report on a tree-planting drive held in your college.", "Tree-Planting Drive at College\nBy a staff reporter\n[Place], [Date]: The NSS unit of our college held a tree-planting drive on Saturday. About 60 students and 5 teachers took part. The principal planted the first sapling. 150 saplings of neem and gulmohar were planted on the campus. Students promised to water them every week. The drive ended with a talk on saving water."]]},
+  { tier:"core", t:"Grammar: do as directed",
+    v:[["Watch","English tenses explained in Hindi – Aleena Rais Live",YT("ZqemzNVa0vk")]],
+    l:["<b>Tenses:</b> simple present (he plays), present continuous (is playing), present perfect (has played), simple past (played), future (will play).", "<b>Active → passive:</b> object comes first + form of “be” + 3rd form of the verb + by …: “Ravi wrote a letter” → “A letter <mark>was written</mark> by Ravi”.", "<b>Direct → indirect:</b> remove the quotes, add “that”, move the tense one step back: “I am tired” → he said that he <mark>was</mark> tired.", "<b>Articles:</b> “an” before a vowel sound (an hour, an apple), “a” before a consonant sound (a university), “the” for one particular thing (the Sun).", "<b>Do as directed:</b> read the instruction in brackets twice. Change only what it asks; copy the rest exactly."],
+    w:[["Change 5 sentences from active to passive.", "Ravi writes a letter. → A letter is written by Ravi.\nShe is cooking food. → Food is being cooked by her.\nThey built a house. → A house was built by them.\nThe teacher will check the papers. → The papers will be checked by the teacher.\nThey have finished the work. → The work has been finished by them."], ["Change 3 sentences from direct to indirect speech.", "He said, “I am tired.” → He said that he was tired.\nShe said to me, “Close the door.” → She told me to close the door.\nHe asked, “Where do you live?” → He asked me where I lived."], ["Write one sentence in past, present and future using “play”.", "Past: I played cricket yesterday.\nPresent: I play cricket every day.\nFuture: I will play cricket tomorrow."], ["Fill in a, an or the: __ apple, __ university, __ Sun, __ hour.", "an apple, a university, the Sun, an hour"], ["Make a question and a negative from “She reads books.”", "Question: Does she read books?\nNegative: She does not read books."]]},
+  { tier:"core", t:"Poem appreciation and figures of speech",
+    v:[["Playlist","11th English Poem's Appreciation – SMART STUDY Maharashtra board",PL("PLmaP0urFCnDTyw568hUL03WtI3VMo9jRp")]],
+    l:["<b>Appreciation headings:</b> title, poet, rhyme scheme, figures of speech, theme, language and style, message, your opinion.", "<mark>Simile</mark>: compares using like/as – “as brave as a lion”.", "<mark>Metaphor</mark>: says one thing is another – “time is a thief”. <mark>Personification</mark>: a human action for a non-human thing – “the wind whispered”.", "Alliteration: same first sound repeated (“Peter Piper picked”). Repetition: a word or line repeated. Hyperbole: big exaggeration (“I've told you a million times”).", "<b>Rhyme scheme:</b> give each new line-ending sound a letter: cat / mat / sun / fun → aabb. No rhyme → free verse.", "Learn the poet and theme of every textbook poem: those are easy marks."],
+    w:[["One example each of simile, metaphor and personification.", "Simile: Her smile is as bright as the sun.\nMetaphor: Time is a thief.\nPersonification: The wind whispered through the trees."], ["Name the figure of speech: “The stars danced in the sky.”", "Personification – stars can't dance; a human action is given to them."], ["Name the figure of speech: “Peter Piper picked a peck of pickled peppers.”", "Alliteration – the “p” sound repeats at the start of words."], ["Find the rhyme scheme: “The cat sat on the mat / It looked at me like that / Then ran into the hall / And bumped against the wall.”", "aabb (mat/that, hall/wall)"], ["Write the appreciation of one textbook poem using the 8 headings.", "Write 1–3 lines under each heading:\n1. Title\n2. Poet\n3. Rhyme scheme (or free verse)\n4. Figures of speech – quote 2 lines and name them\n5. Theme – what it is about, in one line\n6. Language and style – simple or rich; the tone\n7. Message – what it teaches\n8. Your opinion – did you like it, and why"]]},
+  { tier:"buffer", t:"Reading an unseen passage",
+    v:[],
+    l:["Read the <mark>questions first</mark>, then the passage. You'll know what to look for.", "Underline the line where each answer is. Most answers are almost word-for-word in the passage.", "Answer in full sentences. Change “I” in the passage to “the writer”.", "New word? Guess its meaning from the sentence around it.", "Personal response questions have no wrong answer: give your opinion and one reason."],
+    w:[["Do one unseen passage from an old paper (about 20 minutes)."], ["Write 3 new words from it and guess their meanings from the sentence."], ["Write a title for the passage and one line on why you chose it."], ["Answer one true-or-false question and copy the line that proves it."], ["Write a 3-line summary of the passage in your own words."]]}
   ]}
 ];
 // Basics each chapter needs (8th–10th std), keyed "subject:chapter index". [idea, plain explanation with an example]
@@ -794,7 +817,10 @@ const PRE = {
 "maths:8":[["Plotting points","(x, y): go x steps right, then y steps up."],["Slope idea","Slope = rise ÷ run: how much it goes up for each step right."],["Rearranging","3x + 4y = 7 → 4y = 7 − 3x → y = (7 − 3x)/4."]],
 "it:0":[["Tags","Most tags come in pairs: <b> opens, </b> closes."],["Saving","Type in Notepad, save as page.html, open it in a browser."]],
 "it:1":[["Computer parts","CPU processes, keyboard and mouse are input, monitor and printer are output."],["Data in tables","A database is like a register: rows for each person, columns for name, roll no, marks."]],
-"eng:0":[["Sentence parts","Subject + verb + object: Ravi (subject) eats (verb) a mango (object)."],["Three times","Past (ate), present (eats), future (will eat)."],["Formal tone","No short forms in letters: write \"do not\", not \"don't\"."]]
+"eng:0":[["Formal tone", "No short forms: write “do not”, not “don't”. No slang, no emojis."], ["Paragraphs", "One idea per paragraph. Leave a line between paragraphs."], ["Formal vs informal", "Formal: to the principal, an officer, a company. Informal: to a friend or family."]],
+"eng:1":[["Sentence parts", "Subject + verb + object: Ravi (subject) eats (verb) a mango (object)."], ["Three times", "Past (ate), present (eats), future (will eat)."], ["Verb forms", "eat – ate – eaten; write – wrote – written. The 3rd form is used in the passive voice."]],
+"eng:2":[["Rhyme", "Words that end with the same sound: cat, mat, hat."], ["Literal vs figurative", "Literal: exactly what it says. Figurative: a picture made with words, like “my heart is broken”."], ["Theme", "What the poem is really about, in one line: nature, friendship, hope …"]],
+"eng:3":[["Main idea", "What the whole passage is about, in one sentence."], ["Context clues", "The words around a new word often explain it."]]
 };
 // Verified basics videos (Hindi unless noted). [title shown, video id]
 const BV = {
@@ -835,7 +861,7 @@ const PREV = {
 "phy:0":["pow","pct"],"phy:1":["heat","state"],"phy:2":["light","frac"],"phy:3":["atom"],"phy:4":["wave"],"phy:5":["sq","mass"],"phy:6":["wave"],"phy:7":["elec","frac"],"phy:8":["mag"],
 "chem:0":["ecm","mol"],"chem:1":["atom"],"chem:2":["ptable"],"chem:3":["atom"],"chem:4":["acid"],"chem:5":["carbon"],"chem:6":["state"],"chem:7":["pure"],"chem:8":["ptable","bal"],
 "maths:0":["angle","frac"],"maths:1":["venn","coord"],"maths:2":["int","lin"],"maths:3":["ident"],"maths:4":["mean","sq"],"maths:5":["fact"],"maths:6":["prob"],"maths:7":["ap"],"maths:8":["coord"],
-"it:0":["html"],"it:1":["comp"],"eng:0":["tense"]
+"it:0":["html"],"it:1":["comp"],"eng:0":["tense"],"eng:1":["tense"],"eng:2":[],"eng:3":[]
 };
 // Quick quiz: 4 questions per chapter. [question, right answer, wrong, wrong]
 const QUIZ = {
@@ -845,7 +871,7 @@ const QUIZ = {
 "phy:3":[["Pure silicon is?","An intrinsic semiconductor","An extrinsic semiconductor","A metal"],["n-type is made by adding?","Pentavalent atoms (P)","Trivalent atoms (B)","Copper"],["Majority carriers in p-type?","Holes","Electrons","Protons"],["A rectifier changes?","AC to DC","DC to AC","Light to sound"]],
 "phy:4":[["Speed of EM waves in vacuum?","3 × 10⁸ m/s","340 m/s","3 × 10⁵ m/s"],["Which has the highest frequency?","Gamma rays","Radio waves","Infrared"],["A TV remote uses?","Infrared","X-rays","Ultraviolet"],["c = ?","f λ","f / λ","λ / f"]],
 "phy:5":[["Value of g on Earth?","9.8 m/s²","6.67 m/s²","11.2 m/s²"],["Escape velocity from Earth?","11.2 km/s","9.8 km/s","3 km/s"],["Distance doubles. Gravitational force becomes?","¼","½","2 times"],["Kepler's first law: planets move in?","Ellipses","Squares","Straight lines"]],
-"phy:6":[["Sound in air is which kind of wave?","Longitudinal","Transverse","Electromagnetic"],["f = 50 Hz. Period T?","0.02 s","50 s","0.5 s"],["Speed of sound in air is about?","340 m/s","3 × 10⁸ m/s","34 m/s"],["Forks of 256 Hz and 260 Hz give how many beats per second?","4","516","2"]],
+"phy:6":[["Sound in air is which kind of wave?","Longitudinal","Transverse","Electromagnetic"],["f = 50 Hz. Period T?","0.02 s","50 s","0.5 s"],["Speed of sound in air is about?","340 m/s","3 × 10⁸ m/s","34 m/s"],["An ambulance coming towards you sounds?","Higher pitched","Lower pitched","Exactly the same"]],
 "phy:7":[["Ohm's law?","V = I R","V = I / R","V = R / I"],["2 Ω and 3 Ω in series?","5 Ω","1.2 Ω","6 Ω"],["V = 12 V, I = 2 A. R = ?","6 Ω","24 Ω","10 Ω"],["A 1 kW heater for 1 hour uses?","1 kWh","1000 kWh","1 W"]],
 "phy:8":[["Two north poles brought together?","Repel","Attract","Nothing happens"],["Outside a magnet, field lines go from?","N to S","S to N","Nowhere"],["Which is strongly attracted by a magnet?","Iron","Copper","Wood"],["Why does a compass point north?","Earth acts like a big magnet","Wind","Gravity"]],
 "chem:0":[["1 mole contains?","6.022 × 10²³ particles","1000 particles","6.022 × 10¹⁰ particles"],["Molar mass of H₂O?","18 g/mol","16 g/mol","10 g/mol"],["Moles in 36 g of water?","2","18","36"],["Empirical formula of glucose C₆H₁₂O₆?","CH₂O","C₆H₁₂O₆","CHO"]],
@@ -868,7 +894,10 @@ const QUIZ = {
 "maths:8":[["Slope of the line through (0, 0) and (2, 6)?","3","2","6"],["Slope of y = 2x + 5?","2","5","7"],["Slopes of perpendicular lines multiply to?","−1","0","1"],["Parallel lines have?","Equal slopes","Slopes multiplying to −1","Zero slope"]],
 "it:0":[["Tag for the biggest heading?","<h1>","<h6>","<head>"],["Tag for a line break?","<br>","<lb>","<p>"],["Tag for a link?","<a>","<link>","<img>"],["Tag for a table row?","<tr>","<td>","<th>"]],
 "it:1":[["1 KB = ?","1024 bytes","1000 bits","8 bytes"],["A network across a city is a?","MAN","LAN","WAN"],["SQL command to read data?","SELECT","INSERT","DELETE"],["India's law on cyber crime?","IT Act 2000","Motor Vehicles Act","RTI Act"]],
-"eng:0":[["She ___ to school every day.","goes","went","going"],["'As brave as a lion' is a?","Simile","Metaphor","Personification"],["Passive of 'Ravi wrote a letter'?","A letter was written by Ravi.","A letter is wrote by Ravi.","Ravi was written a letter."],["In a formal letter, the date comes?","Below the sender's address","At the very end","After the subject"]]
+"eng:0":[["In a formal letter, the date comes?", "Below the sender's address", "At the very end", "After the subject"], ["A formal letter to an officer ends with?", "Yours faithfully", "Your loving friend", "Bye"], ["The subject line of an email should be?", "Short and clear", "A full paragraph", "Left empty"], ["A report is written in which tense?", "Past", "Future", "Present continuous"]],
+"eng:1":[["She ___ to school every day.", "goes", "went", "going"], ["Passive of “Ravi wrote a letter”?", "A letter was written by Ravi.", "A letter is wrote by Ravi.", "Ravi was written a letter."], ["He said, “I am tired.” In indirect speech?", "He said that he was tired.", "He said that I am tired.", "He says he tired."], ["___ honest man", "An", "A", "The"]],
+"eng:2":[["“As brave as a lion” is a?", "Simile", "Metaphor", "Personification"], ["“The wind whispered” is?", "Personification", "Simile", "Alliteration"], ["“Time is money” is a?", "Metaphor", "Simile", "Hyperbole"], ["Rhyme scheme of lines ending cat, mat, sun, fun?", "aabb", "abab", "abcd"]],
+"eng:3":[["Best first step with an unseen passage?", "Read the questions first", "Start writing at once", "Skip to the last line"], ["A word you don't know: what do you do?", "Guess from the sentence around it", "Leave the answer blank", "Write any word"], ["For true or false, you should?", "Find the line that proves it", "Guess", "Always write true"], ["A personal response answer needs?", "Your opinion and one reason", "Only one word", "The passage copied out"]]
 };
 const TIERS = {core:["Must do","gets you past 35"],buffer:["Buffer","pushes you toward 50"],extra:["Extra","the cushion, if you have time"]};
 
@@ -931,7 +960,7 @@ function todayTask(){
   }
   if(d===4){
     if(!isCh) return {title:w[4],subj:"IT / English",text:ci==="R"?"Type SOP 1 to 4 on a computer and open them in a browser.":other("IT or English"),steps:null};
-    const isIT=/^IT/.test(w[4]);return {title:w[4],subj:isIT?"IT":"English",text:"Watch the video on the "+(isIT?"IT":"English")+" card, then write the 5 questions.",steps:null,go:isIT?"it":"eng",gi:isIT&&/basics/i.test(w[4])?1:0}}
+    const isIT=/^IT/.test(w[4]);return {title:w[4],subj:isIT?"IT":"English",text:"Watch the video on the "+(isIT?"IT":"English")+" card, then write the 5 questions.",steps:null,go:isIT?"it":"eng",gi:isIT?(/basics/i.test(w[4])?1:0):(/grammar/i.test(w[4])?1:/poem/i.test(w[4])?2:0)}}
   if(!isCh) return {title:ci<0?"Catch up":ci==="R"?"Practical prep":d===5?"Old paper":"Maths paper",subj:d===5?"Physics or Chemistry":"Maths",text:other(d===5?"Physics or Chemistry":"Maths"),steps:null};
   if(d===5) return {title:"Rewrite from memory",subj:"Physics + Chemistry",text:"Close the book. Rewrite this week's Physics and Chemistry answers. Check, and fix mistakes in red.",steps:null};
   return {title:"10 Maths sums",subj:"Maths",text:"Solve 10 sums from this week's Maths chapter, from textbook examples.",steps:null};
@@ -943,7 +972,7 @@ const RANKS = [[1,"Rookie"],[3,"Grinder"],[6,"Pro"],[10,"Elite"],[15,"Legend"]];
 const TIER = {core:"Must do",buffer:"Buffer",extra:"Extra"};
 const qKey = (sid,i) => "fyjc11:quiz:"+sid+":"+i;
 const best = (sid,i) => Number(store.get(qKey(sid,i))||0);
-const starsOf = (sid,i) => (isOn(sid,i,"v")?1:0)+(isOn(sid,i,"w")?1:0)+(best(sid,i)>=3?1:0);
+const starsOf = (sid,i) => ((S(sid).ch[i].v.length?isOn(sid,i,"v"):isOn(sid,i,"r"))?1:0)+(isOn(sid,i,"w")?1:0)+(best(sid,i)>=3?1:0);
 const starHTML = n => `<span class="stars" aria-label="${n} of 3 stars">${"★".repeat(n)}<span class="off">${"★".repeat(3-n)}</span></span>`;
 const journalOn = sid => store.get("fyjc11:"+sid+":journal")==="1";
 function totalXP(){
@@ -1143,23 +1172,20 @@ function renderTabs(){
 }
 function chapCard(s,c,i){
   const v=isOn(s.id,i,"v"), r=isOn(s.id,i,"r"), wr=isOn(s.id,i,"w"), b=best(s.id,i);
-  const vids=c.v.length?`<div class="videos">${c.v.map((x,n)=>`<div class="vid${n===0?" main":""}"><span class="k">${esc(x[0])}</span><a href="${x[2]}" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>${esc(x[1])}</a></div>`).join("")}</div>`:"";
+  let n=0; const H=t=>`<h5 class="stp"><span class="sn">${++n}</span>${t}</h5>`;
+  const tick=(k,on,t,xp)=>`<label class="tick${on?" on":""}"><input type="checkbox" data-s="${s.id}" data-i="${i}" data-k="${k}"${on?" checked":""}>${t} <span class="chip xp">+${xp}</span></label>`;
   const P=PRE[s.id+":"+i];
-  const pre=P?`<div class="pre"><h5>Know this first</h5><dl>${P.map(p=>`<dt>${esc(p[0])}</dt><dd>${esc(p[1])}</dd>`).join("")}</dl>${(PREV[s.id+":"+i]||[]).map(k=>`<div class="vid"><span class="k">Basics video</span><a href="https://www.youtube.com/watch?v=${BV[k][1]}" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>${esc(BV[k][0])}</a></div>`).join("")}</div>`:"";
+  const pre=P?`<details class="pre"${r?"":" open"}><summary>${H("Know this first")}<span class="small muted">basics from 8th–10th</span></summary><dl>${P.map(p=>`<dt>${esc(p[0])}</dt><dd>${esc(p[1])}</dd>`).join("")}</dl>${(PREV[s.id+":"+i]||[]).map(k=>`<div class="vid"><span class="k">Basics video</span><a href="https://www.youtube.com/watch?v=${BV[k][1]}" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>${esc(BV[k][0])}</a></div>`).join("")}</details>`:"";
+  const vids=c.v.length?`<section class="sec">${H("Watch")}<div class="videos">${c.v.map((x,m)=>`<div class="vid${m===0?" main":""}"><span class="k">${esc(x[0])}</span><a href="${x[2]}" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>${esc(x[1])}</a></div>`).join("")}</div>${tick("v",v,"I watched it",10)}</section>`:"";
+  const last=s.ch.length-1;
   return `<article class="card chap" id="ch-${s.id}-${i}">
-    <div class="chap-head"><div><span class="kicker">Level ${i+1} · ${TIER[c.tier]}</span><h4>${esc(c.t)}</h4></div>${starHTML(starsOf(s.id,i))}</div>
-    <div class="ticks">
-      ${c.v.length?`<label><input type="checkbox" data-s="${s.id}" data-i="${i}" data-k="v"${v?" checked":""}>Video watched <span class="chip xp">+10</span></label>`:""}
-      <label><input type="checkbox" data-s="${s.id}" data-i="${i}" data-k="r"${r?" checked":""}>Points read <span class="chip xp">+5</span></label>
-      <label><input type="checkbox" data-s="${s.id}" data-i="${i}" data-k="w"${wr?" checked":""}>5 answers written <span class="chip xp">+25</span></label>
-    </div>
+    <div class="chap-head"><div><span class="kicker">${s.name} · Level ${i+1} of ${s.ch.length} · ${TIER[c.tier]}</span><h4>${esc(c.t)}</h4></div>${starHTML(starsOf(s.id,i))}</div>
     ${pre}
     ${vids}
-    <div class="chap-body">
-      <div><h5>Learn</h5><ul class="learn">${c.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>
-      <div><h5>Write in the notebook</h5><ol class="write">${c.w.map(q=>`<li>${esc(q[0])}${q[1]?`<details><summary>Answer</summary><span class="ans">${esc(q[1])}</span></details>`:""}</li>`).join("")}</ol></div>
-    </div>
-    <div class="row"><button class="btn lime" type="button" data-quiz="${s.id}:${i}">${SWORD}Fight this boss${b?` · best ${b}/4`:""}</button></div>
+    <section class="sec">${H("Learn")}<ul class="learn">${c.l.map(x=>`<li>${x}</li>`).join("")}</ul>${tick("r",r,"I read these points",5)}</section>
+    <section class="sec">${H("Write in your notebook")}<p class="small muted">Write each answer first, then tap “Check” to compare.</p><ol class="write">${c.w.map(q=>`<li>${esc(q[0])}${q[1]?`<details><summary>Check</summary><span class="ans">${esc(q[1])}</span></details>`:""}</li>`).join("")}</ol>${tick("w",wr,"I wrote all 5",25)}</section>
+    <section class="sec">${H("Fight the boss")}<div class="row"><button class="btn lime" type="button" data-quiz="${s.id}:${i}">${SWORD}Fight this boss${b?` · best ${b}/4`:""}</button></div></section>
+    <nav class="chap-nav" aria-label="Move between levels">${i>0?`<button class="btn ghost sm" type="button" data-go="${s.id}" data-i="${i-1}">← Level ${i}</button>`:"<span></span>"}<a class="btn ghost sm" href="#map-sec">All levels</a>${i<last?`<button class="btn ghost sm" type="button" data-go="${s.id}" data-i="${i+1}">Level ${i+2} →</button>`:"<span></span>"}</nav>
   </article>`;
 }
 function renderMap(){
@@ -1188,7 +1214,7 @@ document.addEventListener("change",e=>{
   else return;
   const gain=totalXP()-before;
   if(gain>0){markActive();toast("+"+gain+" XP");sfx("xp");buzz(20)}
-  const all=c.dataset.s&&["v","r","w"].every(k=>isOn(c.dataset.s,c.dataset.i,k));
+  const all=c.dataset.s&&["v","r","w"].every(k=>(k==="v"&&!S(c.dataset.s).ch[c.dataset.i].v.length)||isOn(c.dataset.s,c.dataset.i,k));
   renderMap(); renderToday(); renderHUD();
   if(gain>0&&all&&c.dataset.k) {toast("Level done! Now fight the boss");}
 });
