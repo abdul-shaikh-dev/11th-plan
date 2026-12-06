@@ -64,10 +64,53 @@ mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
 .xpfill{position:absolute;inset:0 auto 0 0;background:var(--lime);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .xptxt{font-size:14px;font-weight:700}
 .savest{font-size:13px;opacity:.9}
-.warn{background:var(--gold-soft);display:grid;gap:10px}
+.warn{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--gold-soft);border:2px dashed var(--line);border-radius:14px;padding:10px 14px}
+.warn p{flex:1 1 260px}
 .warn[hidden]{display:none}
 .bk{width:100%;font:13px/1.4 ui-monospace,Consolas,monospace;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);resize:vertical;overflow-wrap:anywhere}
 .hud-stats{display:flex;gap:10px}
+.hud{position:relative}
+.sic{width:26px;height:26px;display:block;margin-bottom:2px}
+.stat.cold .sic{filter:grayscale(1);opacity:.45}
+.snd{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:10px;border:2px solid #1b1640;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:5px}
+.snd svg{width:100%;height:100%}
+.snd .mute{display:none}.snd[aria-pressed=false] .mute{display:inline}.snd[aria-pressed=false] .wave{display:none}
+.btn.sm{min-height:40px;font-size:15px;padding:6px 14px}
+.arena{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:14px}
+.monster{width:120px;height:124px;overflow:visible;--m:#7b5cff}
+.m-shadow{fill:var(--shadow);opacity:.18}
+.m-skin{fill:var(--m);stroke:#1b1640;stroke-width:3;stroke-linejoin:round}
+.m-horn{fill:#fff3cc;stroke:#1b1640;stroke-width:3;stroke-linejoin:round}
+.m-shine{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.45}
+.m-eye{fill:#fff;stroke:#1b1640;stroke-width:3}
+.m-pupil{fill:#1b1640}
+.m-brow{fill:none;stroke:#1b1640;stroke-width:5;stroke-linecap:round}
+.m-mouth{fill:#1b1640}
+.m-tooth{fill:#fff}
+.m-x{fill:none;stroke:#1b1640;stroke-width:5;stroke-linecap:round}
+.m-glyph{font:800 15px/1 "Baloo 2","Atkinson Hyperlegible",sans-serif;fill:#fff;stroke:#1b1640;stroke-width:3;paint-order:stroke}
+.m-dead,.m-boom{display:none}
+.m-boom path{fill:var(--gold);stroke:#1b1640;stroke-width:2.5;stroke-linejoin:round}
+.m-body{transform-origin:60px 110px}
+.monster.idle .m-body{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) scaleY(1.02)}}
+.monster.hit .m-body{animation:hit .45s}
+.monster.hit .m-boom{display:inline;animation:boom .45s forwards}
+@keyframes hit{0%{filter:brightness(2.2)}30%{transform:translateX(-7px) rotate(-4deg)}60%{transform:translateX(6px) rotate(3deg)}100%{filter:none;transform:none}}
+@keyframes boom{from{transform:scale(.4);transform-origin:60px 60px;opacity:1}to{transform:scale(1.3);transform-origin:60px 60px;opacity:0}}
+.monster.laugh .m-body{animation:laugh .5s 2}
+@keyframes laugh{50%{transform:translateY(-8px) scale(1.06)}}
+.monster.dead .m-live{display:none}.monster.dead .m-dead{display:inline}
+.monster.dead .m-body{transform:scaleY(.82) rotate(-6deg);transition:transform .4s;filter:saturate(.5)}
+.boss .boss-name{font-size:23px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.wd{display:grid;justify-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--muted)}
+.wd i{width:30px;height:30px;border-radius:50%;border:2px solid var(--soft-line);display:grid;place-items:center;font-style:normal}
+.wd.on i{background:var(--lime);border-color:var(--line)}
+.wd.on i::after{content:"✓";color:var(--lime-ink);font-weight:800}
+.wd.today{color:var(--ink)}.wd.today i{border-color:var(--vio);border-width:3px}
+.wd.off i{border-style:dashed}
+.tile .nowtag{position:absolute;bottom:10px;right:10px;font:800 12px/1 "Baloo 2",sans-serif;background:var(--hot);color:#fff;border:1.5px solid #1b1640;border-radius:6px;padding:4px 6px}
 .stat{display:grid;place-items:center;min-width:76px;padding:8px 10px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid #1b1640;font-family:"Baloo 2",sans-serif;line-height:1}
 .stat b{font-size:28px}
 .stat span{font:700 12px/1.2 "Atkinson Hyperlegible",sans-serif;color:var(--muted);margin-top:4px}
@@ -213,6 +256,9 @@ footer ul{margin:0;padding-left:1.1em}
 @media(max-width:640px){
   .hud{grid-template-columns:auto minmax(0,1fr)}.hud-stats{grid-column:1/-1}.stat{flex:1}
   .lvl{width:64px;height:64px}.lvl b{font-size:28px}
+  .stat{min-width:0;padding:8px 6px}.stat b{font-size:24px}
+  .arena{grid-template-columns:96px minmax(0,1fr)}.monster{width:96px;height:100px}
+  .who{padding-right:34px}
   .pre dl{grid-template-columns:1fr;gap:0}.pre dd{margin-bottom:8px}
   .vid{flex-direction:column;gap:0}
   .map{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -239,14 +285,16 @@ footer ul{margin:0;padding-left:1.1em}
       <div class="savest" id="save-state">Saving on this device</div>
     </div>
     <div class="hud-stats">
-      <div class="stat" id="streak-stat"><span class="flame" aria-hidden="true">🔥</span><b id="streak">0</b><span>day streak</span></div>
-      <div class="stat"><span class="flame" aria-hidden="true">🏅</span><b id="badge-n">0</b><span>badges</span></div>
+      <div class="stat" id="streak-stat"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#ff7a2f" stroke="#1b1640" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 13c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1-3 1 1 2 0 2-2z" fill="#ffcd4a"/></svg><b id="streak">0</b><span>day streak</span></div>
+      <div class="stat"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h4l1 6H8zM13 2h4l-1 6h-4z" fill="#6a35ff" stroke="#1b1640" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="15" r="7" fill="#ffbf1f" stroke="#1b1640" stroke-width="1.6"/><path d="M12 11l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z" fill="#fff3cc"/></svg><b id="badge-n">0</b><span>badges</span></div>
+      <div class="stat"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff" stroke="#1b1640" stroke-width="1.6"/><path d="M3 10h18" stroke="#1b1640" stroke-width="1.6"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#ff5a36" stroke="#1b1640" stroke-width="1.6"/><path d="M8 3v4M16 3v4" stroke="#1b1640" stroke-width="1.8" stroke-linecap="round"/></svg><b id="days-left">–</b><span id="days-l">days to exams</span></div>
     </div>
+    <button class="snd" type="button" id="snd" aria-pressed="true" aria-label="Sound effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </header>
 
-  <div class="warn card" id="save-warn" hidden>
-    <p><b>Chrome isn't saving your progress on this phone.</b> Tap the button after every session and keep the code in WhatsApp or Notes. Paste it back in "Save and backup" if your progress ever disappears.</p>
-    <div class="row"><button class="btn lime" type="button" id="warn-copy">Copy my backup code</button><span class="small" id="warn-msg" role="status"></span></div>
+  <div class="warn" id="save-warn" hidden>
+    <p class="small"><b>Chrome isn't saving progress here.</b> Copy your backup code after each session and keep it in WhatsApp.</p>
+    <button class="btn lime sm" type="button" id="warn-copy">Copy backup code</button><span class="small" id="warn-msg" role="status"></span>
   </div>
 
   <div class="duo">
@@ -257,12 +305,38 @@ footer ul{margin:0;padding-left:1.1em}
       <p class="weekline" id="weekline"></p>
     </section>
     <section class="card boss" id="boss" aria-labelledby="h-quiz">
-      <div class="panel-h"><span class="kicker">Boss fight</span><span class="chip xp">Beat it: +30 XP</span></div>
-      <h3 id="h-quiz" class="boss-name">Boss</h3>
-      <div class="hp" id="hp" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="hp-l"><span>Boss HP</span><span>3 hits wins</span></div>
-      <label class="qpick"><span class="small muted">Pick a boss (any chapter)</span><select id="quiz-pick"></select></label>
+      <div class="panel-h"><span class="kicker">Boss fight</span><span class="chip xp">Win: +30 XP</span></div>
+      <div class="arena">
+        <svg class="monster idle" id="monster" viewBox="0 0 120 124" aria-hidden="true">
+          <ellipse class="m-shadow" cx="60" cy="116" rx="36" ry="6"/>
+          <g class="m-body">
+            <path class="m-horn" d="M33 36 L22 8 L48 27Z"/><path class="m-horn" d="M87 36 L98 8 L72 27Z"/>
+            <path class="m-skin" d="M18 104 C6 62 20 20 60 19 C100 20 114 62 102 104 L92 95 L82 108 L71 97 L60 110 L49 97 L38 108 L28 95 Z"/>
+            <path class="m-shine" d="M34 34 C40 27 48 24 56 24"/>
+            <g class="m-live">
+              <circle class="m-eye" cx="44" cy="54" r="12"/><circle class="m-eye" cx="76" cy="54" r="12"/>
+              <circle class="m-pupil" cx="46" cy="56" r="5.5"/><circle class="m-pupil" cx="74" cy="56" r="5.5"/>
+              <path class="m-brow" d="M30 38 L55 46"/><path class="m-brow" d="M90 38 L65 46"/>
+              <path class="m-mouth" d="M40 74 Q60 90 80 74 Z"/>
+              <path class="m-tooth" d="M47 77 l4 6 l4 -4.5Z M65 78.5 l4 4.5 l4 -6Z"/>
+            </g>
+            <g class="m-dead">
+              <path class="m-x" d="M36 46 l16 16 M52 46 l-16 16 M68 46 l16 16 M84 46 l-16 16"/>
+              <path class="m-brow" d="M44 82 Q60 74 76 82"/>
+            </g>
+            <text class="m-glyph" id="m-glyph" x="60" y="101" text-anchor="middle">Ω</text>
+          </g>
+          <g class="m-boom"><path d="M60 40 l6 14 15-4-10 12 12 10-15-1-2 15-6-13-6 13-2-15-15 1 12-10-10-12 15 4z"/></g>
+        </svg>
+        <div class="arena-r">
+          <span class="small muted" id="boss-subj">Physics boss</span>
+          <h3 id="h-quiz" class="boss-name">Boss</h3>
+          <div class="hp" id="hp" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="hp-l"><span>Boss HP</span><span>3 hits wins</span></div>
+        </div>
+      </div>
       <form id="quiz-form"></form>
+      <label class="qpick"><span class="small muted">Fight a different boss</span><select id="quiz-pick"></select></label>
       <p class="cleared" id="cleared"></p>
     </section>
   </div>
@@ -912,6 +986,24 @@ const BADGES = [
   ["🏆","Safe at 50","Must-do + buffer written in all three",safeDone]
 ];
 
+// ---------- feedback: sound + buzz ----------
+let AC=null;
+const sndBtn=document.getElementById("snd");
+const soundOn=()=>store.get("fyjc11:sound")!=="0";
+sndBtn.setAttribute("aria-pressed",String(soundOn()));
+sndBtn.addEventListener("click",()=>{store.set("fyjc11:sound",soundOn()?"0":"1");sndBtn.setAttribute("aria-pressed",String(soundOn()));if(soundOn())sfx("xp")});
+const SFX={xp:[[880,.07]],hit:[[660,.06],[990,.09]],miss:[[196,.12],[147,.18]],win:[[523,.1],[659,.1],[784,.1],[1047,.25]],lvl:[[392,.1],[523,.1],[659,.1],[784,.12],[1047,.3]]};
+function sfx(type){
+  if(!soundOn())return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended")AC.resume();
+    let t=AC.currentTime;
+    SFX[type].forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type==="miss"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d});
+  }catch(e){}
+}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const SWORD='<svg class="sw" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7L10 21l-3-3z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 14l5 5M3 21l3-3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
 // ---------- feedback: toast + confetti ----------
 const toastEl=document.getElementById("toast"); let toastT;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove("show"),1800)}
@@ -947,8 +1039,11 @@ function renderHUD(){
   const got=BADGES.filter(b=>b[3]()).map(b=>b[1]);
   document.getElementById("badge-n").textContent=got.length;
   document.getElementById("badges").innerHTML=BADGES.map(b=>{const on=got.includes(b[1]);return `<div class="badge ${on?"got":"locked"}"><span class="ic" aria-hidden="true">${b[0]}</span><b>${b[1]}</b><span>${on?"Unlocked":b[2]}</span></div>`}).join("");
-  if(lastLevel!==null&&lv>lastLevel){toast("Level up! You're level "+lv);confetti()}
-  else if(lastGot!==null&&got.length>lastGot.length){const nb=got.find(n=>!lastGot.includes(n));toast("Badge unlocked: "+nb);confetti()}
+  const ex=Math.round((parseLocal("2027-03-15")-today)/864e5);
+  document.getElementById("days-left").textContent=ex>0?ex:"Now";
+  document.getElementById("days-l").textContent=ex>0?"days to exams":"exam season";
+  if(lastLevel!==null&&lv>lastLevel){toast("Level up! You're level "+lv);confetti();sfx("lvl");buzz([40,40,80])}
+  else if(lastGot!==null&&got.length>lastGot.length){const nb=got.find(n=>!lastGot.includes(n));toast("Badge unlocked: "+nb);confetti();sfx("win")}
   lastLevel=lv; lastGot=got;
 }
 
@@ -967,11 +1062,13 @@ function renderToday(){
         ${step(wr,t.sid,t.i,"w","Write the 5 answers in your notebook","20 min",25)}
       </ul>
       ${v&&r&&wr&&q?`<div class="done-msg">Mission complete. Phone's all yours.</div>`:""}
-      <div class="row">${q?`<span class="chip">⚔️ Boss beaten</span>`:`<button class="btn lime" type="button" data-quiz="${t.sid}:${t.i}">⚔️ Fight the boss</button>`}<button class="btn ghost" type="button" data-go="${t.sid}" data-i="${t.i}">Open the level</button></div>`;
+      <div class="row">${q?`<span class="chip">Boss beaten ✓</span>`:`<button class="btn lime" type="button" data-quiz="${t.sid}:${t.i}">${SWORD}Fight the boss</button>`}<button class="btn ghost" type="button" data-go="${t.sid}" data-i="${t.i}">Open the level</button></div>`;
   } else {
     mx.hidden=true;
     el.innerHTML=`<div class="subj">${esc(t.subj||"")}</div><div class="task disp">${esc(t.title)}</div><p>${esc(t.text||"")}</p>${t.go?`<div class="row"><button class="btn ghost" type="button" data-go="${t.go}" data-i="${t.gi||0}">Open ${t.go==="it"?"IT":"English"}</button></div>`:""}`;
   }
+  const ad=new Set(activeDays()), mon=new Date(today); mon.setDate(mon.getDate()-((today.getDay()+6)%7));
+  el.insertAdjacentHTML("beforeend",`<div class="week" aria-label="Days you studied this week">${["M","T","W","T","F","S","S"].map((L,n)=>{const d=new Date(mon);d.setDate(mon.getDate()+n);const on=ad.has(ymd(d));return `<span class="wd${on?" on":""}${d.getTime()===today.getTime()?" today":""}${n===6?" off":""}"><i></i>${n===6?"off":L}</span>`}).join("")}</div>`);
   const w=WEEKS[cw];
   document.getElementById("weekline").textContent = cw>=0 ? `Week ${w[0]} of 15 · ${fmt(w[1])} – ${fmt(w[2])}` : "";
 }
@@ -998,6 +1095,11 @@ function renderQuiz(k){
   qCur=k; const [sid,i]=k.split(":");
   QS={k,sid,i:+i,n:0,score:0,qs:(QUIZ[k]||[]).map(q=>({q:q[0],right:q[1],opts:shuffle(q.slice(1))}))};
   document.getElementById("h-quiz").textContent=S(sid).ch[+i].t;
+  document.getElementById("boss-subj").textContent=S(sid).name+" boss · level "+(+i+1);
+  const mon=document.getElementById("monster");
+  mon.style.setProperty("--m",{phy:"#7b5cff",chem:"#34c26a",maths:"#ff9f1c",it:"#2fa8ff",eng:"#ff5fa2"}[sid]);
+  document.getElementById("m-glyph").textContent={phy:"Ω",chem:"H₂O",maths:"π",it:"</>",eng:"Aa"}[sid];
+  mon.setAttribute("class","monster idle");
   document.querySelectorAll("#hp i").forEach(h=>h.classList.remove("hit"));
   renderQ();
 }
@@ -1006,13 +1108,14 @@ function renderQ(){
   qform.innerHTML=`<fieldset class="qq"><legend><span class="small muted">Question ${QS.n+1} of ${QS.qs.length}</span><br>${esc(q.q)}</legend>${q.opts.map(o=>`<label><input type="radio" name="opt" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</fieldset>`;
 }
 qform.addEventListener("change",e=>{
-  const inp=e.target; if(inp.name!=="opt"||!QS)return; e.stopPropagation();
+  const inp=e.target; if(inp.name!=="opt"||!QS||QS.lock)return; e.stopPropagation(); QS.lock=true;
   const q=QS.qs[QS.n]; const ok=inp.value===q.right;
   qform.querySelectorAll("input[name=opt]").forEach(x=>{const l=x.parentElement;if(x.value===q.right)l.classList.add("right");else if(x.checked)l.classList.add("wrong");x.disabled=true});
-  if(ok){QS.score++;const h=document.querySelectorAll("#hp i")[QS.score-1];if(h)h.classList.add("hit")}
-  else{bossEl.classList.remove("shake");void bossEl.offsetWidth;bossEl.classList.add("shake")}
+  const mon=document.getElementById("monster");
+  if(ok){QS.score++;const h=document.querySelectorAll("#hp i")[QS.score-1];if(h)h.classList.add("hit");mon.setAttribute("class","monster");void mon.getBoundingClientRect();mon.setAttribute("class","monster hit");sfx("hit");buzz(35)}
+  else{bossEl.classList.remove("shake");void bossEl.offsetWidth;bossEl.classList.add("shake");mon.setAttribute("class","monster laugh");sfx("miss");buzz([70,50,70])}
   qform.insertAdjacentHTML("beforeend",`<div class="qres${ok?" pass":""}" role="status">${ok?"Hit!":"Missed. The right one is green."}</div>`);
-  setTimeout(()=>{QS.n++; if(QS.n<QS.qs.length) renderQ(); else finishQuiz()}, RM?400:(ok?850:1500));
+  setTimeout(()=>{QS.n++; QS.lock=false; if(QS.n<QS.qs.length) renderQ(); else finishQuiz()}, RM?400:(ok?850:1500));
 });
 function finishQuiz(){
   const {k,sid,i,score}=QS; const before=totalXP();
@@ -1021,7 +1124,8 @@ function finishQuiz(){
   const gain=totalXP()-before;
   const msg=score===4?"Flawless! Boss destroyed, 4/4.":score===3?"Boss defeated, 3/4.":`Boss survived (${score}/4). Read the highlighted points and try again.`;
   qform.innerHTML=`<div class="qres${score>=3?" pass":""}" role="status">${msg}${gain>0?` +${gain} XP`:""}</div><div class="row"><button class="btn ghost" type="button" data-retry>Rematch</button><button class="btn ghost" type="button" data-go="${sid}" data-i="${i}">Open the level</button></div>`;
-  if(score>=3) confetti();
+  document.getElementById("monster").setAttribute("class",score>=3?"monster dead":"monster laugh");
+  if(score>=3){confetti();sfx("win");buzz([40,40,40,40,120])}
   if(gain>0) toast("+"+gain+" XP");
   renderPick(); renderCleared(); renderMap(); renderToday(); renderHUD();
 }
@@ -1055,14 +1159,15 @@ function chapCard(s,c,i){
       <div><h5>Learn</h5><ul class="learn">${c.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>
       <div><h5>Write in the notebook</h5><ol class="write">${c.w.map(q=>`<li>${esc(q[0])}${q[1]?`<details><summary>Answer</summary><span class="ans">${esc(q[1])}</span></details>`:""}</li>`).join("")}</ol></div>
     </div>
-    <div class="row"><button class="btn lime" type="button" data-quiz="${s.id}:${i}">⚔️ Fight this boss${b?` · best ${b}/4`:""}</button></div>
+    <div class="row"><button class="btn lime" type="button" data-quiz="${s.id}:${i}">${SWORD}Fight this boss${b?` · best ${b}/4`:""}</button></div>
   </article>`;
 }
 function renderMap(){
-  const s=S(active), oi=openOf(active);
+  const s=S(active), oi=openOf(active), wk=WEEKS[cw];
+  const nowI=wk&&["phy","chem","maths"].includes(active)&&typeof wk[3]==="number"&&wk[3]>=0?wk[3]:-1;
   const jr=s.practical?`<label class="journal"><input type="checkbox" data-journal="${s.id}"${journalOn(s.id)?" checked":""}>Side quest: ${s.name} journal complete and signed <span class="chip xp">+50</span></label>`:"";
   document.getElementById("subj-note").innerHTML=`<p class="small">${s.note}</p>${jr}`;
-  document.getElementById("map").innerHTML=s.ch.map((c,i)=>{const st=starsOf(s.id,i);return `<button type="button" class="tile${st===3?" star3":""}" data-tile="${i}" aria-pressed="${i===oi}"><span class="n">LEVEL ${i+1}</span><span class="chip ${c.tier}">${TIER[c.tier]}</span><span class="tt">${esc(c.t)}</span>${starHTML(st)}</button>`}).join("");
+  document.getElementById("map").innerHTML=s.ch.map((c,i)=>{const st=starsOf(s.id,i);return `<button type="button" class="tile${st===3?" star3":""}" data-tile="${i}" aria-pressed="${i===oi}"><span class="n">LEVEL ${i+1}</span><span class="chip ${c.tier}">${TIER[c.tier]}</span><span class="tt">${esc(c.t)}</span>${starHTML(st)}${i===nowI?`<span class="nowtag">This week</span>`:""}</button>`}).join("");
   document.getElementById("chap-open").innerHTML=chapCard(s,s.ch[oi],oi);
   document.getElementById("skip").textContent=s.skip||"";
   renderTabs();
@@ -1082,7 +1187,7 @@ document.addEventListener("change",e=>{
   else if(c.dataset.k&&c.dataset.s&&c.type==="checkbox"){setOn(c.dataset.s,c.dataset.i,c.dataset.k,c.checked)}
   else return;
   const gain=totalXP()-before;
-  if(gain>0){markActive();toast("+"+gain+" XP")}
+  if(gain>0){markActive();toast("+"+gain+" XP");sfx("xp");buzz(20)}
   const all=c.dataset.s&&["v","r","w"].every(k=>isOn(c.dataset.s,c.dataset.i,k));
   renderMap(); renderToday(); renderHUD();
   if(gain>0&&all&&c.dataset.k) {toast("Level done! Now fight the boss");}
