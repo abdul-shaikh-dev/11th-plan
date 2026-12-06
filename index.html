@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11th Pass Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* VOICE: a game's HUD talking to the player. Short, direct, a little cheeky; never a lecture.
+   IDEA: studying as a game season: missions, boss fights, a level map, XP and a streak.
+   PICTURE: the player card (gamer tag, level, XP bar, streak flame) over the mission + boss fight.
+   COLOUR+TYPE: ink-outlined "sticker" UI with hard offset shadows; violet primary, lime for wins, gold for XP; Baloo 2 display, Atkinson Hyperlegible body.
+   LAYOUT: 1040px column; HUD strip; mission | boss side by side (stacked on phones); sticky nav; level map tiles with one open chapter below. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f1ff,#0e0b22);--bg2:light-dark(#ebe5ff,#15112f);--card:light-dark(#ffffff,#1b1640);
+  --ink:light-dark(#1b1640,#efebff);--muted:light-dark(#5b5480,#aaa3d1);--line:light-dark(#1b1640,#8d82d6);--soft-line:light-dark(#ddd6fb,#2e2760);
+  --vio:light-dark(#6a35ff,#a58bff);--vio-soft:light-dark(#ece5ff,#2a2160);--on-vio:light-dark(#ffffff,#0e0b22);
+  --lime:light-dark(#b6f24a,#c6ff4f);--lime-ink:#14210a;--win:light-dark(#2f8a12,#9ef05a);--win-soft:light-dark(#eaffd3,#1e3312);
+  --gold:light-dark(#ffbf1f,#ffcd4a);--gold-soft:light-dark(#fff3cc,#3a2e0c);--hot:light-dark(#ff5a36,#ff7a5c);
+  --hl:light-dark(#fff1a6,#4e4210);--shadow:light-dark(#1b1640,#000000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3.5vw,40px) max(4.5vw,14px)}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:clamp(28px,4vw,48px)}
+h1,h2,h3,h4,.disp{font-family:"Baloo 2","Atkinson Hyperlegible",sans-serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.5vw,40px)}
+h3{font-size:24px}
+h4{font-size:26px}
+p{margin:0;max-width:68ch}
+a{color:var(--vio);text-underline-offset:3px;font-weight:700}
+:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.muted{color:var(--muted)}.small{font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* sticker card */
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--shadow);padding:clamp(16px,2.6vw,24px)}
+.chip{display:inline-flex;align-items:center;gap:4px;font:700 13px/1 "Atkinson Hyperlegible",sans-serif;padding:5px 9px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);white-space:nowrap}
+.chip.xp{background:var(--gold);color:#1b1640;border-color:#1b1640}
+.chip.core{background:var(--vio);color:var(--on-vio)}
+.chip.buffer{background:var(--gold-soft)}
+.chip.extra{background:var(--bg2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid var(--line);background:var(--vio);color:var(--on-vio);font:800 17px/1 "Baloo 2",sans-serif;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.lime{background:var(--lime);color:var(--lime-ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* HUD */
+.hud{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,2.5vw,28px);align-items:center;background:var(--vio);color:var(--on-vio);border:2px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--shadow);padding:clamp(14px,2.4vw,22px)}
+.lvl{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--gold);color:#1b1640;border:3px solid #1b1640;font-family:"Baloo 2",sans-serif;line-height:.9;text-align:center}
+.lvl small{font-size:12px;font-weight:700;letter-spacing:.06em}
+.lvl b{font-size:34px}
+.who{display:grid;gap:6px}
+.tag{font:800 clamp(24px,4vw,34px)/1 "Baloo 2",sans-serif;background:transparent;border:0;border-bottom:2px dashed color-mix(in srgb,currentColor 45%,transparent);color:inherit;padding:2px 0;width:min(100%,14ch)}
+.tag::placeholder{color:inherit;opacity:.6}
+.rank{font-weight:700;font-size:15px;opacity:.9}
+.xpbar{position:relative;height:18px;border-radius:99px;background:color-mix(in srgb,#000 28%,transparent);border:2px solid #1b1640;overflow:hidden}
+.xpfill{position:absolute;inset:0 auto 0 0;background:var(--lime);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.xptxt{font-size:14px;font-weight:700}
+.savest{font-size:13px;opacity:.9}
+.warn{background:var(--gold-soft);display:grid;gap:10px}
+.warn[hidden]{display:none}
+.bk{width:100%;font:13px/1.4 ui-monospace,Consolas,monospace;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);resize:vertical;overflow-wrap:anywhere}
+.hud-stats{display:flex;gap:10px}
+.stat{display:grid;place-items:center;min-width:76px;padding:8px 10px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid #1b1640;font-family:"Baloo 2",sans-serif;line-height:1}
+.stat b{font-size:28px}
+.stat span{font:700 12px/1.2 "Atkinson Hyperlegible",sans-serif;color:var(--muted);margin-top:4px}
+.flame{font-size:22px;line-height:1}
+.stat.cold .flame{filter:grayscale(1);opacity:.5}
+
+/* mission + boss */
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,28px);align-items:start}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.kicker{font:800 15px/1 "Baloo 2",sans-serif;color:var(--vio);text-transform:uppercase;letter-spacing:.08em}
+.mission .task{font-size:clamp(30px,4.6vw,40px);margin:2px 0 4px}
+.mission .subj{font-weight:700;color:var(--muted)}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.steps label{display:flex;gap:12px;align-items:center;min-height:54px;padding:8px 12px;border-radius:12px;border:2px solid var(--soft-line);background:var(--card);cursor:pointer;transition:background .2s,border-color .2s}
+.steps label:hover{border-color:var(--line)}
+.steps label.on{background:var(--win-soft);border-color:var(--win)}
+.steps label.on .t{text-decoration:line-through;text-decoration-color:var(--win)}
+.steps .t{flex:1}
+.steps .min{font-size:13px;color:var(--muted);white-space:nowrap}
+input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--win);flex:none;cursor:pointer}
+.done-msg{margin-top:12px;background:var(--lime);color:var(--lime-ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700}
+.weekline{font-size:14px;color:var(--muted);margin-top:12px}
+.mission .row{margin-top:14px}
+
+.boss-name{font-size:26px}
+.hp{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 4px}
+.hp i{height:16px;border-radius:5px;background:var(--hot);border:2px solid var(--line);transition:opacity .35s,transform .35s}
+.hp i.hit{opacity:.15;transform:scaleY(.5)}
+.hp-l{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)}
+.boss.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.qpick{display:grid;gap:4px;margin:10px 0 14px}
+select{font:inherit;font-size:16px;min-height:46px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+#quiz-form{display:grid;gap:14px}
+.qq{border:0;margin:0;padding:0;display:grid;gap:5px}
+.qq legend{font-weight:700;padding:0;margin-bottom:5px}
+.qq label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--soft-line);cursor:pointer;transition:background .15s,border-color .15s}
+.qq label:hover{border-color:var(--line)}
+.qq label:has(input:checked){border-color:var(--vio);background:var(--vio-soft)}
+.qq input{width:20px;height:20px;margin:0;accent-color:var(--vio);flex:none}
+.qq label.right{background:var(--win-soft);border-color:var(--win)}
+.qq label.wrong{border-color:var(--hot);text-decoration:line-through;text-decoration-color:var(--hot)}
+.qres{font:800 20px/1.2 "Baloo 2",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg2)}
+.qres.pass{background:var(--lime);color:var(--lime-ink)}
+.cleared{font-size:14px;color:var(--muted);border-top:2px dashed var(--soft-line);padding-top:10px;margin-top:14px}
+
+/* nav */
+nav.links{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+nav.links .scroll{display:flex;gap:6px;max-width:1040px;margin:0 auto;padding:8px max(4.5vw,14px);overflow-x:auto}
+nav.links a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:99px;font-size:15px}
+nav.links a:hover{background:var(--vio-soft)}
+@media(max-width:900px){nav.links{position:static}}
+
+section{display:grid;gap:16px}
+.sec-h{display:grid;gap:6px}
+
+/* level map */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:800 18px/1 "Baloo 2",sans-serif;min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);box-shadow:3px 3px 0 var(--vio)}
+.tabs .cnt{font:700 13px/1 "Atkinson Hyperlegible",sans-serif;opacity:.85}
+.side{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.journal{display:flex;gap:10px;align-items:center;font-weight:700;min-height:48px;cursor:pointer;background:var(--gold-soft);border:2px dashed var(--line);padding:6px 14px;border-radius:12px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.tile{position:relative;display:grid;gap:6px;align-content:start;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px 12px;min-height:128px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow);transition:transform .1s,box-shadow .1s}
+.tile:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--shadow)}
+.tile[aria-pressed=true]{background:var(--vio);color:var(--on-vio);box-shadow:5px 5px 0 var(--lime)}
+.tile.star3{background:var(--win-soft)}
+.tile[aria-pressed=true].star3{background:var(--vio)}
+.tile .n{font:800 15px/1 "Baloo 2",sans-serif;opacity:.7}
+.tile .tt{font:800 19px/1.1 "Baloo 2",sans-serif}
+.stars{font-size:22px;letter-spacing:2px;line-height:1;margin-top:auto;color:var(--gold);-webkit-text-stroke:1px #1b1640}
+.stars .off{color:var(--ink);-webkit-text-stroke:0}
+.stars .off{opacity:.22}
+.tile .chip{position:absolute;top:10px;right:10px;font-size:11px;padding:3px 7px}
+.tile[aria-pressed=true] .chip{border-color:var(--on-vio)}
+.legend{font-size:14px;color:var(--muted)}
+
+.chap{display:grid;gap:14px;scroll-margin-top:80px}
+.chap-head{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+.ticks label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:40px}
+.videos{display:grid;gap:8px}
+.vid{display:flex;gap:10px;align-items:baseline}
+.vid .k{flex:none;white-space:nowrap;font-size:12px;font-weight:700;color:var(--muted);width:6em;text-transform:uppercase;letter-spacing:.04em}
+.vid.main a{font-size:18px}
+.play{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--hot);color:#fff;font-size:12px;margin-right:6px;vertical-align:1px}
+.pre{border:2px dashed var(--vio);border-radius:14px;padding:12px 16px;display:grid;gap:8px;background:var(--vio-soft)}
+.pre h5{margin:0;font:800 18px/1.1 "Baloo 2",sans-serif}
+.pre dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:15px}
+.pre dt{font-weight:700}.pre dd{margin:0}
+.pre .vid .k{width:8.5em;white-space:nowrap}
+.chap-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
+.chap-body h5{margin:0 0 8px;font:800 18px/1 "Baloo 2",sans-serif}
+.learn{margin:0;padding-left:1.1em;display:grid;gap:7px}
+.write{margin:0;padding-left:1.4em;display:grid;gap:9px}
+.write details{display:inline}
+.write summary{display:inline;cursor:pointer;color:var(--vio);font-size:14px;font-weight:700;margin-left:6px}
+.write .ans{display:block;font-size:15px;background:var(--hl);padding:2px 8px;border-radius:6px;margin-top:4px;width:fit-content}
+code{font-size:15px;background:var(--vio-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.skip{font-size:15px;color:var(--muted)}
+
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+.badge{display:grid;gap:4px;justify-items:center;text-align:center;padding:14px 10px;border-radius:16px;border:2px solid var(--line);background:var(--card);box-shadow:3px 3px 0 var(--shadow)}
+.badge .ic{font-size:34px;line-height:1}
+.badge b{font:800 17px/1.1 "Baloo 2",sans-serif}
+.badge span{font-size:13px;color:var(--muted)}
+.badge.locked{box-shadow:none;border-style:dashed;background:transparent}
+.badge.locked .ic{filter:grayscale(1);opacity:.35}
+.badge.locked b{opacity:.6}
+.badge.got{background:var(--gold-soft)}
+
+/* info sections */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.box{display:grid;gap:10px;align-content:start}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--soft-line);vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.now td{background:var(--lime);color:var(--lime-ink)}
+tr.now td .muted{color:inherit}
+.when-cell{white-space:nowrap;font-weight:700}
+.scroll{overflow-x:auto}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;cursor:pointer;border-radius:6px}
+details.more>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";font:800 30px/1 "Baloo 2",sans-serif;color:var(--vio)}
+details.more[open]>summary::after{content:"–"}
+details.more>summary h2{font-size:clamp(24px,3.5vw,30px)}
+details.more .inner{display:grid;gap:16px;margin-top:14px}
+footer{color:var(--muted);font-size:14px;display:grid;gap:6px;border-top:2px dashed var(--soft-line);padding-top:16px}
+footer ul{margin:0;padding-left:1.1em}
+
+/* toast + confetti */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;z-index:20;background:var(--gold);color:#1b1640;border:2px solid #1b1640;box-shadow:4px 4px 0 #1b1640;border-radius:14px;padding:10px 18px;font:800 20px/1 "Baloo 2",sans-serif;pointer-events:none;transition:transform .25s,opacity .25s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+
+@media(max-width:820px){.duo{grid-template-columns:1fr}.chap-body{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .hud{grid-template-columns:auto minmax(0,1fr)}.hud-stats{grid-column:1/-1}.stat{flex:1}
+  .lvl{width:64px;height:64px}.lvl b{font-size:28px}
+  .pre dl{grid-template-columns:1fr;gap:0}.pre dd{margin-bottom:8px}
+  .vid{flex-direction:column;gap:0}
+  .map{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile{min-height:116px}
+  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--soft-line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:13px;white-space:normal}
+  .stack td:empty{display:none}
+  tr.now{background:var(--lime);color:var(--lime-ink)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="band" style="padding-bottom:0"><div class="wrap">
+  <header class="hud" aria-label="Your player card">
+    <div class="lvl" aria-hidden="true"><small>LEVEL</small><b id="lvl-n">1</b></div>
+    <div class="who">
+      <label class="sr" for="gtag">Your gamer tag</label>
+      <input class="tag" id="gtag" maxlength="18" placeholder="Your gamer tag" autocomplete="off">
+      <div class="rank" id="rank">Rookie · 11th Science season</div>
+      <div class="xpbar" role="progressbar" id="xpbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="150"><span class="xpfill" id="xpfill"></span></div>
+      <div class="xptxt" id="xptxt"></div>
+      <div class="savest" id="save-state">Saving on this device</div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat" id="streak-stat"><span class="flame" aria-hidden="true">🔥</span><b id="streak">0</b><span>day streak</span></div>
+      <div class="stat"><span class="flame" aria-hidden="true">🏅</span><b id="badge-n">0</b><span>badges</span></div>
+    </div>
+  </header>
+
+  <div class="warn card" id="save-warn" hidden>
+    <p><b>Chrome isn't saving your progress on this phone.</b> Tap the button after every session and keep the code in WhatsApp or Notes. Paste it back in "Save and backup" if your progress ever disappears.</p>
+    <div class="row"><button class="btn lime" type="button" id="warn-copy">Copy my backup code</button><span class="small" id="warn-msg" role="status"></span></div>
+  </div>
+
+  <div class="duo">
+    <section class="card mission" aria-labelledby="h-today">
+      <div class="panel-h"><span class="kicker" id="today-day"></span><span class="chip xp" id="mission-xp"></span></div>
+      <h2 id="h-today" class="sr">Today's mission</h2>
+      <div id="today-body"></div>
+      <p class="weekline" id="weekline"></p>
+    </section>
+    <section class="card boss" id="boss" aria-labelledby="h-quiz">
+      <div class="panel-h"><span class="kicker">Boss fight</span><span class="chip xp">Beat it: +30 XP</span></div>
+      <h3 id="h-quiz" class="boss-name">Boss</h3>
+      <div class="hp" id="hp" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hp-l"><span>Boss HP</span><span>3 hits wins</span></div>
+      <label class="qpick"><span class="small muted">Pick a boss (any chapter)</span><select id="quiz-pick"></select></label>
+      <form id="quiz-form"></form>
+      <p class="cleared" id="cleared"></p>
+    </section>
+  </div>
+</div></div>
+
+<nav class="links" aria-label="Sections"><div class="scroll">
+  <a href="#map-sec">Level map</a><a href="#badges-sec">Badges</a><a href="#timetable">Season schedule</a><a href="#rules">Rules</a><a href="#stuck">Stuck?</a><a href="#papers">Old papers</a><a href="#college">College</a><a href="#save-sec">Save</a>
+</div></nav>
+
+<main class="band"><div class="wrap">
+
+  <section id="map-sec" aria-labelledby="h-map">
+    <div class="sec-h">
+      <h2 id="h-map">Level map</h2>
+      <p class="muted">Each chapter is a level. Earn ⭐ for the video, ⭐ for the 5 written answers, ⭐ for beating the boss. Purple tag = must do (gets you past 35); gold = buffer (toward 50); grey = extra.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs" aria-label="Subjects"></div>
+    <div class="side" id="subj-note"></div>
+    <div class="map" id="map"></div>
+    <div id="chap-open"></div>
+    <p class="skip" id="skip"></p>
+  </section>
+
+  <section id="badges-sec" aria-labelledby="h-badges">
+    <div class="sec-h"><h2 id="h-badges">Badges</h2><p class="muted">Unlock them by playing. Saved on this phone.</p></div>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <section id="timetable" class="card" aria-labelledby="h-tt">
+    <details class="more">
+      <summary><h2 id="h-tt">Season schedule</h2></summary>
+      <div class="inner">
+        <p>One chapter per subject per week. Monday Physics, Tuesday Chemistry, Wednesday Maths, Thursday IT or English, Friday rewrite, Saturday 10 Maths sums, Sunday off. This week glows green.</p>
+        <div class="scroll"><table class="stack" id="tt">
+          <thead><tr><th>Week</th><th>Physics (Mon)</th><th>Chemistry (Tue)</th><th>Maths (Wed)</th><th>IT / English (Thu)</th><th>Note</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="small muted">Once the college gives the exact exam date, shift the last two rows so they end on it.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="rules" class="card" aria-labelledby="h-rules">
+    <details class="more">
+      <summary><h2 id="h-rules">Rules of the game</h2></summary>
+      <div class="inner cols">
+        <div class="box">
+          <h3>One mission = one hour</h3>
+          <ul class="plain">
+            <li><b>Watch</b> one video, 1.5x is fine (20–30 min).</li>
+            <li><b>Read</b> the "Know this first" box, then the highlighted points (10 min). If a basic feels new, watch its basics video first; long ones only need the first 20 minutes.</li>
+            <li><b>Write</b> the 5 questions without looking, then check (20 min).</li>
+            <li><b>Fight the boss</b>: 4 quick questions (2 min).</li>
+          </ul>
+          <p class="small muted">Phone on silent for the hour. After that it's yours.</p>
+        </div>
+        <div class="box">
+          <h3>Where real marks come from</h3>
+          <div class="scroll"><table class="stack">
+            <thead><tr><th>Subject</th><th class="num">Theory</th><th class="num">Practical</th></tr></thead>
+            <tbody>
+              <tr><td>Physics</td><td class="num">70</td><td class="num">30</td></tr>
+              <tr><td>Chemistry</td><td class="num">70</td><td class="num">30</td></tr>
+              <tr><td>Maths</td><td class="num">80</td><td class="num">20</td></tr>
+              <tr><td>English</td><td class="num">80</td><td class="num">20</td></tr>
+              <tr><td>IT</td><td class="num">50</td><td class="num">50</td></tr>
+            </tbody>
+          </table></div>
+          <p class="small muted">The journal is the easiest 20 marks in the exam. Finish it first. In IT, half the marks are the HTML practical.</p>
+        </div>
+        <div class="box">
+          <h3>XP</h3>
+          <ul class="plain">
+            <li>Video watched <b>+10</b> · points read <b>+5</b> · 5 answers written <b>+25</b></li>
+            <li>Boss beaten <b>+30</b>, perfect 4/4 <b>+50</b></li>
+            <li>Journal complete and signed <b>+50</b></li>
+            <li>Every 150 XP is a new level. Study on any day but Sunday to keep the 🔥 streak; Sundays don't break it.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Four rules</h3>
+          <ul class="plain">
+            <li><b>Journals first.</b> Complete and signed.</li>
+            <li><b>Writing beats watching.</b> Marks come from what you can write.</li>
+            <li><b>Theory before sums.</b> Definitions and diagrams are quicker marks.</li>
+            <li><b>Old papers from February.</b> Questions repeat.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section id="stuck" class="card" aria-labelledby="h-stuck">
+    <details class="more">
+      <summary><h2 id="h-stuck">Stuck?</h2></summary>
+      <div class="inner cols">
+        <div class="box"><h3>Missed a day?</h3><p>Don't make it up. Just do today's mission. Missing one day is nothing; missing the restart is the problem.</p></div>
+        <div class="box"><h3>Video too fast or boring?</h3><p>Try the second video on the card, or watch at normal speed. Different teachers click for different people.</p></div>
+        <div class="box"><h3>Lost the boss fight?</h3><p>Read the highlighted points once more and try again. The answers shuffle each time, so you can't just remember positions.</p></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="papers" class="card" aria-labelledby="h-papers">
+    <details class="more">
+      <summary><h2 id="h-papers">Old papers (from February)</h2></summary>
+      <div class="inner cols">
+        <div class="box"><h3>1. Your college's papers</h3><p>Ask the class teacher or seniors for the last 2–3 years' 11th final and unit test papers. These repeat the most.</p></div>
+        <div class="box"><h3>2. Question bank book</h3><p>An 11th question bank (Target, Navneet and others) from a local bookshop. About ₹200–400.</p></div>
+        <div class="box"><h3>3. Free PDFs</h3><p><a href="https://www.selfstudys.com/books/maharashtra/state-books/class-11th/latest/58511">SelfStudys Class 11 papers</a> and <a href="https://www.shaalaa.com/search-question-papers/maharashtra-board-11th-standard-hsc-science-computer-science_157">Shaalaa 11th papers</a>.</p></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="college" class="card" aria-labelledby="h-college">
+    <details class="more">
+      <summary><h2 id="h-college">Ask the college</h2></summary>
+      <div class="inner">
+        <p>Next time you visit the college office or the class teacher, ask:</p>
+        <ul class="check" id="college-list"></ul>
+      </div>
+    </details>
+  </section>
+
+  <section id="save-sec" class="card" aria-labelledby="h-save">
+    <details class="more">
+      <summary><h2 id="h-save">Save and backup</h2></summary>
+      <div class="inner cols">
+        <div class="box">
+          <h3>How progress is saved</h3>
+          <p id="save-how">Every tick, boss fight and streak day is saved in this phone's Chrome straight away. Always open the same file; a newly downloaded copy starts empty, so move your progress across with a backup code.</p>
+          <p class="small muted" id="save-detail"></p>
+        </div>
+        <div class="box">
+          <h3>Backup code</h3>
+          <p class="small">Copy this code and keep it in WhatsApp or Notes. Paste it on any device to get everything back.</p>
+          <label class="sr" for="bk-out">Your backup code</label>
+          <textarea id="bk-out" class="bk" rows="3" readonly></textarea>
+          <div class="row"><button class="btn ghost" type="button" id="bk-copy">Copy code</button><span class="small muted" id="bk-msg" role="status"></span></div>
+          <label class="small muted" for="bk-in">Paste a backup code to restore</label>
+          <textarea id="bk-in" class="bk" rows="3"></textarea>
+          <div class="row"><button class="btn ghost" type="button" id="bk-restore">Restore</button></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <span>Titles and channels of all videos, including the basics videos, checked on 7 Dec 2026. Most teachers mix Hindi or Marathi with English. Videos marked NCERT follow the national book; the theory and formulas match the Maharashtra chapter.</span>
+    <span>Sources:</span>
+    <ul>
+      <li><a href="https://www.pw.live/msbshse/exams/maharashtra-state-board-class-11-physics-syllabus">PW – Class 11 Physics syllabus</a>, <a href="https://www.pw.live/msbshse/exams/maharashtra-state-board-class-11-chemistry-syllabus">Chemistry</a>, <a href="https://www.pw.live/msbshse/exams/maharashtra-class-11-maths-syllabus">Maths</a></li>
+      <li><a href="https://www.collegedekho.com/articles/maharashtra-board-passing-marks-criteria-brd/">CollegeDekho – Maharashtra board passing marks</a></li>
+    </ul>
+  </footer>
+</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const YT = id => "https://www.youtube.com/watch?v=" + id;
+const PL = id => "https://www.youtube.com/playlist?list=" + id;
+
+// tier: core = must do, buffer, extra
+const SUBJECTS = [
+{ id:"phy", name:"Physics", theory:70, practical:30,
+  note:'All chapters, one playlist: <a href="'+PL("PLsXTrqeHkD8huUJmc7gDK6t01qH_Cx3Yn")+'">Class 11 Physics – EasyLearning Maharashtra</a>',
+  skip:"Leave out: Mathematical Methods, Motion in a Plane, Laws of Motion, Mechanical Properties of Solids, Electrostatics (long numericals).",
+  ch:[
+  { tier:"core", t:"Units and Measurements",
+    v:[["Watch","Units and Measurements | One Shot | Maharashtra Board – PW Maharashtra",YT("VGaxM9SjXwg")]],
+    l:["7 SI base units: metre, kilogram, second, ampere, kelvin, mole, candela.",
+       "Dimensions: force <mark>[M L T⁻²]</mark>, velocity [L T⁻¹], energy [M L² T⁻²].",
+       "Dimensional analysis checks a formula, converts units and finds relations.",
+       "<mark>Percentage error = (mean absolute error ÷ mean value) × 100</mark>.",
+       "Significant figures: non-zero digits count; zeros between digits count; leading zeros (0.002) don't."],
+    w:[["List the 7 SI base quantities and their units."],["Find the dimensions of force and energy."],["Check dimensionally whether v = u + at is correct."],["State 3 rules of significant figures with examples."],["Define percentage error and write its formula."]]},
+  { tier:"core", t:"Thermal Properties of Matter",
+    v:[["Watch","Ch 7 Thermal Properties of Matter Part 1 | Maharashtra Board – Amar Jadhav Academy",YT("p7Gfy6jSYCw")],["Playlist","Ch 7 Thermal properties of matter – Physics Made easy",PL("PLiFyyQ76FRqzBEGhxDgZ8wp0DLG4g5zs0")]],
+    l:["<mark>F = (9/5)C + 32</mark>; <mark>K = C + 273.15</mark>.",
+       "Expansion: linear α, area β, volume γ; β = 2α, γ = 3α.",
+       "<mark>Q = m c ΔT</mark> (heating); <mark>Q = m L</mark> (melting or boiling).",
+       "Heat moves by conduction (solids), convection (liquids, gases), radiation (no medium).",
+       "Newton's law of cooling: rate of cooling ∝ temperature difference with surroundings."],
+    w:[["Convert 100 °C to °F and K.","212 °F and 373.15 K"],["Define coefficient of linear expansion."],["Heat needed to raise 2 kg of water by 10 °C? (c = 4200 J/kg·K)","84 000 J"],["Explain conduction, convection and radiation with one example each."],["State Newton's law of cooling."]]},
+  { tier:"core", t:"Optics",
+    v:[["Watch","11th Physics | 9. Optics | One Shot – Pradeep Giri Sir",YT("t8Q7ppjjx6c")]],
+    l:["Laws of reflection and refraction; refractive index n = c / v.",
+       "Total internal reflection: denser → rarer medium, and angle of incidence > critical angle. Examples: optical fibre, diamond.",
+       "<mark>1/v − 1/u = 1/f</mark>; magnification m = v/u; <mark>power P = 1/f</mark> (f in metres, unit dioptre).",
+       "Convex lens converges light; concave lens diverges it.",
+       "A prism splits white light into colours (dispersion)."],
+    w:[["State the two conditions for total internal reflection."],["Object 30 cm from a convex lens of f = 20 cm. Find the image distance.","v = 60 cm"],["Find the power of a lens with f = 50 cm.","+2 D"],["Draw the ray diagram for a convex lens with the object beyond 2F."],["What is dispersion of light?"]]},
+  { tier:"core", t:"Semiconductors",
+    v:[["Watch","Class 11 Physics Ch 14 Semiconductors | Maharashtra Board – Great Notes",YT("BvqSioPC1-8")],["Backup","Semiconductors Class 11 in 1 Shot – Physics Edupoint",YT("G-ecHncK2lM")]],
+    l:["Conductors, insulators and semiconductors differ by energy band gap.",
+       "Intrinsic = pure (Si, Ge). Extrinsic = doped.",
+       "<mark>n-type</mark>: pentavalent (P, As), majority carriers electrons. <mark>p-type</mark>: trivalent (B, Al, Ga), majority carriers holes.",
+       "A depletion region forms at the p-n junction.",
+       "Forward bias (p to +): current flows. Reverse bias: almost none.",
+       "Diode uses: rectifier (AC → DC), LED, solar cell."],
+    w:[["Distinguish n-type and p-type semiconductors (3 points)."],["What is doping and why is it done?"],["What is the depletion region?"],["Draw a p-n junction in forward and reverse bias."],["Draw and explain a half-wave rectifier."]]},
+  { tier:"core", t:"Electromagnetic Waves and Communication System",
+    v:[["Watch","EM Waves & Communication System | XI Science MH | Part 1 – TNC Education",YT("0_rbtX8bGjw")],["Backup","Class 11 Physics Ch 13 | Maharashtra Board – Eduzone Learning Solution",YT("JDHEoJEZXPo")]],
+    l:["EM waves are transverse, need no medium, travel at <mark>c = 3 × 10⁸ m/s</mark>; <mark>c = f λ</mark>.",
+       "Spectrum, low to high frequency: radio, microwave, infrared, visible, UV, X-rays, gamma.",
+       "Uses: radio – broadcasting; microwave – radar, cooking; IR – remotes; UV – sterilising; X-rays – imaging; gamma – cancer treatment.",
+       "Communication system: transmitter → channel → receiver.",
+       "Modulation (AM, FM) allows long distance and small antennas.",
+       "Propagation: ground wave, sky wave, space wave."],
+    w:[["List the EM spectrum in order with one use of each."],["State 3 properties of EM waves."],["Draw the block diagram of a communication system."],["Why is modulation needed?"],["Name and explain the 3 modes of propagation."]]},
+  { tier:"core", t:"Gravitation",
+    v:[["Watch","Gravitation Class 11 One Shot | Detailed Revision – Akshay Sir, PW Class 11 Science (NCERT)",YT("GJ7QNcLBWOQ")]],
+    l:["Kepler: orbits are ellipses; equal areas in equal times; <mark>T² ∝ r³</mark>.",
+       "<mark>F = G m₁ m₂ / r²</mark>, G = 6.67 × 10⁻¹¹ N m²/kg².",
+       "<mark>g = GM / R²</mark> ≈ 9.8 m/s²; g falls with height and depth.",
+       "Escape velocity <mark>v = √(2GM/R)</mark> ≈ 11.2 km/s for Earth.",
+       "Astronauts feel weightless because they and the satellite fall freely together."],
+    w:[["State Kepler's three laws."],["State Newton's law of gravitation and the value of G."],["Derive g = GM/R²."],["Define escape velocity; give its value for Earth.","≈ 11.2 km/s"],["Why do astronauts feel weightless?"]]},
+  { tier:"buffer", t:"Sound",
+    v:[["Watch","11th Physics | Chapter 8 | Sound | Lecture 1 | Maharashtra Board – JR Tutorials",YT("qgwp-Hmml6E")],["Playlist","Class 11 ch.8 Sound | Maharashtra board – Physics Made easy",PL("PLiFyyQ76FRqyiNODeU1VgcmL-g2rWzoyy")]],
+    l:["Transverse waves (vibration ⟂ direction) vs longitudinal waves (vibration ∥ direction, e.g. sound).",
+       "Terms: amplitude, wavelength λ, frequency f, period <mark>T = 1/f</mark>.",
+       "<mark>v = f λ</mark>. Speed of sound in air ≈ 340 m/s; faster in liquids and solids.",
+       "Echo: reflected sound heard separately; needs about 17 m to the wall.",
+       "Beats: <mark>beat frequency = f₁ − f₂</mark>. Human hearing 20 Hz – 20 kHz."],
+    w:[["Define amplitude, wavelength and frequency."],["Transverse vs longitudinal waves (3 points)."],["f = 500 Hz, λ = 0.68 m. Find the speed.","340 m/s"],["What is an echo? Minimum distance needed?","≈ 17 m"],["Forks of 256 Hz and 260 Hz: beats per second?","4"]]},
+  { tier:"extra", t:"Electric Current Through Conductors",
+    v:[["Watch","Electric Current Through Conductor in 1 Shot | Maharashtra Board – PW Maharashtra",YT("TsG6d2VWuKA")],["Backup","Electric current through conductor | Maharashtra board ch.11 – State Board Wale Bhaiya",YT("s4Hi4eOt4-s")]],
+    l:["Current I = Q / t (ampere). <mark>Ohm's law: V = I R</mark>.",
+       "Resistance R = ρ L / A; ρ is resistivity.",
+       "<mark>Series: R = R₁ + R₂</mark>. <mark>Parallel: 1/R = 1/R₁ + 1/R₂</mark>.",
+       "Power P = V I = I² R. Energy in kWh on the electricity bill.",
+       "Colour code of carbon resistors; superconductors have zero resistance at low temperature."],
+    w:[["State Ohm's law."],["Find R if V = 12 V and I = 2 A.","6 Ω"],["2 Ω and 3 Ω in series and in parallel: total?","5 Ω and 1.2 Ω"],["A 100 W bulb runs 10 hours. Energy in kWh?","1 kWh"],["What is a superconductor?"]]},
+  { tier:"extra", t:"Magnetism",
+    v:[["Watch","Magnetism | One Shot Revision | Physics Class 11 | Maha board – Physics HQ",YT("-bVRvBzP8NI")],["Backup","Magnetism | HSC 11 | Physics – Unacademy Maharashtra Board",YT("rz8jT_W4phk")]],
+    l:["A bar magnet has north and south poles; like poles repel, unlike attract.",
+       "Magnetic field lines go from N to S outside the magnet and never cross.",
+       "Earth behaves like a huge bar magnet; elements: declination, dip (inclination), horizontal component.",
+       "Materials: <mark>diamagnetic</mark> (weakly repelled), <mark>paramagnetic</mark> (weakly attracted), <mark>ferromagnetic</mark> (strongly attracted: iron, nickel, cobalt).",
+       "Magnetic dipole moment m = pole strength × length."],
+    w:[["State 3 properties of magnetic field lines."],["Define angle of dip and declination."],["Dia-, para- and ferromagnetic materials with one example each."],["Draw the field lines of a bar magnet."],["Why does a compass needle point north?"]]}
+  ]},
+{ id:"chem", name:"Chemistry", theory:70, practical:30,
+  note:"Pawan Wagh Academy splits chapters into parts; continue with the next part on the same channel.",
+  skip:"Leave out: Chemical Equilibrium, Redox Reactions, Chemical Bonding (hard to learn quickly).",
+  ch:[
+  { tier:"core", t:"Some Basic Concepts of Chemistry",
+    v:[["Watch","Some Basic Concepts of Chemistry | One Shot | Maharashtra Board – PW Maharashtra",YT("SrRkdq_cJFg")],["Backup","Some basic concepts of chemistry | Maharashtra Board – State Board Wale Bhaiya",YT("0g7k6lsLBV0")]],
+    l:["Laws: conservation of mass, definite proportions, multiple proportions, Gay-Lussac, Avogadro.",
+       "<mark>1 mole = 6.022 × 10²³ particles</mark>.",
+       "<mark>Moles = mass ÷ molar mass</mark>. H₂O = 18, CO₂ = 44, NaCl = 58.5 g/mol.",
+       "% composition = (mass of element ÷ molar mass) × 100.",
+       "Empirical formula = simplest ratio (CH₂O); molecular = actual (C₆H₁₂O₆)."],
+    w:[["State the law of conservation of mass and of definite proportions."],["Define mole and Avogadro number."],["How many moles are in 36 g of water?","2 mol"],["Find the percentage of oxygen in H₂O.","≈ 88.9%"],["Empirical vs molecular formula, with an example."]]},
+  { tier:"core", t:"Structure of Atom",
+    v:[["Watch","Structure of Atom Class 11th Chemistry Part 1 – Pawan Wagh Academy",YT("6B0Mh_mE92g")]],
+    l:["Electron (Thomson), proton (Goldstein), neutron (Chadwick).",
+       "Rutherford: atom mostly empty; positive charge and mass in a tiny nucleus.",
+       "Bohr: electrons in fixed orbits; energy absorbed or released only on jumps.",
+       "<mark>Z = protons; A = protons + neutrons</mark>. Isotopes: same Z (¹²C, ¹⁴C). Isobars: same A.",
+       "Aufbau (low energy first), Pauli (2 per orbital, opposite spins), Hund (fill singly first).",
+       "Order: 1s 2s 2p 3s 3p 4s 3d …"],
+    w:[["Write 3 observations of Rutherford's experiment."],["State the postulates of Bohr's model."],["Define isotopes and isobars with one example each."],["Electronic configuration of Na (11), Cl (17), K (19).","Na 1s² 2s² 2p⁶ 3s¹ · Cl …3s² 3p⁵ · K …3p⁶ 4s¹"],["State Hund's rule and Pauli's exclusion principle."]]},
+  { tier:"core", t:"Modern Periodic Table",
+    v:[["Watch","Modern Periodic Table Class 11th Chemistry Part 1 – Pawan Wagh Academy",YT("VomxQZWHYVw")]],
+    l:["<mark>Modern periodic law</mark>: properties are a periodic function of atomic number.",
+       "18 groups (columns), 7 periods (rows); s, p, d, f blocks.",
+       "Atomic radius: <mark>decreases across</mark> a period, <mark>increases down</mark> a group.",
+       "Ionisation enthalpy and electronegativity: increase across, decrease down. Fluorine is the most electronegative.",
+       "Metallic character: decreases across, increases down."],
+    w:[["State the modern periodic law."],["Explain the trend of atomic radius."],["Define ionisation enthalpy and give its trend."],["Name the 4 blocks with one element each."],["Why are noble gases unreactive?"]]},
+  { tier:"core", t:"Nuclear Chemistry and Radioactivity",
+    v:[["Playlist","Nuclear Chemistry – Class 11 HSC – Akacademy Mumbai",PL("PL-PIfsArkTei6elVZIvnh3NJT8cD44BNp")],["Backup","Nuclear Chemistry and Radioactivity Part 2 – Pawan Wagh Academy",YT("RtrxFVgzINU")]],
+    l:["Nucleus = protons + neutrons; stability depends on the n/p ratio.",
+       "<mark>α</mark>: helium nuclei, +2, least penetrating. <mark>β</mark>: electrons, −1. <mark>γ</mark>: no charge, most penetrating.",
+       "Half-life: time for half the nuclei to decay; <mark>t½ = 0.693 / λ</mark>.",
+       "Fission: heavy nucleus splits (reactors). Fusion: light nuclei join (the Sun).",
+       "Uses: cancer treatment (Co-60), carbon dating (C-14), power."],
+    w:[["Compare α, β and γ rays."],["Define half-life and write its formula."],["Fission vs fusion."],["Write 3 uses of radioisotopes."],["What is radioactivity?"]]},
+  { tier:"core", t:"Chemistry in Everyday Life",
+    v:[["Watch","Chemistry in Everyday Life Class 11th Chemistry Part 1 – Pawan Wagh Academy",YT("E25Ux16P9cs")]],
+    l:["Food: carbohydrates, proteins, fats, vitamins, minerals; balanced diet.",
+       "<mark>Analgesics</mark> relieve pain (aspirin, paracetamol). <mark>Antibiotics</mark> kill bacteria (penicillin). <mark>Antacids</mark> reduce acidity (Mg(OH)₂).",
+       "Antiseptics on skin (Dettol); disinfectants on floors and toilets.",
+       "Soaps: sodium salts of fatty acids, weak in hard water. Detergents work in hard water too."],
+    w:[["What are analgesics? Give 2 examples."],["What are antibiotics? Give one example."],["What are antacids? Give one example."],["Antiseptics vs disinfectants."],["Soaps vs detergents."]]},
+  { tier:"core", t:"Basic Principles of Organic Chemistry",
+    v:[["Watch","11th Chemistry | 14. Basic Principles of OC | Lecture 2 | IUPAC – Pradeep Giri Sir",YT("WoTk5anaeik")]],
+    l:["Carbon forms chains (catenation) and 4 bonds (tetravalency).",
+       "Functional groups: –OH alcohol, –CHO aldehyde, >C=O ketone, –COOH acid, –NH₂ amine.",
+       "Homologous series: members differ by –CH₂–.",
+       "Prefixes: <mark>meth 1, eth 2, prop 3, but 4, pent 5, hex 6</mark>.",
+       "IUPAC: longest chain → number from the end nearest the branch → branches in alphabetical order.",
+       "Homolytic fission → free radicals; heterolytic → ions. Electrophile (H⁺), nucleophile (OH⁻)."],
+    w:[["Define functional group and homologous series."],["IUPAC names of CH₃OH, CH₃CH₂OH, CH₃COOH.","methanol, ethanol, ethanoic acid"],["Draw 2-methylpropane."],["Homolytic vs heterolytic fission."],["Define electrophile and nucleophile with examples."]]},
+  { tier:"buffer", t:"States of Matter",
+    v:[["Watch","States of Matter | One-Shot | Class 11 Chemistry – Unacademy Class 11 & 12 (NCERT)",YT("OtvozXBaOy0")]],
+    l:["Solid, liquid, gas differ by intermolecular forces and particle movement.",
+       "<mark>Boyle's law</mark>: P V = constant at constant T.",
+       "<mark>Charles' law</mark>: V / T = constant at constant P (T in kelvin).",
+       "<mark>Ideal gas equation: P V = n R T</mark>, R = 8.314 J/mol·K.",
+       "Liquids: vapour pressure, surface tension (why drops are round), viscosity (resistance to flow)."],
+    w:[["State Boyle's law."],["State Charles' law."],["Write the ideal gas equation and the meaning of each term."],["A gas at 2 atm takes 3 L. Volume at 1 atm, same temperature?","6 L"],["Define surface tension and viscosity."]]},
+  { tier:"extra", t:"Adsorption and Colloids",
+    v:[["Watch","Adsorption and Colloid Class 11 Chemistry One Shot | HSC – Vedantu Maharashtra",YT("XxuH6oBQZrM")],["Backup","Adsorption and Colloids Class 11th Chemistry Part 1 – Pawan Wagh Academy",YT("U2c7CuVnY4Y")]],
+    l:["<mark>Adsorption</mark>: molecules stick on a surface (charcoal removing colour). Absorption: soaks through the whole body.",
+       "Physical adsorption (weak forces) vs chemical adsorption (chemical bonds).",
+       "Colloid: particle size between a true solution and a suspension (1–1000 nm).",
+       "Examples: milk (emulsion), fog (aerosol), butter, jelly (gel), smoke.",
+       "<mark>Tyndall effect</mark>: colloids scatter light (sunbeam in a dusty room). Brownian motion: zig-zag movement."],
+    w:[["Adsorption vs absorption, with an example."],["Physical vs chemical adsorption (3 points)."],["What is a colloid? Give 3 examples from daily life."],["Explain the Tyndall effect."],["Write 3 uses of adsorption."]]},
+  { tier:"extra", t:"Elements of Group 1 and 2",
+    v:[["Watch","Elements of Group 1 and 2 | Class 11 | Chapter 8 | Part 1 – Unacademy MH Board Scholars",YT("zK9kQVWxfWY")],["Backup","Elements of Groups 1 and 2 Part 1 | Maharashtra New Syllabus – Billion Education",YT("BB9UyXkMTEg")]],
+    l:["Group 1 = alkali metals (Li, Na, K, Rb, Cs); Group 2 = alkaline earth metals (Be, Mg, Ca, Sr, Ba).",
+       "Valence electrons: <mark>ns¹</mark> for group 1, <mark>ns²</mark> for group 2.",
+       "Very reactive; react with water to give hydroxides and hydrogen gas.",
+       "Down the group: atomic size increases, reactivity increases.",
+       "Uses: NaCl (salt), NaOH (soap making), CaCO₃ (limestone, cement), Mg in alloys."],
+    w:[["Name the elements of group 1 and group 2."],["Write the general electronic configuration of each group."],["Write the reaction of sodium with water.","2Na + 2H₂O → 2NaOH + H₂"],["Why are alkali metals stored in kerosene?"],["Write 3 uses of group 1 or 2 compounds."]]}
+  ]},
+{ id:"maths", name:"Maths", theory:80, practical:20,
+  note:"Maths is learned by solving. After each video, solve 5 textbook examples, then the 5 questions.",
+  skip:"Leave out: Trigonometry II, Functions, Continuity, Differentiation, Conic Sections, Induction & Binomial.",
+  ch:[
+  { tier:"core", t:"Angle and its Measurement",
+    v:[["Watch","11th Maths | Angle & Its Measurement in 20 Mins – Pradeep Giri Sir",YT("tTp8JrZQ_KQ")],["Backup","Angle and it's Measurement One-Shot – Pawan Wagh Academy",YT("zwgUdMuiv9g")]],
+    l:["<mark>π radians = 180°</mark>. Degrees → radians: × π/180. Radians → degrees: × 180/π.",
+       "<mark>Arc length s = rθ</mark>; <mark>sector area = ½ r²θ</mark> (θ in radians).",
+       "Clock: minute hand 6° per minute; hour hand 0.5° per minute."],
+    w:[["Convert 120° and 225° to radians.","2π/3, 5π/4"],["Convert 5π/6 and 3π/4 to degrees.","150°, 135°"],["Arc length for r = 14 cm, θ = 60°.","≈ 14.67 cm"],["Sector area for r = 7 cm, θ = π/3.","≈ 25.67 cm²"],["Angle between clock hands at 3:30.","75°"]]},
+  { tier:"core", t:"Sets and Relations",
+    v:[["Watch","Sets & Relations | Practice set 5.1 | MH Board Maths 2 – Champion Zaid",YT("FcDRtYTN5nQ")],["Then","Exercise 5.2 Sets & Relations | Maharashtra Board – Sahaj Shikshan",YT("bl7PK0XBHyw")]],
+    l:["Sets: empty, finite, infinite, subset. A set of n elements has <mark>2ⁿ subsets</mark>.",
+       "Union A ∪ B, intersection A ∩ B, difference A − B, complement A′.",
+       "<mark>n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</mark>.",
+       "A × B = all ordered pairs (a, b).",
+       "Reflexive + symmetric + transitive = equivalence relation."],
+    w:[["A = {1,2,3,4}, B = {3,4,5}: find A ∪ B, A ∩ B, A − B.","{1,2,3,4,5}, {3,4}, {1,2}"],["Write the power set of {a, b}.","{∅, {a}, {b}, {a,b}}"],["25 like tea, 20 coffee, 10 both. How many like at least one?","35"],["A = {1,2}, B = {x,y}: find A × B.","{(1,x),(1,y),(2,x),(2,y)}"],["Define reflexive, symmetric and transitive relations."]]},
+  { tier:"core", t:"Determinants and Matrices",
+    v:[["Watch","Determinants and Matrices Basics Part 1 | MH Board – Nikhil Bhamare",YT("sHFJqVFaKy0")],["Full","Determinants & Matrices Full Chapter One Shot | HSC – Vedantu Maharashtra",YT("U0izyXJuugs")]],
+    l:["<mark>|a b; c d| = ad − bc</mark>.",
+       "3×3: expand along the first row with signs + − +.",
+       "Cramer's rule: <mark>x = Dₓ/D, y = Dᵧ/D</mark>.",
+       "Triangle area = ½ |determinant of vertices|; 0 means collinear.",
+       "Matrices: add element by element; multiply rows × columns; transpose swaps rows and columns."],
+    w:[["Evaluate |2 3; 1 4|.","5"],["Evaluate a 3×3 determinant from the textbook."],["Solve x + y = 5, x − y = 1 by Cramer's rule.","x = 3, y = 2"],["Find A + B and AB for two 2×2 textbook matrices."],["Find the transpose of a 2×3 matrix."]]},
+  { tier:"core", t:"Complex Numbers",
+    v:[["Watch","11th Maths Complex Numbers | One Shot in 30 Mins – Pradeep Giri Sir",YT("6AlmiYYkTsM")],["Backup","Complex Numbers | Maths 2 One Shot | HSC – Vedantu Maharashtra",YT("slZQwjI5e58")]],
+    l:["<mark>i² = −1, i³ = −i, i⁴ = 1</mark>. For iⁿ, use the remainder of n ÷ 4.",
+       "z = a + ib; conjugate a − ib; <mark>|z| = √(a² + b²)</mark>.",
+       "To divide, multiply top and bottom by the conjugate of the bottom.",
+       "Cube roots of unity: <mark>1 + ω + ω² = 0</mark>, ω³ = 1."],
+    w:[["Simplify i³⁵.","−i"],["Multiply (2 + 3i)(1 − i).","5 + i"],["Conjugate and modulus of 3 + 4i.","3 − 4i, 5"],["Write (1 + i)/(1 − i) as a + ib.","i"],["Prove 1 + ω + ω² = 0."]]},
+  { tier:"core", t:"Measures of Dispersion",
+    v:[["Watch","11th Std Maths | 8. Measures of Dispersion | One Shot – Pradeep Giri Sir",YT("lkKJ9_lDFjM")]],
+    l:["<mark>Range = L − S</mark>; coefficient of range = (L − S)/(L + S).",
+       "<mark>Variance = Σ(x − mean)² / n</mark>; SD = √variance.",
+       "<mark>CV = (SD / mean) × 100</mark>; lower CV = more consistent.",
+       "Table columns: x, x − mean, (x − mean)²; add the last column."],
+    w:[["Range and coefficient of range of 12, 15, 9, 20, 18.","11, 0.379"],["Variance and SD of 2, 4, 6, 8, 10.","8, ≈ 2.83"],["Define coefficient of variation."],["Mean 50, SD 10 vs mean 40, SD 5: who is more consistent?","Second (CV 12.5% vs 20%)"],["Solve one SD sum from the textbook."]]},
+  { tier:"core", t:"Limits",
+    v:[["Watch","Limits Exercise 7.1 | Basic of Limits | Maharashtra Board – Pawan Wagh Academy",YT("lrvmVcaxu2o")],["Backup","Class 11th Limits Ex 7.1 | Maharashtra – Maths For All, Vasant Gavale",YT("xN_UiAyewQg")]],
+    l:["Put the value in first. If you get 0/0, factorise or rationalise.",
+       "<mark>lim (xⁿ − aⁿ)/(x − a) = n aⁿ⁻¹</mark> as x → a.",
+       "<mark>lim (sin x)/x = 1</mark> as x → 0.",
+       "lim (eˣ − 1)/x = 1; lim (aˣ − 1)/x = log a, as x → 0."],
+    w:[["lim (x² − 4)/(x − 2), x → 2.","4"],["lim (x⁵ − 32)/(x − 2), x → 2.","80"],["lim (sin 3x)/x, x → 0.","3"],["lim (x² + 3x + 2), x → 1.","6"],["Solve one rationalisation example from the textbook."]]},
+  { tier:"buffer", t:"Probability",
+    v:[["Watch","Probability Class 11 One Shot | All Concepts – PW Class 11 Science (NCERT)",YT("8SYrdTmPp9E")]],
+    l:["Sample space = all outcomes; event = outcomes we want.",
+       "<mark>P(A) = favourable outcomes ÷ total outcomes</mark>; 0 ≤ P ≤ 1.",
+       "<mark>P(not A) = 1 − P(A)</mark>.",
+       "<mark>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</mark>.",
+       "Basics: coin 2 outcomes, die 6, two coins 4, pack of cards 52 (4 kings)."],
+    w:[["Probability of an even number on one die.","1/2"],["Two coins tossed: probability of at least one head.","3/4"],["Probability of drawing a king from 52 cards.","1/13"],["If P(A) = 0.3, find P(not A).","0.7"],["P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. Find P(A ∪ B).","0.7"]]},
+  { tier:"extra", t:"Sequences and Series",
+    v:[["Watch","Sequence And Series | Full Chapter in One Shot | Maharashtra Board – Vedantu Maharashtra",YT("4DUkM_f--fg")],["Playlist","Chp.2 Sequence & Series Class 11 Maths II – Dinesh Sir Live Study",PL("PLWXwwT2SQgRPxzd_ph1v3G5eH7IBxjxOh")]],
+    l:["AP: each term adds d. <mark>tₙ = a + (n − 1)d</mark>; <mark>Sₙ = n/2 [2a + (n − 1)d]</mark>.",
+       "GP: each term multiplies by r. <mark>tₙ = a rⁿ⁻¹</mark>; Sₙ = a(rⁿ − 1)/(r − 1).",
+       "Arithmetic mean of a, b = (a + b)/2; geometric mean = √(ab).",
+       "Sum of first n natural numbers = n(n + 1)/2."],
+    w:[["Find the 10th term of 3, 7, 11, …","39"],["Sum of the first 20 terms of 2, 4, 6, …","420"],["Find the 6th term of 2, 6, 18, …","486"],["AM and GM of 4 and 16.","10 and 8"],["Sum of 1 + 2 + … + 50.","1275"]]},
+  { tier:"extra", t:"Straight Line",
+    v:[["Watch","Straight Lines Class 11 One Shot | All Concepts – PW Class 11 Science (NCERT)",YT("N71_TmYV9qo")],["Maharashtra","Straight Line | Equation of Line in Standard Form Part 4 | Maharashtra Board – P N Deshmukh Sir",YT("3DXo68cPKHU")]],
+    l:["<mark>Slope m = (y₂ − y₁)/(x₂ − x₁)</mark> = tan θ.",
+       "Parallel lines: equal slopes. Perpendicular: m₁ × m₂ = −1.",
+       "Slope-point form: <mark>y − y₁ = m(x − x₁)</mark>. Slope-intercept: y = mx + c.",
+       "Two-point form; general form ax + by + c = 0, slope = −a/b."],
+    w:[["Slope of the line through (1, 2) and (3, 8).","3"],["Equation of the line with slope 2 through (1, 3).","y = 2x + 1"],["Are lines with slopes 2 and −1/2 perpendicular?","Yes"],["Slope of 3x + 4y − 7 = 0.","−3/4"],["Equation of the line through (0, 0) and (2, 4).","y = 2x"]]}
+  ]},
+{ id:"it", name:"IT",
+  note:"4 chapters: Basics of IT, DBMS, Web Designing (HTML), Cyber Law. The practical is mostly HTML, so do that first.",
+  skip:"",
+  ch:[
+  { tier:"core", t:"Impressive Web Designing (HTML)",
+    v:[["Watch","Part 1 Impressive Web Designing Ch 3 | Basic HTML tags – Tech Niyojan",YT("lmoASzNZ17g")],["Playlist","Class 11 IT Ch 3 Impressive Web Designing – SSD Education",PL("PL1KZf9tJsW10BCrEe1B4e-kSNonNNJCqq")],["Practical","11th IT HTML One Shot Practical | SOP-1 to SOP-4 – IT Code Box",YT("zj3849y4IKs")]],
+    l:["Page: <code>&lt;html&gt;</code> <code>&lt;head&gt;</code> <code>&lt;title&gt;</code> <code>&lt;body&gt;</code>.",
+       "Text: <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;u&gt;</code>.",
+       "Links and images: <code>&lt;a href&gt;</code>, <code>&lt;img src&gt;</code>.",
+       "Lists <code>&lt;ol&gt;</code> <code>&lt;ul&gt;</code> <code>&lt;li&gt;</code>; tables <code>&lt;table&gt;</code> <code>&lt;tr&gt;</code> <code>&lt;th&gt;</code> <code>&lt;td&gt;</code>.",
+       "Forms: <code>&lt;form&gt;</code>, input types text, radio, checkbox, submit."],
+    w:[["Write the basic structure of an HTML page."],["HTML table of 3 students with name and marks."],["HTML ordered list of 5 fruits."],["HTML form with name, gender (radio) and submit."],["Practise SOP-1 to SOP-4 on a computer twice."]]},
+  { tier:"core", t:"Basics of IT, DBMS and Cyber Law",
+    v:[["Watch","11th IT | Chapter 1 | Basics of Information Technology | Lecture 1 – Giri Tutorials",YT("VuhTwuyOl1Y")],["Backup","IT Class 11th | Chapter 1 | Basics of IT | Part 1 – Techno Gyaan",YT("PGFrHw2fM0o")]],
+    l:["<b>Basics of IT:</b> input/output devices; memory units <mark>bit, byte, KB, MB, GB, TB</mark>; software types; LAN, MAN, WAN; cloud computing.",
+       "<b>DBMS:</b> data vs information, database, DBMS, primary key; SQL <mark>CREATE, INSERT, SELECT, UPDATE, DELETE</mark>.",
+       "<b>Cyber Law:</b> hacking, phishing, cyber stalking, identity theft; <mark>IT Act 2000</mark>; safe internet habits."],
+    w:[["List memory units in order."],["LAN vs WAN."],["5 SQL commands and their use."],["Name 3 cyber crimes."],["What is the IT Act 2000?"]]}
+  ]},
+{ id:"eng", name:"English",
+  note:'Writing skills follow fixed formats, so they are the fastest marks. Playlist: <a href="'+PL("PLmaP0urFCnDRdwHRaO_u2Z2PMwsBn59F2")+'">12th &amp; 11th English Writing skills – Smart Study Maharashtra board</a>',
+  skip:"",
+  ch:[
+  { tier:"core", t:"Writing skills, grammar and poetry",
+    v:[["Watch","3.3 Email Writing | 11th Std English Writing Skill – Pradeep Giri Sir",YT("R0GumBkQTsc")],["Watch","Letter writing format | 11th and 12th English – Shamsundar Mane",YT("gS_APaw_hgk")]],
+    l:["<b>Email:</b> From, To, Subject, salutation, 3 short paragraphs, closing, name.",
+       "<b>Letter:</b> sender's address, date, receiver's address, subject, salutation, body, closing, name.",
+       "<b>Grammar:</b> tenses, active/passive voice, direct/indirect speech, do as directed.",
+       "<b>Poem appreciation:</b> title, poet, rhyme scheme, figures of speech, theme, language, message, opinion.",
+       "<b>Figures of speech:</b> simile (like/as), metaphor, personification, alliteration, repetition, hyperbole."],
+    w:[["Email to the principal asking for a library card."],["Formal letter complaining about irregular water supply."],["Change 5 sentences from active to passive."],["One example each of simile, metaphor and personification."],["Appreciation of one textbook poem using the format."]]}
+  ]}
+];
+// Basics each chapter needs (8th–10th std), keyed "subject:chapter index". [idea, plain explanation with an example]
+const PRE = {
+"phy:0":[["Powers of 10","10³ = 1000 and 10⁻³ = 0.001. 3 × 10⁸ means 3 followed by 8 zeros."],["Units combine","Speed = distance ÷ time, so its unit is m/s. Force = mass × acceleration, so kg·m/s²."],["Percentage","Part ÷ whole × 100. 2 out of 50 = 2 ÷ 50 × 100 = 4%."]],
+"phy:1":[["Heat vs temperature","Temperature is how hot something is. Heat is energy that flows from hot to cold."],["Change of state","Ice melts at 0 °C, water boils at 100 °C. While it is melting or boiling, the temperature stays fixed."],["Using a formula","Put the numbers in and multiply. ΔT means final − initial temperature."]],
+"phy:2":[["Rays","Light travels in straight lines. We draw it as a line with an arrow."],["Mirror vs lens","A mirror bounces light (reflection). A lens bends light (refraction). A convex lens is thicker in the middle."],["Fractions with signs","1/20 − 1/30 = 3/60 − 2/60 = 1/60, so v = 60. Distances in front of the lens are taken as negative (u = −30)."]],
+"phy:3":[["Atom basics","Nucleus in the centre, electrons around it. The outer (valence) electrons decide how atoms join."],["Valency","Si has 4 outer electrons, P has 5, B has 3. P brings one extra electron; B leaves one gap (a hole)."],["AC and DC","Current is moving charge. DC flows one way (battery). AC keeps changing direction (house supply)."]],
+"phy:4":[["Wave words","Wavelength: distance between two crests. Frequency: waves per second, in hertz (Hz)."],["Big units","kilo = 10³, mega = 10⁶, giga = 10⁹. So 100 MHz = 100 × 10⁶ Hz."],["Waves carry signals","Radio, TV and mobile phones all send information using electromagnetic waves."]],
+"phy:5":[["Squares and roots","r² = r × r. √9 = 3, √100 = 10."],["Mass vs weight","Mass (kg) never changes. Weight = m × g, in newtons; it changes when g changes."],["Inverse square","F ∝ 1/r² means: double the distance and the force becomes ¼."]],
+"phy:6":[["Sound is vibration","A guitar string moving back and forth pushes air, and we hear it."],["Hertz","Frequency 500 Hz = 500 vibrations every second."],["Time and frequency","T = 1/f. If f = 50 Hz, T = 1/50 = 0.02 s."]],
+"phy:7":[["Water pipe picture","Voltage is the push (pressure), current is the flow, resistance is a narrow pipe."],["Series and parallel","Series: one after another in a single line. Parallel: side-by-side branches."],["Adding fractions","1/2 + 1/3 = 3/6 + 2/6 = 5/6. Then flip it: 6/5 = 1.2."]],
+"phy:8":[["Poles","Every magnet has N and S poles. Like poles repel, unlike poles attract."],["Compass","A compass needle is a tiny magnet; Earth's magnetism turns it to point north."],["Angles","Angles are measured in degrees with a protractor; a right angle is 90°."]],
+"chem:0":[["Element, compound, mixture","Element: one kind of atom (O). Compound: fixed combination (H₂O). Mixture: not fixed (air)."],["Reading a formula","H₂O means 2 hydrogen atoms + 1 oxygen atom. CO₂ means 1 carbon + 2 oxygen."],["Atomic masses to remember","H 1, C 12, N 14, O 16, Na 23, Cl 35.5. H₂O = 2×1 + 16 = 18."]],
+"chem:1":[["Inside an atom","Nucleus has protons (+) and neutrons (no charge). Electrons (−) move around it."],["Atomic number","Atomic number = number of protons. Na = 11, so 11 protons and 11 electrons."],["Shells from 9th","For the first 20 elements, fill shells K, L, M as 2, 8, 8. Na is 2, 8, 1. In 11th each shell is split into s, p, d."]],
+"chem:2":[["Rows and columns","Rows are periods, columns are groups."],["Where things sit","Metals on the left, non-metals on the right, noble gases in the last column."],["Outer electrons","Na (2, 8, 1) has 1 outer electron, so it is in group 1."]],
+"chem:3":[["Atom parts","Protons and neutrons in the nucleus; see the Structure of Atom card."],["Reading ¹⁴₆C","Bottom number 6 = protons. Top number 14 = protons + neutrons, so 8 neutrons."],["Halving","Half-life means divide by 2 again and again: 100 → 50 → 25 → 12.5."]],
+"chem:4":[["Acids and bases (10th)","Acid tastes sour and turns blue litmus red. Base turns red litmus blue. Acid + base → salt + water."],["Germs","Many diseases are caused by bacteria; antibiotics target them."],["Hard water","Water with calcium and magnesium salts. Soap doesn't lather well in it."]],
+"chem:5":[["Carbon's 4 bonds (10th)","Carbon has 4 outer electrons, so each carbon makes 4 bonds."],["Single, double, triple","C–C single (alkane), C=C double (alkene), C≡C triple (alkyne)."],["Drawing a structure","Write the carbons in a line, then add H until every C has 4 bonds. CH₃–CH₃ is ethane."]],
+"chem:6":[["P, V, T","Pressure in atm, volume in litres, temperature in kelvin (K = °C + 273)."],["Up and down","Boyle: pressure up, volume down. Charles: temperature up, volume up."],["Solving","P₁V₁ = P₂V₂ → 2 × 3 = 1 × V₂ → V₂ = 6."]],
+"chem:7":[["Solution vs suspension","Salt in water is clear and never settles (solution). Mud in water settles (suspension)."],["Surface","Adsorption happens only on the outer surface of a solid, like dust on a cloth."]],
+"chem:8":[["Groups","Columns of the periodic table; see the Modern Periodic Table card."],["Balancing","Count atoms on both sides. 2Na + 2H₂O → 2NaOH + H₂ has 2 Na, 4 H, 2 O on each side."],["Metals and water (10th)","Reactive metal + water → metal hydroxide + hydrogen gas."]],
+"maths:0":[["Cancelling","120 × π/180 = 120π/180. Divide top and bottom by 60 → 2π/3."],["Circle basics","Radius r, circumference 2πr, one full turn = 360°."],["Value of π","π ≈ 22/7 ≈ 3.14."]],
+"maths:1":[["Curly brackets","A set is a list in curly brackets: {1, 2, 3}."],["Venn diagram","Two overlapping circles. The middle part is what is in both."],["Ordered pair","(x, y) from graphs in 9th: order matters, (1, 2) ≠ (2, 1)."]],
+"maths:2":[["Signs","−3 × −2 = +6. 2 − (−3) = 5. 4 × −2 = −8."],["Two equations (10th)","Add or subtract the equations to remove one letter, then solve for the other."],["Rows and columns","Rows go across, columns go down."]],
+"maths:3":[["Expanding brackets","(a + b)(c + d) = ac + ad + bc + bd."],["Useful identity","(a + b)(a − b) = a² − b²."],["Why i","No real number squared gives −1, so we call √−1 = i."]],
+"maths:4":[["Mean","Add all values, divide by how many. Mean of 2, 4, 6 = 12 ÷ 3 = 4."],["Squaring negatives","(−4)² = 16. Squares are never negative."],["Square root","Use a calculator in practice; √8 ≈ 2.83."]],
+"maths:5":[["Factorising","x² − 4 = (x − 2)(x + 2). x² + 3x + 2 = (x + 1)(x + 2)."],["Substitution","Put the value of x into the expression and calculate."],["Cancelling","(x − 2)(x + 2) ÷ (x − 2) = x + 2."]],
+"maths:6":[["Simplifying fractions","4/52: divide top and bottom by 4 → 1/13."],["What's in the set","Coin: H or T. Die: 1 to 6. Cards: 52 = 4 suits × 13."],["Listing outcomes","Two coins: HH, HT, TH, TT — 4 outcomes."]],
+"maths:7":[["AP from 10th","The same AP chapter you did in 10th; revise its two formulas."],["Powers","3⁵ = 3 × 3 × 3 × 3 × 3 = 243."],["Square roots","√64 = 8, √16 = 4."]],
+"maths:8":[["Plotting points","(x, y): go x steps right, then y steps up."],["Slope idea","Slope = rise ÷ run: how much it goes up for each step right."],["Rearranging","3x + 4y = 7 → 4y = 7 − 3x → y = (7 − 3x)/4."]],
+"it:0":[["Tags","Most tags come in pairs: <b> opens, </b> closes."],["Saving","Type in Notepad, save as page.html, open it in a browser."]],
+"it:1":[["Computer parts","CPU processes, keyboard and mouse are input, monitor and printer are output."],["Data in tables","A database is like a register: rows for each person, columns for name, roll no, marks."]],
+"eng:0":[["Sentence parts","Subject + verb + object: Ravi (subject) eats (verb) a mango (object)."],["Three times","Past (ate), present (eats), future (will eat)."],["Formal tone","No short forms in letters: write \"do not\", not \"don't\"."]]
+};
+// Verified basics videos (Hindi unless noted). [title shown, video id]
+const BV = {
+pow:["Powers of 10, explained in Hindi – Versatile Electronic Science","8o2AWVfgggI"],
+pct:["प्रतिशत कैसे निकाले? Percentage in Hindi – JMB coaching centre","GBFZiFYA3UA"],
+heat:["Heat and temperature difference in Hindi – Shubham Kola","4fxt1O8sYnc"],
+state:["Temperature, pressure and change of state [Hindi] – Khan Academy India","dJr2u2dhcRA"],
+light:["Light: reflection and refraction (intro), Class 10 Hindi – EduPoint Secondary","rfQCiUYpMj8"],
+frac:["Adding and subtracting fractions (Hindi) – Khan Academy India","kgvQGR3Ea08"],
+atom:["Structure of atom (intro), Class 9 Hindi – EduPoint Secondary","8SPw2lUdJQw"],
+wave:["Amplitude, period, frequency, wavelength [Hindi] – Khan Academy India","vjrCgSakoPM"],
+sq:["वर्ग और वर्गमूल (squares and square roots), Class 8 – NSS IIT Bombay","8U6HKPNlPKo"],
+mass:["Mass and weight, Class 9 Hindi – EduPoint Secondary","e27hD9XmM-w"],
+elec:["Resistances in series and parallel, Class 10 Hindi – Yash Kumar","m34xohaFiBY"],
+mag:["Magnetic poles: like repel, unlike attract (English) – Toppscholars","Nxq67zkGtH4"],
+ecm:["Elements and compounds, Class 9 Hindi – EduPoint Secondary","yNGzl6mPT1o"],
+mol:["Molecular mass, Class 9 Hindi – EduPoint Secondary","1zOKH_zylZ0"],
+pure:["Is matter around us pure? (intro), Class 9 Hindi – EduPoint Secondary","kbn4XVL8bqU"],
+ptable:["Periodic classification of elements, Class 10 Hindi – EduPoint Secondary","fZH0ch5ykT4"],
+acid:["Acids, bases and salts (intro), Class 10 Hindi – EduPoint Secondary","ZnrvH540Ln0"],
+carbon:["Carbon and its compounds (intro), Class 10 Hindi – EduPoint Secondary","GiDCSuuz29M"],
+bal:["How to balance any chemical equation (Hindi) – Vishwa Pratap Singh","UMrjGMFOJl8"],
+int:["Rules of integers (+ and − signs), Class 7 – Chetna Free Learning","jWLvLYNEKgQ"],
+lin:["Elimination method (Hindi) – D.P. Classes","4xqGQDxmSgU"],
+ident:["Algebraic identities intro [Hindi] – Khan Academy India","SjaqOfSCP-k"],
+fact:["Trick for factorisation, Class 9 Hindi – YourWorksheet","J1KtdjY5IFc"],
+mean:["Statistics: mean, Class 10 Hindi (long) – Gyanoday Ke Guru Ji","-5AOzv7yHEM"],
+prob:["प्रायिकता (probability), Class 10 Hindi (long) – Gyanoday Ke Guru Ji","bETpRuzdke0"],
+ap:["समान्तर श्रेणी (AP), Class 10 Hindi (long) – Gyanoday Ke Guru Ji","Rzos8VG5NM4"],
+coord:["Coordinate geometry, Class 9 Hindi – EduPoint Secondary","82zUqE_avLg"],
+venn:["Venn diagrams in Hindi – Smart Learning Path","kdFcAtCc6Us"],
+angle:["रेखा एवं कोण (lines and angles), Class 7 – NSS IIT Bombay","CFaWmmLl8kE"],
+tense:["English tenses explained in Hindi – Aleena Rais Live","ZqemzNVa0vk"],
+html:["Basic HTML structure for beginners [Hindi] – halfAccessible Learning","XdiMc-52CyA"],
+comp:["Input, output devices and CPU in Hindi – Mohit Birman","BTnuIOaBnOk"]
+};
+const PREV = {
+"phy:0":["pow","pct"],"phy:1":["heat","state"],"phy:2":["light","frac"],"phy:3":["atom"],"phy:4":["wave"],"phy:5":["sq","mass"],"phy:6":["wave"],"phy:7":["elec","frac"],"phy:8":["mag"],
+"chem:0":["ecm","mol"],"chem:1":["atom"],"chem:2":["ptable"],"chem:3":["atom"],"chem:4":["acid"],"chem:5":["carbon"],"chem:6":["state"],"chem:7":["pure"],"chem:8":["ptable","bal"],
+"maths:0":["angle","frac"],"maths:1":["venn","coord"],"maths:2":["int","lin"],"maths:3":["ident"],"maths:4":["mean","sq"],"maths:5":["fact"],"maths:6":["prob"],"maths:7":["ap"],"maths:8":["coord"],
+"it:0":["html"],"it:1":["comp"],"eng:0":["tense"]
+};
+// Quick quiz: 4 questions per chapter. [question, right answer, wrong, wrong]
+const QUIZ = {
+"phy:0":[["SI unit of mass?","kilogram","gram","pound"],["How many SI base units are there?","7","5","9"],["Dimensions of velocity?","[L T⁻¹]","[M L T⁻²]","[L T]"],["How many significant figures in 0.0025?","2","4","5"]],
+"phy:1":[["0 °C in kelvin?","273.15 K","0 K","100 K"],["Heat needed to warm something up?","Q = m c ΔT","Q = m L","Q = m g h"],["Heat crosses empty space (vacuum) by?","Radiation","Conduction","Convection"],["Volume expansion γ equals?","3α","2α","α"]],
+"phy:2":[["Lens formula?","1/v − 1/u = 1/f","v + u = f","1/v + 1/u = f"],["Power of a lens with f = 0.5 m?","+2 D","+0.5 D","+5 D"],["Total internal reflection needs light going from?","Denser to rarer medium","Rarer to denser medium","Air to glass"],["A prism splitting white light into colours is called?","Dispersion","Reflection","Magnification"]],
+"phy:3":[["Pure silicon is?","An intrinsic semiconductor","An extrinsic semiconductor","A metal"],["n-type is made by adding?","Pentavalent atoms (P)","Trivalent atoms (B)","Copper"],["Majority carriers in p-type?","Holes","Electrons","Protons"],["A rectifier changes?","AC to DC","DC to AC","Light to sound"]],
+"phy:4":[["Speed of EM waves in vacuum?","3 × 10⁸ m/s","340 m/s","3 × 10⁵ m/s"],["Which has the highest frequency?","Gamma rays","Radio waves","Infrared"],["A TV remote uses?","Infrared","X-rays","Ultraviolet"],["c = ?","f λ","f / λ","λ / f"]],
+"phy:5":[["Value of g on Earth?","9.8 m/s²","6.67 m/s²","11.2 m/s²"],["Escape velocity from Earth?","11.2 km/s","9.8 km/s","3 km/s"],["Distance doubles. Gravitational force becomes?","¼","½","2 times"],["Kepler's first law: planets move in?","Ellipses","Squares","Straight lines"]],
+"phy:6":[["Sound in air is which kind of wave?","Longitudinal","Transverse","Electromagnetic"],["f = 50 Hz. Period T?","0.02 s","50 s","0.5 s"],["Speed of sound in air is about?","340 m/s","3 × 10⁸ m/s","34 m/s"],["Forks of 256 Hz and 260 Hz give how many beats per second?","4","516","2"]],
+"phy:7":[["Ohm's law?","V = I R","V = I / R","V = R / I"],["2 Ω and 3 Ω in series?","5 Ω","1.2 Ω","6 Ω"],["V = 12 V, I = 2 A. R = ?","6 Ω","24 Ω","10 Ω"],["A 1 kW heater for 1 hour uses?","1 kWh","1000 kWh","1 W"]],
+"phy:8":[["Two north poles brought together?","Repel","Attract","Nothing happens"],["Outside a magnet, field lines go from?","N to S","S to N","Nowhere"],["Which is strongly attracted by a magnet?","Iron","Copper","Wood"],["Why does a compass point north?","Earth acts like a big magnet","Wind","Gravity"]],
+"chem:0":[["1 mole contains?","6.022 × 10²³ particles","1000 particles","6.022 × 10¹⁰ particles"],["Molar mass of H₂O?","18 g/mol","16 g/mol","10 g/mol"],["Moles in 36 g of water?","2","18","36"],["Empirical formula of glucose C₆H₁₂O₆?","CH₂O","C₆H₁₂O₆","CHO"]],
+"chem:1":[["Who discovered the neutron?","Chadwick","Thomson","Bohr"],["Atomic number Z is the number of?","Protons","Neutrons","Protons + neutrons"],["¹²C and ¹⁴C are?","Isotopes","Isobars","Different elements"],["Most electrons one orbital can hold?","2","8","18"]],
+"chem:2":[["The modern periodic table is arranged by?","Atomic number","Atomic mass","Name"],["Groups and periods?","18 groups, 7 periods","7 groups, 18 periods","8 groups, 8 periods"],["Most electronegative element?","Fluorine","Sodium","Helium"],["Atomic radius across a period?","Decreases","Increases","Stays the same"]],
+"chem:3":[["Most penetrating radiation?","Gamma","Alpha","Beta"],["An alpha particle is?","A helium nucleus","An electron","Light"],["The Sun's energy comes from?","Fusion","Fission","Burning coal"],["Half-life 10 days. 100 g after 20 days?","25 g","50 g","0 g"]],
+"chem:4":[["Paracetamol is an?","Analgesic","Antibiotic","Antacid"],["Penicillin is an?","Antibiotic","Antacid","Analgesic"],["Mg(OH)₂ is used as an?","Antacid","Antiseptic","Soap"],["Which works well in hard water?","Detergent","Soap","Neither"]],
+"chem:5":[["How many bonds does carbon make?","4","2","6"],["The –OH group means?","Alcohol","Acid","Ketone"],["'Prop' means how many carbons?","3","2","4"],["Name of CH₃CH₂OH?","Ethanol","Methanol","Propanol"]],
+"chem:6":[["Boyle's law (temperature fixed)?","P V = constant","V / T = constant","P / T = constant"],["Ideal gas equation?","P V = n R T","P = n R T","P V = R T / n"],["2 atm, 3 L. Volume at 1 atm?","6 L","1.5 L","3 L"],["27 °C in kelvin?","300 K","27 K","246 K"]],
+"chem:7":[["Charcoal removing colour from a liquid is?","Adsorption","Absorption","Evaporation"],["Milk is an?","Emulsion (a colloid)","True solution","Suspension"],["A sunbeam seen in a dusty room shows the?","Tyndall effect","Brownian motion","Osmosis"],["Size of colloid particles?","1–1000 nm","More than 1 mm","Less than 0.1 nm"]],
+"chem:8":[["Outer electrons of group 1?","ns¹","ns²","np¹"],["Sodium + water gives?","NaOH + H₂","NaCl + O₂","Only Na₂O"],["Which is in group 2?","Magnesium","Sodium","Chlorine"],["Reactivity going down group 1?","Increases","Decreases","Stays the same"]],
+"maths:0":[["180° in radians?","π","2π","π/2"],["90° in radians?","π/2","π","π/4"],["Arc length formula?","s = r θ","s = r / θ","s = 2π θ"],["The minute hand turns how much per minute?","6°","0.5°","30°"]],
+"maths:1":[["How many subsets does a 3-element set have?","8","6","3"],["{1,2,3} ∩ {2,3,4} = ?","{2,3}","{1,2,3,4}","{1,4}"],["n(A) = 10, n(B) = 8, n(A ∩ B) = 3. n(A ∪ B) = ?","15","18","21"],["{1,2} × {a} = ?","{(1,a), (2,a)}","{1, 2, a}","{(a,1)}"]],
+"maths:2":[["|2 3; 1 4| = ?","5","11","8"],["|a b; c d| = ?","ad − bc","ab − cd","ac − bd"],["Cramer's rule: x = ?","Dₓ / D","D / Dₓ","Dₓ × D"],["Transpose of a matrix swaps?","Rows and columns","Signs","Diagonals"]],
+"maths:3":[["i² = ?","−1","1","i"],["i⁴ = ?","1","−1","−i"],["|3 + 4i| = ?","5","7","1"],["Conjugate of 2 − 5i?","2 + 5i","−2 − 5i","−2 + 5i"]],
+"maths:4":[["Range of 4, 9, 2, 7?","7","9","5"],["Standard deviation = ?","√variance","variance²","mean ÷ n"],["Mean of 2, 4, 6?","4","6","12"],["A lower coefficient of variation means?","More consistent","Less consistent","Bigger mean"]],
+"maths:5":[["lim (x + 3) as x → 2?","5","2","3"],["lim (x² − 9)/(x − 3) as x → 3?","6","0","9"],["lim (sin x)/x as x → 0?","1","0","∞"],["lim (x³ − 8)/(x − 2) as x → 2?","12","8","4"]],
+"maths:6":[["Probability of a head on one coin?","1/2","1","1/4"],["Probability a die shows 6?","1/6","1/2","6"],["P(A) = 0.3. P(not A) = ?","0.7","0.3","1.3"],["Cards in a pack?","52","54","48"]],
+"maths:7":[["5th term of 2, 5, 8, …?","14","13","17"],["Common ratio of 3, 6, 12, …?","2","3","6"],["1 + 2 + … + 10 = ?","55","50","100"],["Geometric mean of 2 and 8?","4","5","16"]],
+"maths:8":[["Slope of the line through (0, 0) and (2, 6)?","3","2","6"],["Slope of y = 2x + 5?","2","5","7"],["Slopes of perpendicular lines multiply to?","−1","0","1"],["Parallel lines have?","Equal slopes","Slopes multiplying to −1","Zero slope"]],
+"it:0":[["Tag for the biggest heading?","<h1>","<h6>","<head>"],["Tag for a line break?","<br>","<lb>","<p>"],["Tag for a link?","<a>","<link>","<img>"],["Tag for a table row?","<tr>","<td>","<th>"]],
+"it:1":[["1 KB = ?","1024 bytes","1000 bits","8 bytes"],["A network across a city is a?","MAN","LAN","WAN"],["SQL command to read data?","SELECT","INSERT","DELETE"],["India's law on cyber crime?","IT Act 2000","Motor Vehicles Act","RTI Act"]],
+"eng:0":[["She ___ to school every day.","goes","went","going"],["'As brave as a lion' is a?","Simile","Metaphor","Personification"],["Passive of 'Ravi wrote a letter'?","A letter was written by Ravi.","A letter is wrote by Ravi.","Ravi was written a letter."],["In a formal letter, the date comes?","Below the sender's address","At the very end","After the subject"]]
+};
+const TIERS = {core:["Must do","gets you past 35"],buffer:["Buffer","pushes you toward 50"],extra:["Extra","the cushion, if you have time"]};
+
+// Weeks run Monday to Sunday. ch = chapter index for Physics, Chemistry, Maths that week.
+const WEEKS = [
+  ["1","2026-12-07","2026-12-13",0,"IT: HTML basics","Get journals list from college"],
+  ["2","2026-12-14","2026-12-20",1,"English: email + letter","Finish 2 journals"],
+  ["3","2026-12-21","2026-12-27",2,"IT: HTML practical (SOP 1–2)","Finish journals"],
+  ["4","2026-12-28","2027-01-03",-1,"Catch up anything missed","Lighter week, holidays"],
+  ["5","2027-01-04","2027-01-10",3,"English: grammar",""],
+  ["6","2027-01-11","2027-01-17",4,"IT: basics + DBMS + cyber law",""],
+  ["7","2027-01-18","2027-01-24",5,"English: poem appreciation","Must-do chapters done"],
+  ["8","2027-01-25","2027-01-31",6,"IT: HTML practical (SOP 3–4)","Buffer chapters"],
+  ["9","2027-02-01","2027-02-07",7,"English: report / speech","Extra chapters"],
+  ["10","2027-02-08","2027-02-14",8,"Revise English formats","Extra chapters"],
+  ["11–13","2027-02-15","2027-03-07","P","Old papers","One hour of an old paper a day; re-read the notebook"],
+  ["14","2027-03-08","2027-03-14","R","IT practical prep","Practical exams usually come first"],
+  ["15","2027-03-15","2027-04-30","E","Notebook + old papers, one hour a day","No new chapters; sleep well"]
+];
+const COLLEGE = ["Date of the 11th final exam and the practical exams","Marks split per subject and whether theory and practical are passed separately","Last 2–3 years' 11th final and unit test papers","Which practical journals are incomplete, and the deadline","Whether there is a re-exam (ATKT) after failing one or two subjects","Chapters the teachers say are important this year"];
+
+const mem = {}; let onSave = null;
+function rawSet(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+const store = {get(k){try{const v=localStorage.getItem(k);return v===null&&k in mem?mem[k]:v}catch(e){return k in mem?mem[k]:null}}, set(k,v){rawSet(k,v);if(onSave)onSave()}};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key = (s,i,k) => "fyjc11:"+s+":"+i+":"+k;
+const isOn = (s,i,k) => store.get(key(s,i,k))==="1";
+const setOn = (s,i,k,v) => store.set(key(s,i,k),v?"1":"0");
+const S = id => SUBJECTS.find(x=>x.id===id);
+const parseLocal = d => {const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd)};
+const fmt = d => parseLocal(d).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+const now = new Date(); const today = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let cw = WEEKS.findIndex(w=>today>=parseLocal(w[1])&&today<=parseLocal(w[2]));
+if(cw<0 && today<parseLocal(WEEKS[0][1])) cw=0;
+const chName = (sid,i) => typeof i==="number"&&i>=0 ? S(sid).ch[i].t : null;
+const cellFor = (w,sid) => w[3]==="P"?"Old papers":w[3]==="R"?"Practical prep":w[3]==="E"?"Notebook + papers":w[3]<0?"Catch up":chName(sid,w[3]);
+
+// Timetable
+const tb=document.querySelector("#tt tbody");
+tb.innerHTML=WEEKS.map((w,i)=>`<tr class="${i===cw?"now":""}"><td class="when-cell">Week ${esc(w[0])}<br><span class="muted small">${fmt(w[1])} – ${fmt(w[2])}</span></td><td>${esc(cellFor(w,"phy"))}</td><td>${esc(cellFor(w,"chem"))}</td><td>${esc(cellFor(w,"maths"))}</td><td>${esc(w[4])}</td><td>${esc(w[5])}</td></tr>`).join("");
+document.querySelectorAll("table.stack").forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||""))});
+
+// College checklist
+const cl=document.getElementById("college-list");
+cl.innerHTML=COLLEGE.map((q,i)=>`<li><label><input type="checkbox" id="col-${i}" data-k="fyjc11:college:${i}"${store.get("fyjc11:college:"+i)==="1"?" checked":""}><span>${esc(q)}</span></label></li>`).join("");
+cl.addEventListener("change",e=>{const c=e.target;if(c.dataset.k)store.set(c.dataset.k,c.checked?"1":"0")});
+
+// Today
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function todayTask(){
+  const d=today.getDay(); const w=WEEKS[cw];
+  if(cw<0) return {title:"Exam time",text:"Re-read your notebook and do one old paper.",steps:null};
+  if(d===0) return {title:"Day off",text:"Sunday is free. Show your notebook, then enjoy the rest of the day.",steps:null};
+  const ci=w[3]; const isCh=typeof ci==="number"&&ci>=0;
+  const other=name=>ci==="P"||ci==="E"?"Do one section of an old "+name+" paper (about an hour), then check it. Next day, carry on from where you stopped.":ci==="R"?"Practise your "+name+" practicals: read each experiment in the journal and write its aim and diagram once.":"Catch up one chapter you missed. If you missed none, rewrite one old chapter's 5 answers.";
+  if(d>=1&&d<=3){
+    const sid=["phy","chem","maths"][d-1];
+    if(isCh) return {sid,i:ci,title:S(sid).ch[ci].t,subj:S(sid).name,steps:true};
+    return {title:cellFor(w,sid),subj:S(sid).name,text:other(S(sid).name),steps:null};
+  }
+  if(d===4){
+    if(!isCh) return {title:w[4],subj:"IT / English",text:ci==="R"?"Type SOP 1 to 4 on a computer and open them in a browser.":other("IT or English"),steps:null};
+    const isIT=/^IT/.test(w[4]);return {title:w[4],subj:isIT?"IT":"English",text:"Watch the video on the "+(isIT?"IT":"English")+" card, then write the 5 questions.",steps:null,go:isIT?"it":"eng",gi:isIT&&/basics/i.test(w[4])?1:0}}
+  if(!isCh) return {title:ci<0?"Catch up":ci==="R"?"Practical prep":d===5?"Old paper":"Maths paper",subj:d===5?"Physics or Chemistry":"Maths",text:other(d===5?"Physics or Chemistry":"Maths"),steps:null};
+  if(d===5) return {title:"Rewrite from memory",subj:"Physics + Chemistry",text:"Close the book. Rewrite this week's Physics and Chemistry answers. Check, and fix mistakes in red.",steps:null};
+  return {title:"10 Maths sums",subj:"Maths",text:"Solve 10 sums from this week's Maths chapter, from textbook examples.",steps:null};
+}
+
+// ---------- XP, levels, streak, badges ----------
+const LV = 150;
+const RANKS = [[1,"Rookie"],[3,"Grinder"],[6,"Pro"],[10,"Elite"],[15,"Legend"]];
+const TIER = {core:"Must do",buffer:"Buffer",extra:"Extra"};
+const qKey = (sid,i) => "fyjc11:quiz:"+sid+":"+i;
+const best = (sid,i) => Number(store.get(qKey(sid,i))||0);
+const starsOf = (sid,i) => (isOn(sid,i,"v")?1:0)+(isOn(sid,i,"w")?1:0)+(best(sid,i)>=3?1:0);
+const starHTML = n => `<span class="stars" aria-label="${n} of 3 stars">${"★".repeat(n)}<span class="off">${"★".repeat(3-n)}</span></span>`;
+const journalOn = sid => store.get("fyjc11:"+sid+":journal")==="1";
+function totalXP(){
+  let x=0;
+  SUBJECTS.forEach(s=>{
+    s.ch.forEach((c,i)=>{x+=(isOn(s.id,i,"v")?10:0)+(isOn(s.id,i,"r")?5:0)+(isOn(s.id,i,"w")?25:0);const b=best(s.id,i);x+=b===4?50:b===3?30:0});
+    if(journalOn(s.id))x+=50;
+  });
+  return x;
+}
+const totalStars = () => SUBJECTS.reduce((a,s)=>a+s.ch.reduce((b,c,i)=>b+starsOf(s.id,i),0),0);
+const ymd = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function activeDays(){try{return JSON.parse(store.get("fyjc11:days")||"[]")}catch(e){return []}}
+function markActive(){const d=activeDays(),t=ymd(today);if(!d.includes(t)){d.push(t);store.set("fyjc11:days",JSON.stringify(d.slice(-150)))}}
+function streak(){
+  const set=new Set(activeDays()); let n=0; const d=new Date(today);
+  if(!set.has(ymd(d))) d.setDate(d.getDate()-1);
+  for(let k=0;k<200;k++){
+    if(d.getDay()===0){d.setDate(d.getDate()-1);continue}
+    if(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)} else break;
+  }
+  return n;
+}
+function bestStreak(){const s=streak(),b=Number(store.get("fyjc11:best-streak")||0);if(s>b)store.set("fyjc11:best-streak",String(s));return Math.max(s,b)}
+const coreDone = sid => S(sid).ch.every((c,i)=>c.tier!=="core"||isOn(sid,i,"w"));
+const safeDone = () => ["phy","chem","maths"].every(sid=>S(sid).ch.every((c,i)=>c.tier==="extra"||isOn(sid,i,"w")));
+const anyBoss = n => SUBJECTS.some(s=>s.ch.some((c,i)=>best(s.id,i)>=n));
+const BADGES = [
+  ["🎮","Player one","Earn your first XP",()=>totalXP()>0],
+  ["⚔️","Boss slayer","Beat your first boss",()=>anyBoss(3)],
+  ["💯","Flawless","Win a boss fight 4/4",()=>anyBoss(4)],
+  ["🔥","On fire","3-day streak",()=>bestStreak()>=3],
+  ["☄️","Unstoppable","7-day streak",()=>bestStreak()>=7],
+  ["📓","Paperwork","Physics, Chemistry and Maths journals done",()=>["phy","chem","maths"].every(journalOn)],
+  ["⚡","Physics core","All must-do Physics written",()=>coreDone("phy")],
+  ["🧪","Chemistry core","All must-do Chemistry written",()=>coreDone("chem")],
+  ["📐","Maths core","All must-do Maths written",()=>coreDone("maths")],
+  ["💻","Coder","Beat the HTML boss",()=>best("it",0)>=3],
+  ["⭐","Star collector","Collect 30 stars",()=>totalStars()>=30],
+  ["🏆","Safe at 50","Must-do + buffer written in all three",safeDone]
+];
+
+// ---------- feedback: toast + confetti ----------
+const toastEl=document.getElementById("toast"); let toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove("show"),1800)}
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(){
+  if(RM)return;
+  const c=document.getElementById("fx"),x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
+  const cols=["#6a35ff","#b6f24a","#ffbf1f","#ff5a36","#41c7ff"];
+  const P=Array.from({length:150},()=>({x:innerWidth/2+(Math.random()-.5)*240,y:innerHeight*.4,vx:(Math.random()-.5)*15,vy:-4-Math.random()*15,s:6+Math.random()*7,r:Math.random()*6,c:cols[Math.random()*cols.length|0]}));
+  let f=0;
+  (function step(){
+    x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(++f<120)requestAnimationFrame(step); else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+// ---------- HUD ----------
+const gtag=document.getElementById("gtag");
+gtag.value=store.get("fyjc11:name")||"";
+gtag.addEventListener("input",()=>store.set("fyjc11:name",gtag.value.trim()));
+let lastLevel=null, lastGot=null;
+function renderHUD(){
+  const xp=totalXP(), lv=Math.floor(xp/LV)+1, into=xp%LV;
+  document.getElementById("lvl-n").textContent=lv;
+  document.getElementById("rank").textContent=RANKS.filter(r=>lv>=r[0]).pop()[1]+" · 11th Science season";
+  document.getElementById("xpfill").style.width=(into/LV*100)+"%";
+  document.getElementById("xpbar").setAttribute("aria-valuenow",into);
+  document.getElementById("xptxt").textContent=`${xp} XP · ${LV-into} more to level ${lv+1}`;
+  const st=streak();
+  document.getElementById("streak").textContent=st;
+  document.getElementById("streak-stat").classList.toggle("cold",st===0);
+  const got=BADGES.filter(b=>b[3]()).map(b=>b[1]);
+  document.getElementById("badge-n").textContent=got.length;
+  document.getElementById("badges").innerHTML=BADGES.map(b=>{const on=got.includes(b[1]);return `<div class="badge ${on?"got":"locked"}"><span class="ic" aria-hidden="true">${b[0]}</span><b>${b[1]}</b><span>${on?"Unlocked":b[2]}</span></div>`}).join("");
+  if(lastLevel!==null&&lv>lastLevel){toast("Level up! You're level "+lv);confetti()}
+  else if(lastGot!==null&&got.length>lastGot.length){const nb=got.find(n=>!lastGot.includes(n));toast("Badge unlocked: "+nb);confetti()}
+  lastLevel=lv; lastGot=got;
+}
+
+// ---------- Today's mission ----------
+const step=(on,sid,i,k,text,min,xp)=>`<li><label class="${on?"on":""}"><input type="checkbox" data-s="${sid}" data-i="${i}" data-k="${k}"${on?" checked":""}><span class="t">${text}</span><span class="chip xp">+${xp}</span><span class="min">${min}</span></label></li>`;
+function renderToday(){
+  document.getElementById("today-day").textContent=DAYS[today.getDay()]+"'s mission";
+  const t=todayTask(), el=document.getElementById("today-body"), mx=document.getElementById("mission-xp");
+  if(t.steps){
+    const c=S(t.sid).ch[t.i], v=isOn(t.sid,t.i,"v"), r=isOn(t.sid,t.i,"r"), wr=isOn(t.sid,t.i,"w"), q=best(t.sid,t.i)>=3;
+    mx.hidden=false; mx.textContent="Up to +70 XP";
+    el.innerHTML=`<div class="subj">${esc(t.subj)}</div><div class="task disp">${esc(t.title)}</div>
+      <ul class="steps">
+        ${step(v,t.sid,t.i,"v",`Watch the video${c.v[0]?` · <a href="${c.v[0][2]}" target="_blank" rel="noopener">open</a>`:""}`,"25 min",10)}
+        ${step(r,t.sid,t.i,"r","Read “Know this first” + the highlighted points","10 min",5)}
+        ${step(wr,t.sid,t.i,"w","Write the 5 answers in your notebook","20 min",25)}
+      </ul>
+      ${v&&r&&wr&&q?`<div class="done-msg">Mission complete. Phone's all yours.</div>`:""}
+      <div class="row">${q?`<span class="chip">⚔️ Boss beaten</span>`:`<button class="btn lime" type="button" data-quiz="${t.sid}:${t.i}">⚔️ Fight the boss</button>`}<button class="btn ghost" type="button" data-go="${t.sid}" data-i="${t.i}">Open the level</button></div>`;
+  } else {
+    mx.hidden=true;
+    el.innerHTML=`<div class="subj">${esc(t.subj||"")}</div><div class="task disp">${esc(t.title)}</div><p>${esc(t.text||"")}</p>${t.go?`<div class="row"><button class="btn ghost" type="button" data-go="${t.go}" data-i="${t.gi||0}">Open ${t.go==="it"?"IT":"English"}</button></div>`:""}`;
+  }
+  const w=WEEKS[cw];
+  document.getElementById("weekline").textContent = cw>=0 ? `Week ${w[0]} of 15 · ${fmt(w[1])} – ${fmt(w[2])}` : "";
+}
+
+// ---------- Boss fight (quick quiz) ----------
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const qpick=document.getElementById("quiz-pick"), qform=document.getElementById("quiz-form"), bossEl=document.getElementById("boss");
+let qCur=null;
+function quizStart(){
+  const t=todayTask(); if(t.steps) return t.sid+":"+t.i;
+  for(const s of SUBJECTS) for(let i=0;i<s.ch.length;i++) if(best(s.id,i)<3) return s.id+":"+i;
+  return "phy:0";
+}
+function renderPick(){
+  const cur=qCur||quizStart();
+  qpick.innerHTML=SUBJECTS.map(s=>`<optgroup label="${s.name}">${s.ch.map((c,i)=>{const b=best(s.id,i);const k=s.id+":"+i;return `<option value="${k}"${k===cur?" selected":""}>${b>=3?"✓ ":""}${esc(c.t)}${b?` (best ${b}/4)`:""}</option>`}).join("")}</optgroup>`).join("");
+}
+function renderCleared(){
+  document.getElementById("cleared").textContent="Bosses beaten: "+SUBJECTS.map(s=>s.name+" "+s.ch.filter((c,i)=>best(s.id,i)>=3).length+"/"+s.ch.length).join(" · ");
+}
+qpick.addEventListener("change",()=>renderQuiz(qpick.value));
+let QS=null;
+function renderQuiz(k){
+  qCur=k; const [sid,i]=k.split(":");
+  QS={k,sid,i:+i,n:0,score:0,qs:(QUIZ[k]||[]).map(q=>({q:q[0],right:q[1],opts:shuffle(q.slice(1))}))};
+  document.getElementById("h-quiz").textContent=S(sid).ch[+i].t;
+  document.querySelectorAll("#hp i").forEach(h=>h.classList.remove("hit"));
+  renderQ();
+}
+function renderQ(){
+  const q=QS.qs[QS.n];
+  qform.innerHTML=`<fieldset class="qq"><legend><span class="small muted">Question ${QS.n+1} of ${QS.qs.length}</span><br>${esc(q.q)}</legend>${q.opts.map(o=>`<label><input type="radio" name="opt" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</fieldset>`;
+}
+qform.addEventListener("change",e=>{
+  const inp=e.target; if(inp.name!=="opt"||!QS)return; e.stopPropagation();
+  const q=QS.qs[QS.n]; const ok=inp.value===q.right;
+  qform.querySelectorAll("input[name=opt]").forEach(x=>{const l=x.parentElement;if(x.value===q.right)l.classList.add("right");else if(x.checked)l.classList.add("wrong");x.disabled=true});
+  if(ok){QS.score++;const h=document.querySelectorAll("#hp i")[QS.score-1];if(h)h.classList.add("hit")}
+  else{bossEl.classList.remove("shake");void bossEl.offsetWidth;bossEl.classList.add("shake")}
+  qform.insertAdjacentHTML("beforeend",`<div class="qres${ok?" pass":""}" role="status">${ok?"Hit!":"Missed. The right one is green."}</div>`);
+  setTimeout(()=>{QS.n++; if(QS.n<QS.qs.length) renderQ(); else finishQuiz()}, RM?400:(ok?850:1500));
+});
+function finishQuiz(){
+  const {k,sid,i,score}=QS; const before=totalXP();
+  if(score>best(sid,i)) store.set(qKey(sid,i),String(score));
+  markActive();
+  const gain=totalXP()-before;
+  const msg=score===4?"Flawless! Boss destroyed, 4/4.":score===3?"Boss defeated, 3/4.":`Boss survived (${score}/4). Read the highlighted points and try again.`;
+  qform.innerHTML=`<div class="qres${score>=3?" pass":""}" role="status">${msg}${gain>0?` +${gain} XP`:""}</div><div class="row"><button class="btn ghost" type="button" data-retry>Rematch</button><button class="btn ghost" type="button" data-go="${sid}" data-i="${i}">Open the level</button></div>`;
+  if(score>=3) confetti();
+  if(gain>0) toast("+"+gain+" XP");
+  renderPick(); renderCleared(); renderMap(); renderToday(); renderHUD();
+}
+qform.addEventListener("submit",e=>e.preventDefault());
+qform.addEventListener("click",e=>{if(e.target.closest("[data-retry]")) renderQuiz(QS.k)});
+function openQuiz(k){qpick.value=k;renderQuiz(k);bossEl.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}
+
+// ---------- Level map ----------
+let active=store.get("fyjc11:tab")||"phy"; if(!S(active))active="phy";
+const firstOpen = sid => {const s=S(sid);const i=s.ch.findIndex((c,i)=>starsOf(sid,i)<3);return i<0?0:i};
+const openOf = sid => {const v=store.get("fyjc11:open:"+sid);return v!==null&&S(sid).ch[+v]?+v:firstOpen(sid)};
+const tabs=document.getElementById("tabs");
+function renderTabs(){
+  tabs.innerHTML=SUBJECTS.map(s=>{const got=s.ch.reduce((a,c,i)=>a+starsOf(s.id,i),0);return `<button role="tab" type="button" data-s="${s.id}" aria-selected="${s.id===active}">${s.name}<span class="cnt">★ ${got}/${s.ch.length*3}</span></button>`}).join("");
+}
+function chapCard(s,c,i){
+  const v=isOn(s.id,i,"v"), r=isOn(s.id,i,"r"), wr=isOn(s.id,i,"w"), b=best(s.id,i);
+  const vids=c.v.length?`<div class="videos">${c.v.map((x,n)=>`<div class="vid${n===0?" main":""}"><span class="k">${esc(x[0])}</span><a href="${x[2]}" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>${esc(x[1])}</a></div>`).join("")}</div>`:"";
+  const P=PRE[s.id+":"+i];
+  const pre=P?`<div class="pre"><h5>Know this first</h5><dl>${P.map(p=>`<dt>${esc(p[0])}</dt><dd>${esc(p[1])}</dd>`).join("")}</dl>${(PREV[s.id+":"+i]||[]).map(k=>`<div class="vid"><span class="k">Basics video</span><a href="https://www.youtube.com/watch?v=${BV[k][1]}" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span>${esc(BV[k][0])}</a></div>`).join("")}</div>`:"";
+  return `<article class="card chap" id="ch-${s.id}-${i}">
+    <div class="chap-head"><div><span class="kicker">Level ${i+1} · ${TIER[c.tier]}</span><h4>${esc(c.t)}</h4></div>${starHTML(starsOf(s.id,i))}</div>
+    <div class="ticks">
+      ${c.v.length?`<label><input type="checkbox" data-s="${s.id}" data-i="${i}" data-k="v"${v?" checked":""}>Video watched <span class="chip xp">+10</span></label>`:""}
+      <label><input type="checkbox" data-s="${s.id}" data-i="${i}" data-k="r"${r?" checked":""}>Points read <span class="chip xp">+5</span></label>
+      <label><input type="checkbox" data-s="${s.id}" data-i="${i}" data-k="w"${wr?" checked":""}>5 answers written <span class="chip xp">+25</span></label>
+    </div>
+    ${pre}
+    ${vids}
+    <div class="chap-body">
+      <div><h5>Learn</h5><ul class="learn">${c.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div><h5>Write in the notebook</h5><ol class="write">${c.w.map(q=>`<li>${esc(q[0])}${q[1]?`<details><summary>Answer</summary><span class="ans">${esc(q[1])}</span></details>`:""}</li>`).join("")}</ol></div>
+    </div>
+    <div class="row"><button class="btn lime" type="button" data-quiz="${s.id}:${i}">⚔️ Fight this boss${b?` · best ${b}/4`:""}</button></div>
+  </article>`;
+}
+function renderMap(){
+  const s=S(active), oi=openOf(active);
+  const jr=s.practical?`<label class="journal"><input type="checkbox" data-journal="${s.id}"${journalOn(s.id)?" checked":""}>Side quest: ${s.name} journal complete and signed <span class="chip xp">+50</span></label>`:"";
+  document.getElementById("subj-note").innerHTML=`<p class="small">${s.note}</p>${jr}`;
+  document.getElementById("map").innerHTML=s.ch.map((c,i)=>{const st=starsOf(s.id,i);return `<button type="button" class="tile${st===3?" star3":""}" data-tile="${i}" aria-pressed="${i===oi}"><span class="n">LEVEL ${i+1}</span><span class="chip ${c.tier}">${TIER[c.tier]}</span><span class="tt">${esc(c.t)}</span>${starHTML(st)}</button>`}).join("");
+  document.getElementById("chap-open").innerHTML=chapCard(s,s.ch[oi],oi);
+  document.getElementById("skip").textContent=s.skip||"";
+  renderTabs();
+}
+function selectTab(id){active=id;store.set("fyjc11:tab",id);renderMap()}
+function openLevel(sid,i,scroll){
+  active=sid; store.set("fyjc11:tab",sid); store.set("fyjc11:open:"+sid,String(i)); renderMap();
+  if(scroll){const el=document.getElementById("chap-open");el.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}
+}
+
+// ---------- events ----------
+tabs.addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(b)selectTab(b.dataset.s)});
+document.getElementById("map").addEventListener("click",e=>{const t=e.target.closest("[data-tile]");if(t)openLevel(active,+t.dataset.tile,true)});
+document.addEventListener("change",e=>{
+  const c=e.target; const before=totalXP();
+  if(c.dataset.journal){store.set("fyjc11:"+c.dataset.journal+":journal",c.checked?"1":"0")}
+  else if(c.dataset.k&&c.dataset.s&&c.type==="checkbox"){setOn(c.dataset.s,c.dataset.i,c.dataset.k,c.checked)}
+  else return;
+  const gain=totalXP()-before;
+  if(gain>0){markActive();toast("+"+gain+" XP")}
+  const all=c.dataset.s&&["v","r","w"].every(k=>isOn(c.dataset.s,c.dataset.i,k));
+  renderMap(); renderToday(); renderHUD();
+  if(gain>0&&all&&c.dataset.k) {toast("Level done! Now fight the boss");}
+});
+document.addEventListener("click",e=>{
+  const q=e.target.closest("button[data-quiz]"); if(q){openQuiz(q.dataset.quiz);return}
+  const b=e.target.closest("button[data-go]"); if(b) openLevel(b.dataset.go,+b.dataset.i,true);
+});
+
+
+// ---------- saving: this browser + Claude account + backup code ----------
+const saveEl=document.getElementById("save-state"), saveDetail=document.getElementById("save-detail");
+const localOK=(()=>{try{localStorage.setItem("fyjc11:t","1");localStorage.removeItem("fyjc11:t");return true}catch(e){return false}})();
+const inClaude=!!(window.claude&&typeof claude.use==="function");
+const LOCAL_MSG=localOK?"Saved on this phone":"Not saving: copy your backup code";
+if(inClaude) document.getElementById("save-how").textContent="Every tick, boss fight and streak day is saved in this browser straight away. When you open the page signed in to Claude, it is also saved to your Claude account, so it follows you to another device.";
+if(!localOK){document.getElementById("save-warn").hidden=false}
+document.getElementById("warn-copy").addEventListener("click",async()=>{
+  renderBackup(); const m=document.getElementById("warn-msg");
+  try{await navigator.clipboard.writeText(bkOut.value);m.textContent="Copied. Paste it in WhatsApp or Notes."}
+  catch(e){m.textContent="Open Save and backup below and copy the code from there.";document.querySelector("#save-sec details").open=true}
+});
+function setSave(t,detail){saveEl.textContent=t;saveDetail.textContent=detail||(localOK?"Status: saved on this phone.":"Status: this browser is blocking saving, so the backup code is the only way to keep progress.")}
+setSave(LOCAL_MSG);
+function snapshot(){
+  const o={};
+  try{for(let k=0;k<localStorage.length;k++){const n=localStorage.key(k);if(n&&n.startsWith("fyjc11:"))o[n]=localStorage.getItem(n)}}catch(e){}
+  Object.keys(mem).forEach(k=>{if(k.startsWith("fyjc11:"))o[k]=mem[k]});
+  return o;
+}
+const clean=o=>{const r={};if(o&&typeof o==="object")Object.entries(o).forEach(([k,v])=>{if(typeof k==="string"&&k.startsWith("fyjc11:")&&typeof v==="string"&&v.length<4000)r[k]=v});return r};
+function mergeIn(other,otherAt){
+  other=clean(other); const mine=snapshot(); const myAt=Number(mine["fyjc11:saved-at"]||0);
+  const otherNewer=otherAt>myAt; const out=otherNewer?{...mine,...other}:{...other,...mine};
+  new Set([...Object.keys(mine),...Object.keys(other)]).forEach(k=>{
+    if(k.startsWith("fyjc11:quiz:")||k==="fyjc11:best-streak") out[k]=String(Math.max(Number(mine[k])||0,Number(other[k])||0));
+    if(k==="fyjc11:days"){const p=x=>{try{const a=JSON.parse(x||"[]");return Array.isArray(a)?a.filter(d=>typeof d==="string"):[]}catch(e){return []}};out[k]=JSON.stringify([...new Set([...p(mine[k]),...p(other[k])])].sort().slice(-150))}
+  });
+  Object.entries(out).forEach(([k,v])=>rawSet(k,v));
+  rerenderAll();
+}
+function rerenderAll(){
+  gtag.value=store.get("fyjc11:name")||"";
+  const t=store.get("fyjc11:tab"); if(t&&S(t)) active=t;
+  document.querySelectorAll("#college-list input[data-k]").forEach(c=>c.checked=store.get(c.dataset.k)==="1");
+  lastLevel=null; lastGot=null;
+  renderToday(); renderMap(); renderPick(); renderCleared(); renderHUD(); renderBackup();
+}
+let cloudRef=null, saving=false, again=false, saveTimer=null;
+function queueSave(){
+  rawSet("fyjc11:saved-at",String(Date.now()));
+  renderBackup();
+  if(!cloudRef){setSave(LOCAL_MSG);return}
+  clearTimeout(saveTimer); setSave("Saving…"); saveTimer=setTimeout(pushCloud,1200);
+}
+async function pushCloud(){
+  if(!cloudRef)return; if(saving){again=true;return}
+  saving=true;
+  try{const d=snapshot();await cloudRef.set({v:1,at:Number(d["fyjc11:saved-at"])||Date.now(),data:d});setSave("Saved to your Claude account ✓","Saved in this browser and to your Claude account. Open this page signed in on another device and your progress will be there.")}
+  catch(e){if(e&&e.code==="invalid_argument"){cloudRef=null;setSave(LOCAL_MSG,"Your Claude account can't save on this page (ask for Contributor access). Progress stays in this browser; keep a backup code.")}else setSave("Couldn't reach your account; saved on this device")}
+  saving=false; if(again){again=false;pushCloud()}
+}
+onSave=queueSave;
+(async()=>{
+  if(!window.claude||typeof claude.use!=="function")return;
+  const timer=setTimeout(()=>{if(!cloudRef)setSave(LOCAL_MSG)},10000);
+  try{
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    const id=user?await user.id():null;
+    if(!db||!id){clearTimeout(timer);setSave(LOCAL_MSG);return}
+    setSave("Loading your save…");
+    const ref=db.doc("data/users/"+id+"/progress");
+    const snap=await ref.get(); clearTimeout(timer);
+    cloudRef=ref;
+    const body=snap.exists?snap.data():null;
+    if(body&&body.data) mergeIn(body.data,Number(body.at)||0);
+    if(!body||JSON.stringify(clean(body.data))!==JSON.stringify(snapshot())) await pushCloud();
+    else setSave("Saved to your Claude account ✓","Saved in this browser and to your Claude account. Open this page signed in on another device and your progress will be there.");
+  }catch(e){clearTimeout(timer);setSave(LOCAL_MSG)}
+})();
+// backup code
+const bkOut=document.getElementById("bk-out"), bkIn=document.getElementById("bk-in"), bkMsg=document.getElementById("bk-msg");
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim()))));
+function renderBackup(){const d=snapshot();delete d["fyjc11:tab"];bkOut.value="FYJC1."+enc(d)}
+document.getElementById("bk-copy").addEventListener("click",async()=>{
+  bkOut.select();
+  try{await navigator.clipboard.writeText(bkOut.value);bkMsg.textContent="Copied."}catch(e){bkMsg.textContent="Select the code above and copy it."}
+});
+document.getElementById("bk-restore").addEventListener("click",()=>{
+  const t=bkIn.value.trim().replace(/^FYJC1\./,"");
+  try{const o=dec(t);if(!o||typeof o!=="object")throw 0;mergeIn(o,Date.now()+1);queueSave();bkIn.value="";toast("Progress restored")}
+  catch(e){bkMsg.textContent="That code didn't work. Copy the whole code and try again."}
+});
+
+renderToday(); renderMap(); renderPick(); renderQuiz(qpick.value); renderCleared(); renderHUD(); renderBackup();
+}
+</script>
+</body>
+</html>
